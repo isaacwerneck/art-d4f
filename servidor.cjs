@@ -7,9 +7,7 @@ const port = 4178
 const host = '127.0.0.1'
 const origin = 'http://' + host + ':' + port
 const docs = [
-  'README.md', 'diagnostico-build-local.md', 'referencias-pinterest.md',
-  'tecnicas-para-estudo.md', 'pins-001-040.md', 'pins-041-080.md',
-  'pins-081-120.md', 'pins-121-153.md',
+  'fichas.md', 'referencias-pinterest.md', 'tecnicas-para-estudo.md', 'diagnostico-build-local.md',
 ]
 const assets = new Set(['index.html', 'estilos.css', 'relatorio.js', 'dados.js'])
 const types = {
@@ -26,13 +24,16 @@ function reply(res, status, data, type = 'application/json; charset=utf-8') {
 
 const docPath = name => path.join(__dirname, 'markdown', name)
 
+async function lerDocumentos() {
+  return Object.fromEntries(await Promise.all(docs.map(async name => [name, await fs.readFile(docPath(name), 'utf8')])))
+}
+
 const server = http.createServer(async (req, res) => {
   try {
     if (req.headers.host !== host + ':' + port) return reply(res, 403, { error: 'Endereço local inválido.' })
     const url = new URL(req.url, origin)
     if (req.method === 'GET' && url.pathname === '/api/documentos') {
-      const entries = await Promise.all(docs.map(async name => [name, await fs.readFile(docPath(name), 'utf8')]))
-      return reply(res, 200, Object.fromEntries(entries))
+      return reply(res, 200, await lerDocumentos())
     }
     if (req.method === 'PUT' && url.pathname === '/api/documentos') {
       if (req.headers.origin !== origin) return reply(res, 403, { error: 'Origem inválida.' })
@@ -81,7 +82,18 @@ server.on('error', error => {
   console.error(error.code === 'EADDRINUSE' ? 'A porta 4178 está ocupada. Verifique se o relatório já está rodando.' : error.message)
   process.exitCode = 1
 })
-server.listen(port, host, () => {
+async function atualizarCopia() {
+  const dados = JSON.stringify({ documentos: await lerDocumentos() })
+  await fs.writeFile(path.join(__dirname, 'dados.js'), 'window.relatorioInicial = ' + dados + ';\n')
+  console.log('Cópia de consulta atualizada em dados.js.')
+}
+
+if (process.argv.includes('--atualizar-copia')) {
+  atualizarCopia().catch(error => {
+    console.error(error.message)
+    process.exitCode = 1
+  })
+} else server.listen(port, host, () => {
   console.log('Relatório aberto em ' + origin + '/')
   console.log('Mantenha esta janela aberta enquanto estiver editando.')
   if (process.argv.includes('--abrir') && process.platform === 'win32') {

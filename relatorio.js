@@ -1,21 +1,23 @@
 'use strict'
 
-const { imagens, documentos: copia } = window.relatorioInicial
-const local = location.protocol !== 'file:'
-const lotes = ['pins-001-040.md', 'pins-041-080.md', 'pins-081-120.md', 'pins-121-153.md']
+const copia = window.relatorioInicial.documentos
+const catalogo = 'fichas.md'
+const guia = 'tecnicas-para-estudo.md'
+const referencias = 'referencias-pinterest.md'
 const content = document.querySelector('#content')
 const editor = document.querySelector('#editor')
+const ampliacao = document.querySelector('#ampliacao')
 const markdown = document.querySelector('#markdown')
 const save = document.querySelector('#save')
 const status = document.querySelector('#save-status')
 const notification = document.querySelector('#notification')
 let documentos = { ...copia }
-let tab = ''
 let alteracao
 let pesquisa = ''
 let filtro = 'todos'
 let avisoTimeout
 let conectado = false
+let retorno
 
 const escape = value => String(value).replace(/[&<>"']/g, char => ({
   '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;',
@@ -24,11 +26,14 @@ const escape = value => String(value).replace(/[&<>"']/g, char => ({
 function hrefSeguro(value) {
   const link = value.trim().replace(/^<|>$/g, '')
   if (/^https?:\/\//i.test(link)) return escape(link)
-  const pin = link.match(/^pins-\d{3}-\d{3}\.md#(\d{3})/)
-  if (pin) return '#ficha-' + pin[1]
-  if (lotes.includes(link)) return '#ficha-' + link.slice(5, 8)
-  if (['README.md', 'referencias-pinterest.md'].includes(link)) return '#referencias'
-  if (['tecnicas-para-estudo.md', 'diagnostico-build-local.md'].includes(link)) return '#tecnicas'
+  const [arquivo, ancora] = link.split('#', 2)
+  if (arquivo === catalogo || !arquivo) {
+    if (/^ficha-\d{3}$/.test(ancora)) return '#' + ancora
+    if (arquivo) return '#fichas'
+  }
+  if (arquivo === referencias) return '#referencias'
+  if (arquivo === guia) return '#tecnicas'
+  if (arquivo === 'diagnostico-build-local.md') return '#diagnostico'
   return ''
 }
 
@@ -56,7 +61,12 @@ function renderMarkdown(texto) {
     const linha = linhas[i].trim()
     const heading = linha.match(/^#{1,6}\s+(.+)/)
     if (!linha) { i++; continue }
-    if (heading) { blocos.push('<h3>' + inline(heading[1]) + '</h3>'); i++; continue }
+    if (heading) {
+      const nivel = Math.min(heading[0].indexOf(' ') + 1, 6)
+      blocos.push('<h' + nivel + '>' + inline(heading[1]) + '</h' + nivel + '>')
+      i++
+      continue
+    }
     if (linha.startsWith('|') && /^\s*\|\s*:?---/.test(linhas[i+1] || '')) {
       const cells = (row, tag) => '<tr>' + row.trim().slice(1).replace(/\|$/, '').split('|').map(cell =>
         '<' + tag + '>' + inline(cell.trim()) + '</' + tag + '>').join('') + '</tr>'
@@ -81,19 +91,18 @@ function renderMarkdown(texto) {
 }
 
 function lerFichas(arquivos = documentos) {
-  return lotes.flatMap(arquivo => {
-    const texto = arquivos[arquivo]
-    return [...texto.matchAll(/^## (\d{3})\s+[—–-]\s+([^\r\n]+)\r?\n([\s\S]*?)(?=^## \d{3}\s+[—–-]\s+|(?![\s\S]))/gm)].map(match => {
-      const conteudo = match[3]
-      const rodape = conteudo.search(/^pinterest_[^\r\n]+\[Pin\]/m)
-      const analise = (rodape === -1 ? conteudo : conteudo.slice(0, rodape)).trim()
-      const metadata = rodape === -1 ? '' : conteudo.slice(rodape).trim()
-      const selecao = Number(analise.match(/\*\*Seleção (\d{2}) ·/)?.[1]) || imagens[match[1]]?.selecao
-      return {
-        id: match[1], titulo: match[2], arquivo, selecao,
-        texto: analise, metadata, inicio: match.index, fim: match.index + match[0].length,
-      }
-    })
+  const secoes = /^<a name="ficha-(\d{3})"><\/a>\r?\n\r?\n## \1 [—–-] ([^\r\n]+)\r?\n\r?\n\[Imagem\]\(\.\.\/(imagens\/\1\.(?:jpg|png|gif|webp))\)\r?\n([\s\S]*?)(?=^<a name="ficha-\d{3}"><\/a>|(?![\s\S]))/gm
+  return Array.from(arquivos[catalogo].matchAll(secoes), match => {
+    const [, id, titulo, src, conteudo] = match
+    const rodape = conteudo.search(/^pinterest_[^\r\n]+\[Pin\]/m)
+    const texto = (rodape === -1 ? conteudo : conteudo.slice(0, rodape)).trim()
+    const metadata = rodape === -1 ? '' : conteudo.slice(rodape).trim()
+    return {
+      id, titulo, src, texto, metadata,
+      selecao: Number(texto.match(/\*\*Seleção (\d{2}) ·/)?.[1]) || null,
+      inicio: match.index + match[0].indexOf('## '),
+      fim: match.index + match[0].length,
+    }
   })
 }
 
@@ -104,65 +113,156 @@ function aviso(mensagem) {
   avisoTimeout = setTimeout(() => { notification.hidden = true }, 3500)
 }
 
-function artigo(ficha) {
-  const imagem = imagens[ficha.id]
-  const numero = ficha.selecao ? 'Imagem ' + String(ficha.selecao).padStart(2, '0') : 'Ficha ' + ficha.id
-  const visual = imagem ? '<figure><a href="' + imagem.src + '" target="_blank" rel="noopener"><img loading="lazy" src="' +
-    imagem.src + '" alt="' + escape(ficha.titulo) + '"></a><small>' + escape(numero) +
-    (ficha.selecao ? ' · ficha ' + ficha.id : '') + '</small></figure>' : ''
-  return '<article class="ficha" id="ficha-' + ficha.id + '">' + visual +
-    '<div><div class="card-head"><h2>' + escape(ficha.titulo) + '</h2><button data-ficha="' + ficha.id +
-    '">Editar ficha</button></div>' + renderMarkdown(ficha.texto) +
-    '<div class="pin-link">' + (ficha.metadata ? inline(ficha.metadata.slice(ficha.metadata.indexOf('[Pin]'))) : '') +
-    '</div></div></article>'
+function identificacao(ficha) {
+  const grupo = ficha.selecao ? ' · Seleção ' + String(ficha.selecao).padStart(2, '0')
+    : ficha.id >= '154' ? ' · Enviada ao projeto' : ''
+  return 'Ficha ' + ficha.id + grupo
+}
+
+function miniatura(ficha, descricao = '') {
+  return '<li><a class="miniatura" href="#ficha-' + ficha.id + '" data-abrir="' + ficha.id +
+    '"><span class="preview"><img loading="lazy" decoding="async" src="' + ficha.src +
+    '" alt=""><span class="image-fallback" hidden>Imagem indisponível</span></span>' +
+    '<span class="miniatura-texto"><small>' + identificacao(ficha) + '</small><strong>' +
+    escape(ficha.titulo) + '</strong>' +
+    (descricao ? '<span class="miniatura-descricao">' + escape(descricao) + '</span>' : '') + '</span></a></li>'
+}
+
+function renderFicha(ficha, fichas) {
+  const filtradas = filtrarFichas(fichas)
+  const percurso = filtradas.some(item => item.id === ficha.id) ? filtradas : fichas
+  const indice = percurso.indexOf(ficha)
+  const vizinho = (item, legenda, classe) => item ? '<a class="botao ' + classe + '" href="#ficha-' + item.id +
+    '" aria-label="' + legenda + ' · ' + escape(item.titulo) + '">' + legenda + '</a>' : ''
+  content.innerHTML = '<nav class="ficha-nav" aria-label="Navegação entre fichas">' +
+    '<a class="botao voltar" href="#fichas">← Galeria</a><div class="passos">' +
+    vizinho(percurso[indice - 1], 'Anterior', 'anterior') +
+    '<span class="muted">' + (indice + 1) + ' de ' + percurso.length + '</span>' +
+    vizinho(percurso[indice + 1], 'Próxima', 'proxima') + '</div></nav>' +
+    '<article class="ficha" id="ficha-' + ficha.id + '"><header class="ficha-cabecalho">' +
+    '<div><p class="ficha-numero">' + identificacao(ficha) + '</p><h2 tabindex="-1">' + escape(ficha.titulo) +
+    '</h2></div>' + botaoEditar('data-ficha', ficha.id, 'Editar ficha') + '</header>' +
+    '<div class="ficha-corpo"><figure><button class="imagem-detalhe" type="button" data-ampliar="' + ficha.id +
+    '" aria-label="Ampliar imagem"><img src="' + ficha.src + '" alt="' + escape(ficha.titulo) +
+    '"><span class="image-fallback" hidden>Imagem indisponível</span></button>' +
+    '<figcaption><button type="button" data-ampliar="' + ficha.id + '">Ampliar</button>' +
+    '<a href="' + ficha.src + '" target="_blank" rel="noopener">Abrir original ↗</a></figcaption></figure>' +
+    '<div class="ficha-analise">' + renderMarkdown(ficha.texto) +
+    (ficha.metadata ? '<details class="pin-link"><summary>Imagem e fontes</summary>' + renderMarkdown(ficha.metadata) +
+      '</details>' : '') + '</div></div></article>'
+}
+
+function botaoEditar(atributo, valor, label) {
+  return conectado ? '<button type="button" ' + atributo + '="' + valor + '">' + label + '</button>' : ''
 }
 
 const normalize = texto => texto.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '')
 
+function filtrarFichas(fichas) {
+  const query = normalize(pesquisa.trim()).split(/\s+/)
+  return fichas.filter(f => {
+    if (filtro === 'selecao' && !f.selecao) return false
+    if (filtro === 'adicionais' && f.id < '154') return false
+    const selecao = f.selecao ? 'seleção ' + String(f.selecao).padStart(2, '0') : ''
+    const termos = normalize([f.id, f.titulo, f.texto, selecao].join(' '))
+    return query.every(term => /^\d{3}$/.test(term) ? f.id === term : termos.includes(term))
+  })
+}
+
 function renderLista() {
-  const query = normalize(pesquisa.trim())
-  const fichas = lerFichas().filter(f => {
-    const termos = normalize([f.id, f.titulo, f.texto, f.selecao, String(f.selecao || '').padStart(2, '0')].join(' '))
-    return (filtro !== 'selecao' || f.selecao) && query.split(/\s+/).every(term => termos.includes(term))
-  }).sort((a, b) => (a.selecao || 999) - (b.selecao || 999) || a.id.localeCompare(b.id))
+  const fichas = filtrarFichas(listarFichas())
   document.querySelector('#count').textContent = fichas.length + (fichas.length === 1 ? ' ficha' : ' fichas')
-  document.querySelector('#lista').innerHTML = fichas.map(artigo).join('') ||
-    '<p class="muted">Nenhuma ficha corresponde à busca.</p>'
+  document.querySelector('#lista').innerHTML = fichas.length ?
+    '<ul class="galeria" role="list">' + fichas.map(ficha => miniatura(ficha)).join('') + '</ul>' :
+    '<div class="vazio"><p>Nenhuma ficha corresponde à busca.</p><button type="button" id="limpar">Limpar filtros</button></div>'
+}
+
+function listarFichas() {
+  return lerFichas().sort((a, b) => (a.selecao || 999) - (b.selecao || 999) || a.id.localeCompare(b.id))
+}
+
+function lerDocumento(nome) {
+  const [, titulo, corpo] = /^\uFEFF?# ([^\r\n]+)\r?\n([\s\S]*)/.exec(documentos[nome]) ||
+    ['', nome, documentos[nome]]
+  return { titulo, corpo }
+}
+
+function cabecalhoDocumento(nome, titulo) {
+  return '<div class="card-head"><h2>' + escape(titulo) + '</h2>' +
+    botaoEditar('data-arquivo', nome, 'Editar') + '</div>'
+}
+
+function renderDocumento(nome, id) {
+  const { titulo, corpo } = lerDocumento(nome)
+  return '<section class="document" id="' + id + '" tabindex="-1">' +
+    cabecalhoDocumento(nome, titulo) + renderMarkdown(corpo) + '</section>'
+}
+
+function renderGrupoDocumental(arquivo, aba, hash) {
+  const { titulo, corpo } = lerDocumento(arquivo)
+  const [introducao, ...temas] = corpo.split(/(?=^##[ \t])/m)
+  const secoes = temas.map(tema => {
+    const [heading, ...linhas] = tema.split(/\r?\n/)
+    const nome = heading.slice(3).trim()
+    const id = aba + '-' + normalize(nome).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+    return { nome, id, texto: linhas.join('\n') }
+  })
+  const emTecnicas = aba === 'tecnicas'
+  const atalhos = emTecnicas ? [...secoes, { nome: 'Diagnóstico da build', id: 'diagnostico' }] : secoes
+  const fichas = emTecnicas ? null : new Map(lerFichas().map(ficha => [ficha.id, ficha]))
+  content.innerHTML = '<div class="documentos-layout"><nav class="documentos-indice" aria-label="Tópicos da aba">' +
+    '<h2>Nesta aba</h2>' + atalhos.map(({ nome, id }) =>
+      '<a href="#' + id + '"' + (id === hash ? ' aria-current="location"' : '') + '>' + escape(nome) + '</a>').join('') +
+    '</nav><div><section class="document">' +
+    cabecalhoDocumento(arquivo, titulo) + renderMarkdown(introducao) + '</section>' +
+    secoes.map(({ nome, id, texto }) => '<section class="document documento-tema" id="' + id +
+      '" tabindex="-1"><h2>' + escape(nome) + '</h2>' +
+      (fichas ? renderColecao(texto, fichas) : renderMarkdown(texto)) + '</section>').join('') +
+    (emTecnicas ? renderDocumento('diagnostico-build-local.md', 'diagnostico') : '') + '</div></div>'
+}
+
+function renderColecao(texto, fichas) {
+  const itens = texto.trim().split(/\r?\n/).map(linha =>
+    /^- \[[^\]]+\]\(fichas\.md#ficha-(\d{3})\) — (.+)$/.exec(linha))
+  if (!itens.every(item => item && fichas.has(item[1]))) return renderMarkdown(texto)
+
+  return '<ul class="galeria galeria-referencias" role="list">' +
+    itens.map(([, id, descricao]) => miniatura(fichas.get(id), descricao)).join('') + '</ul>'
 }
 
 function render() {
   const hash = location.hash.slice(1)
-  tab = ['tecnicas', 'referencias'].includes(hash) ? hash : 'fichas'
+  const emTecnicas = /^(?:tecnicas(?:-[a-z0-9-]+)?|diagnostico)$/.test(hash)
+  const emReferencias = /^referencias(?:-[a-z0-9-]+)?$/.test(hash)
+  const tab = emReferencias ? 'referencias' : emTecnicas ? 'tecnicas' : 'fichas'
   for (const link of document.querySelectorAll('[data-tab]')) {
     if (link.dataset.tab === tab) link.setAttribute('aria-current', 'page')
     else link.removeAttribute('aria-current')
   }
-  const notice = conectado ? '' : '<p class="notice">Modo de consulta. Execute <strong>abrir-relatorio.cmd</strong> para editar e salvar os Markdown.</p>'
   if (tab === 'fichas') {
-    content.innerHTML = notice + '<div class="toolbar"><input type="search" id="search" aria-label="Buscar fichas" placeholder="Buscar por número, título ou análise">' +
-      '<select id="filter" aria-label="Filtrar fichas"><option value="todos">Todas as fichas</option><option value="selecao">Seleção 01–57</option></select>' +
-      '<select id="arquivo" aria-label="Lote Markdown"><option value="">Editar um lote Markdown</option>' +
-      lotes.map(lote => '<option>' + lote + '</option>').join('') + '</select></div><p class="muted" id="count" aria-live="polite"></p><div id="lista"></div>'
+    if (/^ficha-\d{3}$/.test(hash)) {
+      const fichas = listarFichas()
+      const ficha = fichas.find(item => 'ficha-' + item.id === hash)
+      if (ficha) renderFicha(ficha, fichas)
+      else content.innerHTML = '<div class="vazio"><h2>Ficha não encontrada</h2><a href="#fichas">Voltar à galeria</a></div>'
+      return
+    }
+    content.innerHTML = '<div class="catalogo-cabecalho"><h2>Fichas de referência</h2>' +
+      botaoEditar('data-arquivo', catalogo, 'Editar catálogo') + '</div>' +
+      '<div class="toolbar"><label for="search">Buscar fichas</label><input type="search" id="search" placeholder="Ex. 067, grimórios ou animação">' +
+      '<label for="filter">Coleção</label><select id="filter"><option value="todos">Todas as fichas</option>' +
+      '<option value="selecao">Seleção original</option><option value="adicionais">Enviadas ao projeto</option></select></div>' +
+      '<p class="muted" id="count" aria-live="polite"></p><div id="lista"></div>'
     const search = document.querySelector('#search')
     search.value = pesquisa
     const filter = document.querySelector('#filter')
     filter.value = filtro
     search.addEventListener('input', () => { pesquisa = search.value; renderLista() })
     filter.addEventListener('change', () => { filtro = filter.value; renderLista() })
-    document.querySelector('#arquivo').addEventListener('change', event => {
-      if (event.target.value) abrirEditor(event.target.value)
-      event.target.value = ''
-    })
     renderLista()
-    if (/^ficha-\d{3}$/.test(hash)) requestAnimationFrame(() => document.getElementById(hash)?.scrollIntoView())
     return
   }
-  const nomes = tab === 'tecnicas'
-    ? [['tecnicas-para-estudo.md', 'Guia de técnicas'], ['diagnostico-build-local.md', 'Diagnóstico da build']]
-    : [['README.md', 'Visão geral'], ['referencias-pinterest.md', 'Caderno de referências']]
-  content.innerHTML = notice + nomes.map(([nome, titulo]) =>
-    '<section class="document"><div class="card-head"><h2>' + titulo + '</h2><button data-arquivo="' + nome +
-    '">Editar</button></div>' + renderMarkdown(documentos[nome].replace(/^\uFEFF?# .+\r?\n/, '')) + '</section>').join('')
+  renderGrupoDocumental(emTecnicas ? guia : referencias, tab, hash)
 }
 
 function abrirEditor(arquivo, ficha) {
@@ -174,24 +274,51 @@ function abrirEditor(arquivo, ficha) {
   editor.showModal()
 }
 
-function validarLote(arquivo, before, after) {
-  if (!lotes.includes(arquivo)) return
-  const ids = texto => lerFichas({ ...documentos, [arquivo]: texto })
-    .filter(f => f.arquivo === arquivo).map(f => f.id).join(',')
-  if (ids(before) !== ids(after)) throw new Error('Mantenha os títulos numerados das fichas e a ordem deles neste lote.')
+function validarCatalogo(arquivo, before, after) {
+  if (arquivo !== catalogo) return
+  const estrutura = texto => lerFichas({ [catalogo]: texto }).map(f => f.id + ':' + f.src).join(',')
+  if (estrutura(before) !== estrutura(after)) {
+    throw new Error('Mantenha os IDs, as âncoras, os caminhos das imagens e a ordem das fichas.')
+  }
 }
 
 document.addEventListener('click', event => {
+  const link = event.target.closest('a[data-abrir]')
+  if (link?.closest('#lista') && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+    retorno = { id: link.dataset.abrir, scroll: window.scrollY }
+  }
   const btn = event.target.closest('button')
   if (!btn) return
   if (btn.dataset.ficha) {
     const ficha = lerFichas().find(item => item.id === btn.dataset.ficha)
-    abrirEditor(ficha.arquivo, ficha)
+    abrirEditor(catalogo, ficha)
+  }
+  if (btn.dataset.ampliar) {
+    const ficha = lerFichas().find(item => item.id === btn.dataset.ampliar)
+    const imagem = ampliacao.querySelector('img')
+    imagem.alt = ficha.titulo
+    imagem.src = ficha.src
+    ampliacao.querySelector('#ampliacao-titulo').textContent = ficha.titulo
+    ampliacao.showModal()
+  }
+  if (btn.id === 'limpar') {
+    pesquisa = ''
+    filtro = 'todos'
+    render()
+    document.querySelector('#search').focus()
   }
   if (btn.dataset.arquivo) abrirEditor(btn.dataset.arquivo)
   if (['cancel', 'cancel-top'].includes(btn.id) && !save.disabled) editor.close()
 })
 editor.addEventListener('cancel', event => { if (save.disabled) event.preventDefault() })
+
+content.addEventListener('error', event => {
+  if (event.target.tagName !== 'IMG') return
+  event.target.hidden = true
+  event.target.nextElementSibling.hidden = false
+  const figura = event.target.closest('figure')
+  if (figura) for (const botao of figura.querySelectorAll('[data-ampliar]')) botao.disabled = true
+}, true)
 
 document.querySelector('#editor-form').addEventListener('submit', async event => {
   event.preventDefault()
@@ -204,11 +331,12 @@ document.querySelector('#editor-form').addEventListener('submit', async event =>
     if (ficha) {
       const [titulo, ...analise] = texto.split('\n')
       if (!titulo.trim() || !analise.join('\n').trim()) throw new Error('Preencha o título e a análise.')
-      novo = original.slice(0, ficha.inicio) + '## ' + ficha.id + ' — ' + titulo.trim() + '\n\n' +
-        analise.join('\n').trim() + '\n\n' + (ficha.metadata ? ficha.metadata + '\n\n' : '') +
-        original.slice(ficha.fim)
+      const secao = ['## ' + ficha.id + ' — ' + titulo.trim(), '[Imagem](../' + ficha.src + ')',
+        analise.join('\n').trim(), ficha.metadata].filter(Boolean).join('\n\n')
+      const restante = original.slice(ficha.fim)
+      novo = original.slice(0, ficha.inicio) + secao + (restante ? '\n\n' + restante : '\n')
     }
-    validarLote(arquivo, original, novo)
+    validarCatalogo(arquivo, original, novo)
     const response = await fetch('/api/documentos?nome=' + encodeURIComponent(arquivo), {
       method:'PUT', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ before:original, text:novo }),
     })
@@ -227,20 +355,42 @@ document.querySelector('#editor-form').addEventListener('submit', async event =>
 })
 
 window.addEventListener('hashchange', () => {
-  if (location.hash.startsWith('#ficha-')) { pesquisa = ''; filtro = 'todos' }
   render()
-  if (!location.hash.startsWith('#ficha-')) window.scrollTo(0,0)
+  posicionarPagina(location.hash.startsWith('#ficha-'))
 })
 
+function posicionarPagina(focarFicha = false) {
+  const hash = location.hash
+  const tema = document.getElementById(hash.slice(1))
+  if (tema?.matches('.document')) {
+    tema.focus({ preventScroll: true })
+    tema.scrollIntoView()
+    return
+  }
+  if ((!hash || hash === '#fichas') && retorno) {
+    window.scrollTo(0, retorno.scroll)
+    document.querySelector('[data-abrir="' + retorno.id + '"]')?.focus({ preventScroll: true })
+    return
+  }
+  window.scrollTo(0, 0)
+  if (focarFicha) content.querySelector('.ficha h2')?.focus({ preventScroll: true })
+}
+
 async function iniciar() {
-  if (local) {
+  if (location.hostname === '127.0.0.1' && location.port === '4178') {
     try {
       const response = await fetch('/api/documentos')
       if (!response.ok) throw new Error('Relatório indisponível')
-      documentos = await response.json()
-      conectado = true
+      const atualizados = await response.json()
+      if (Object.keys(copia).every(nome => typeof atualizados[nome] === 'string')) {
+        documentos = atualizados
+        conectado = true
+      } else {
+        aviso('Reinicie o servidor local para editar o catálogo.')
+      }
     } catch { aviso('Não foi possível conectar ao editor. Mostrando a cópia de consulta.') }
   }
   render()
+  posicionarPagina()
 }
 iniciar()

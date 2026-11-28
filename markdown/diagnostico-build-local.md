@@ -1,6 +1,6 @@
 # Diagnóstico da build local
 
-Teste curto no Windows. Observei a entrada, o menu offline e os primeiros segundos da onda 1 com arco. A cópia local apontava para `3e7081c`. A consulta da branch `main` no GitHub retornou `155a339`. O `git pull --ff-only` falhou por permissão na pasta da cópia existente. As observações abaixo se referem à build local.
+Teste no Windows com a build local `3e7081c`. Observei a entrada, o menu offline e os primeiros segundos da onda 1 com arco. Na ocasião, a branch `main` no GitHub apontava para `155a339` e o `git pull --ff-only` falhou por permissão na pasta da cópia local.
 
 ## Entrada e menu
 

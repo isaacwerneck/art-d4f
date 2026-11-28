@@ -1,0 +1,23 @@
+RELATÓRIO DE DIREÇÃO VISUAL — DUNGEON FOR FUN
+
+Para ler e editar, execute abrir-relatorio.cmd no Windows.
+O relatório abre em http://127.0.0.1:4178/. Mantenha a janela do terminal aberta.
+Se preferir iniciar pelo terminal, use: node servidor.cjs
+É necessário ter Node.js instalado. O servidor escuta apenas neste computador.
+
+Para consultar sem servidor, abra index.html. Alterações salvas pelo editor
+aparecem imediatamente na versão servida em http://127.0.0.1:4178/.
+Para atualizar a cópia de consulta, rode: node servidor.cjs --atualizar-copia
+
+Na aba Fichas, busque pelo número, título ou termo da análise e abra uma
+miniatura. Use Anterior e Próxima para percorrer os resultados da busca.
+A opção Galeria volta para a mesma busca. Use Ampliar para ver a imagem.
+O filtro Enviadas ao projeto reúne as fichas 154 a 157.
+
+No servidor local, use Editar ficha ou Editar catálogo. As duas opções
+gravam em markdown/fichas.md.
+Na aba Técnicas, você pode editar o guia e o diagnóstico.
+Na aba Referências, você pode editar a direção de arte e as notas de pesquisa.
+
+Os arquivos gravados ficam na subpasta markdown desta pasta.
+As imagens ficam na subpasta imagens. Mantenha a pasta inteira junta.
