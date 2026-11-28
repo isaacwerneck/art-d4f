@@ -18,6 +18,7 @@ No servidor local, use Editar ficha ou Editar catálogo. As duas opções
 gravam em markdown/fichas.md.
 Na aba Técnicas, você pode editar o guia e o diagnóstico.
 Na aba Referências, você pode editar a direção de arte e as notas de pesquisa.
+Na aba Tecnologias, você pode editar o catálogo em markdown/tecnologias.md.
 
 Os arquivos gravados ficam na subpasta markdown desta pasta.
 As imagens ficam na subpasta imagens. Mantenha a pasta inteira junta.

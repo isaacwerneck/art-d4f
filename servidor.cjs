@@ -8,6 +8,7 @@ const host = '127.0.0.1'
 const origin = 'http://' + host + ':' + port
 const docs = [
   'fichas.md', 'referencias-pinterest.md', 'tecnicas-para-estudo.md', 'diagnostico-build-local.md',
+  'tecnologias.md',
 ]
 const assets = new Set(['index.html', 'estilos.css', 'relatorio.js', 'dados.js'])
 const types = {

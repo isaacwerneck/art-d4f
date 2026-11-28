@@ -4,6 +4,7 @@ const copia = window.relatorioInicial.documentos
 const catalogo = 'fichas.md'
 const guia = 'tecnicas-para-estudo.md'
 const referencias = 'referencias-pinterest.md'
+const tecnologias = 'tecnologias.md'
 const content = document.querySelector('#content')
 const editor = document.querySelector('#editor')
 const ampliacao = document.querySelector('#ampliacao')
@@ -33,6 +34,8 @@ function hrefSeguro(value) {
   }
   if (arquivo === referencias) return '#referencias'
   if (arquivo === guia) return '#tecnicas'
+  if ((arquivo === tecnologias || !arquivo) && /^tecnologias(?:-[a-z0-9-]+)?$/.test(ancora)) return '#' + ancora
+  if (arquivo === tecnologias) return '#tecnologias'
   if (arquivo === 'diagnostico-build-local.md') return '#diagnostico'
   return ''
 }
@@ -76,12 +79,14 @@ function renderMarkdown(texto) {
       blocos.push(table + '</tbody></table></div>')
       continue
     }
-    if (/^[-*]\s/.test(linha)) {
+    const lista = /^[-*]\s/.test(linha) ? /^[-*]\s+/ : /^\d+\.\s+/.test(linha) ? /^\d+\.\s+/ : null
+    if (lista) {
+      const tag = /^\d/.test(linha) ? 'ol' : 'ul'
       const items = []
-      while (i < linhas.length && /^[-*]\s/.test(linhas[i].trim())) {
-        items.push('<li>' + inline(linhas[i++].trim().slice(2)) + '</li>')
+      while (i < linhas.length && lista.test(linhas[i].trim())) {
+        items.push('<li>' + inline(linhas[i++].trim().replace(lista, '')) + '</li>')
       }
-      blocos.push('<ul>' + items.join('') + '</ul>')
+      blocos.push('<' + tag + '>' + items.join('') + '</' + tag + '>')
       continue
     }
     blocos.push('<p>' + inline(linha) + '</p>')
@@ -198,6 +203,14 @@ function renderDocumento(nome, id) {
     cabecalhoDocumento(nome, titulo) + renderMarkdown(corpo) + '</section>'
 }
 
+function renderRecursos(texto) {
+  const [introducao, ...recursos] = texto.split(/(?=^###[ \t])/m)
+  return renderMarkdown(introducao) + (recursos.length
+    ? '<div class="recursos-grid">' + recursos.map(recurso =>
+      '<div class="recurso">' + renderMarkdown(recurso) + '</div>').join('') + '</div>'
+    : '')
+}
+
 function renderGrupoDocumental(arquivo, aba, hash) {
   const { titulo, corpo } = lerDocumento(arquivo)
   const [introducao, ...temas] = corpo.split(/(?=^##[ \t])/m)
@@ -209,7 +222,12 @@ function renderGrupoDocumental(arquivo, aba, hash) {
   })
   const emTecnicas = aba === 'tecnicas'
   const atalhos = emTecnicas ? [...secoes, { nome: 'Diagnóstico da build', id: 'diagnostico' }] : secoes
-  const fichas = emTecnicas ? null : new Map(lerFichas().map(ficha => [ficha.id, ficha]))
+  const fichas = aba === 'referencias' ? new Map(lerFichas().map(ficha => [ficha.id, ficha])) : null
+  const renderTema = {
+    referencias: texto => renderColecao(texto, fichas),
+    tecnicas: renderMarkdown,
+    tecnologias: renderRecursos,
+  }[aba]
   content.innerHTML = '<div class="documentos-layout"><nav class="documentos-indice" aria-label="Tópicos da aba">' +
     '<h2>Nesta aba</h2>' + atalhos.map(({ nome, id }) =>
       '<a href="#' + id + '"' + (id === hash ? ' aria-current="location"' : '') + '>' + escape(nome) + '</a>').join('') +
@@ -217,7 +235,7 @@ function renderGrupoDocumental(arquivo, aba, hash) {
     cabecalhoDocumento(arquivo, titulo) + renderMarkdown(introducao) + '</section>' +
     secoes.map(({ nome, id, texto }) => '<section class="document documento-tema" id="' + id +
       '" tabindex="-1"><h2>' + escape(nome) + '</h2>' +
-      (fichas ? renderColecao(texto, fichas) : renderMarkdown(texto)) + '</section>').join('') +
+      renderTema(texto) + '</section>').join('') +
     (emTecnicas ? renderDocumento('diagnostico-build-local.md', 'diagnostico') : '') + '</div></div>'
 }
 
@@ -234,7 +252,8 @@ function render() {
   const hash = location.hash.slice(1)
   const emTecnicas = /^(?:tecnicas(?:-[a-z0-9-]+)?|diagnostico)$/.test(hash)
   const emReferencias = /^referencias(?:-[a-z0-9-]+)?$/.test(hash)
-  const tab = emReferencias ? 'referencias' : emTecnicas ? 'tecnicas' : 'fichas'
+  const emTecnologias = /^tecnologias(?:-[a-z0-9-]+)?$/.test(hash)
+  const tab = emTecnologias ? 'tecnologias' : emReferencias ? 'referencias' : emTecnicas ? 'tecnicas' : 'fichas'
   for (const link of document.querySelectorAll('[data-tab]')) {
     if (link.dataset.tab === tab) link.setAttribute('aria-current', 'page')
     else link.removeAttribute('aria-current')
@@ -262,7 +281,7 @@ function render() {
     renderLista()
     return
   }
-  renderGrupoDocumental(emTecnicas ? guia : referencias, tab, hash)
+  renderGrupoDocumental({ tecnicas: guia, referencias, tecnologias }[tab], tab, hash)
 }
 
 function abrirEditor(arquivo, ficha) {
