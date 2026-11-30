@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dungeon for Fun · Direção visual</title>
+  <title>Dungeon for Fun · Documentação do jogo</title>
   <link rel="stylesheet" href="estilos.css">
   <script src="dados.js" defer></script>
   <script src="relatorio.js" defer></script>
@@ -11,13 +11,35 @@
 <body>
   <header class="header">
     <div class="wrap">
-      <p class="project">Dungeon for Fun</p>
-      <h1>Direção visual</h1>
-      <nav class="tabs" aria-label="Relatório">
+      <div class="header-top">
+        <div>
+          <p class="project">Dungeon for Fun</p>
+          <h1>Documentação do jogo</h1>
+        </div>
+        <a class="troca-modo" id="troca-modo" href="#jogo">Ver documentação do jogo<span aria-hidden="true"></span></a>
+      </div>
+      <nav class="tabs" id="abas-estudos" aria-label="Estudos e referências">
         <a href="#fichas" data-tab="fichas">Fichas</a>
+        <a href="#jogabilidade" data-tab="jogabilidade">Jogabilidade</a>
         <a href="#tecnicas" data-tab="tecnicas">Técnicas</a>
         <a href="#referencias" data-tab="referencias">Referências</a>
         <a href="#tecnologias" data-tab="tecnologias">Tecnologias</a>
+      </nav>
+      <nav class="tabs" id="abas-jogo" aria-label="Documentação do jogo" hidden>
+        <a href="#jogo" data-tab="jogo">Visão geral</a>
+        <a href="#historia" data-tab="historia">História</a>
+        <a href="#personagem" data-tab="personagem">Personagem</a>
+        <a href="#hud" data-tab="hud">HUD</a>
+        <a href="#menus" data-tab="menus">Menus</a>
+        <a href="#inimigos" data-tab="inimigos">Inimigos</a>
+        <a href="#habilidades" data-tab="habilidades">Habilidades</a>
+        <a href="#armas" data-tab="armas">Armas</a>
+        <a href="#cartas" data-tab="cartas">Cartas</a>
+        <a href="#itens" data-tab="itens">Itens</a>
+        <a href="#ondas" data-tab="ondas">Ondas</a>
+        <a href="#progressao" data-tab="progressao">Progressão</a>
+        <a href="#mundo" data-tab="mundo">Mundo</a>
+        <a href="#audio" data-tab="audio">Áudio</a>
       </nav>
     </div>
   </header>

@@ -2,6 +2,8 @@
 
 Teste no Windows com a build local `3e7081c`. Observei a entrada, o menu offline e os primeiros segundos da onda 1 com arco. Na ocasião, a branch `main` no GitHub apontava para `155a339` e o `git pull --ff-only` falhou por permissão na pasta da cópia local.
 
+As observações abaixo descrevem a versão examinada. A [proposta de combate](jogabilidade.md) e a [direção de arte](referencias-pinterest.md) registram as decisões e ideias do projeto.
+
 ## Entrada e menu
 
 O chapéu acima do título dá à tela uma forma própria. A tipografia pixel também estabelece um ponto de continuidade com o HUD. Na entrada, o formulário e os retângulos escuros dominam a composição. No menu offline, o botão de nova partida tem destaque claro, enquanto o painel do ranking vazio ocupa boa parte da lateral direita e chama atenção para a mensagem vermelha de erro. Há pouco da cor e da ação da partida nessa primeira impressão.

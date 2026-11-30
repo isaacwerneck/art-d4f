@@ -1,7 +1,7 @@
-RELATÓRIO DE DIREÇÃO VISUAL — DUNGEON FOR FUN
+DOCUMENTAÇÃO DO JOGO — DUNGEON FOR FUN
 
 Para ler e editar, execute abrir-relatorio.cmd no Windows.
-O relatório abre em http://127.0.0.1:4178/. Mantenha a janela do terminal aberta.
+A documentação abre em http://127.0.0.1:4178/. Mantenha a janela do terminal aberta.
 Se preferir iniciar pelo terminal, use: node servidor.cjs
 É necessário ter Node.js instalado. O servidor escuta apenas neste computador.
 
@@ -16,6 +16,7 @@ O filtro Enviadas ao projeto reúne as fichas 154 a 157.
 
 No servidor local, use Editar ficha ou Editar catálogo. As duas opções
 gravam em markdown/fichas.md.
+Na aba Jogabilidade, você pode editar o guia em markdown/jogabilidade.md.
 Na aba Técnicas, você pode editar o guia e o diagnóstico.
 Na aba Referências, você pode editar a direção de arte e as notas de pesquisa.
 Na aba Tecnologias, você pode editar o catálogo em markdown/tecnologias.md.

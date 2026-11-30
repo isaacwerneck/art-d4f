@@ -8,7 +8,9 @@ const host = '127.0.0.1'
 const origin = 'http://' + host + ':' + port
 const docs = [
   'fichas.md', 'referencias-pinterest.md', 'tecnicas-para-estudo.md', 'diagnostico-build-local.md',
-  'tecnologias.md',
+  'tecnologias.md', 'jogabilidade.md',
+  'jogo.md', 'historia.md', 'personagem.md', 'hud.md', 'menus.md', 'inimigos.md',
+  'habilidades.md', 'armas.md', 'cartas.md', 'itens.md', 'ondas.md', 'progressao.md', 'mundo.md', 'audio.md',
 ]
 const assets = new Set(['index.html', 'estilos.css', 'relatorio.js', 'dados.js'])
 const types = {
@@ -80,11 +82,12 @@ const server = http.createServer(async (req, res) => {
 })
 
 server.on('error', error => {
-  console.error(error.code === 'EADDRINUSE' ? 'A porta 4178 está ocupada. Verifique se o relatório já está rodando.' : error.message)
+  console.error(error.code === 'EADDRINUSE' ? 'A porta 4178 está ocupada. Verifique se o servidor da documentação já está rodando.' : error.message)
   process.exitCode = 1
 })
 async function atualizarCopia() {
-  const dados = JSON.stringify({ documentos: await lerDocumentos() })
+  const mago = JSON.parse(await fs.readFile(path.join(__dirname, 'imagens/mago.json'), 'utf8'))
+  const dados = JSON.stringify({ documentos: await lerDocumentos(), mago })
   await fs.writeFile(path.join(__dirname, 'dados.js'), 'window.relatorioInicial = ' + dados + ';\n')
   console.log('Cópia de consulta atualizada em dados.js.')
 }
@@ -95,7 +98,7 @@ if (process.argv.includes('--atualizar-copia')) {
     process.exitCode = 1
   })
 } else server.listen(port, host, () => {
-  console.log('Relatório aberto em ' + origin + '/')
+  console.log('Documentação do jogo aberta em ' + origin + '/')
   console.log('Mantenha esta janela aberta enquanto estiver editando.')
   if (process.argv.includes('--abrir') && process.platform === 'win32') {
     require('node:child_process').spawn('explorer.exe', [origin + '/'], { stdio: 'ignore' }).on('error', () => {})

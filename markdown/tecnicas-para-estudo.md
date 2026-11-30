@@ -2,6 +2,17 @@
 
 Hipóteses de direção visual para comparar em protótipos e validar no tamanho real do Dungeon for Fun. A [ficha 067 · Elenco sobre preto](fichas.md#ficha-067) é a referência principal para um elenco vibrante, reconhecível à primeira vista, com acabamento retrô coerente e animação fluida.
 
+Escolha a seção pelo problema que você quer resolver.
+
+| Problema | Onde começar |
+| --- | --- |
+| Os inimigos parecem iguais de longe | [Elenco e silhuetas](tecnicas-para-estudo.md#elenco-e-silhuetas) |
+| O sprite se mistura ao chão ou o material não aparece | [Cor e materiais](tecnicas-para-estudo.md#cor-e-materiais) |
+| O golpe parece leve ou o aviso passa despercebido | [Animação e efeitos](tecnicas-para-estudo.md#animacao-e-efeitos) |
+| Ícones e itens perdem identidade no tamanho do jogo | [Equipamento e ícones](tecnicas-para-estudo.md#equipamento-e-icones) |
+| A arena parece uniforme ou disputa atenção com o combate | [Cenários e biomas](tecnicas-para-estudo.md#cenarios-e-biomas) |
+| O menu e a arena parecem de jogos diferentes | [Interface e primeira impressão](tecnicas-para-estudo.md#interface-e-primeira-impressao) |
+
 ## Elenco e silhuetas
 
 ### Formas que comunicam personalidade e função

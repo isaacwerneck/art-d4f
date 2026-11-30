@@ -46,6 +46,10 @@ pinterest_e1_AfqPShw5cG2QUo8AFZJOIASQ-PnrEw3fdU1uC-0hr8LjvUQMallU.png · 600 × 
 
 O rosto branco recortado no escuro concentra a atenção. Testar um inimigo com um sinal facial forte e roupa silenciosa.
 
+**Padrão visual.** A aba do chapéu corta a silhueta de lado a lado, e o bico aponta para o lado oposto à folha. A máscara clara concentra o maior contraste do rosto. O verde se repete na folha, no frasco e nos pés, enquanto as massas marrons da roupa sustentam a figura.
+
+**Aplicação no D4F.** Para um alquimista original, definir primeiro um recorte reconhecível de cabeça ou equipamento. Se o frasco sinalizar uma ação, concentrar o verde mais claro nele durante a preparação. Conferir se a máscara e o frasco seguem distinguíveis sobre a grama e em meio a projéteis.
+
 pinterest_e1_AfqPShw5w9QFW90t1RrGJv9Dt3me__uvcYR-cm2IKZ_yOs8_92jM.png · 1254 × 1254 px · [Pin](https://www.pinterest.com/pin/e1_AfqPShw5w9QFW90t1RrGJv9Dt3me__uvcYR-cm2IKZ_yOs8_92jM/) · [Link do pin para a fonte](<https://www.etsy.com/shop/wonkydoodleink?ref=seller-platform-mcnav>)
 
 <a name="ficha-005"></a>
@@ -89,6 +93,10 @@ pinterest_e1_AfqPShw8v_7LpkX5Q98CddpOAJS1BwX-PuPfkhlTC1PF7LuL4MZD.jpg · 520 × 
 [Imagem](../imagens/008.jpg)
 
 As vistas de floresta dão contexto às folhas de peças. Conferir árvores e chão em composição antes de aprovar o atlas.
+
+**Padrão visual.** Os três ents preservam tronco, braços baixos e pés abertos. O topo muda de galhos finos a pontas quebradas ou copas cheias. Nos quadros de ataque, um galho ou raiz se estende na direção do golpe. Um clarão claro marca a extremidade, enquanto a sequência de morte dispersa folhas e escurece o corpo.
+
+**Aplicação no D4F.** Separar vegetação do cenário e criatura viva pela pose, pelos pés e pelo sinal de ação. Usar a tira de quadros para estudar a ordem preparação, extensão e impacto. A duração de cada pose segue em aberto: a imagem mostra os quadros, e o ritmo depende de reprodução e comparação na câmera do jogo.
 
 pinterest_e1_AfqPShwA44xNz6g6c7LtPIL9GFMHN0EX_n5doQZluskGhgjLJ4kY.jpg · 1800 × 4800 px · [Pin](https://www.pinterest.com/pin/e1_AfqPShwA44xNz6g6c7LtPIL9GFMHN0EX_n5doQZluskGhgjLJ4kY/) · [Link do pin para a fonte](<https://craftpix.net/product/top-down-pixel-ent-character-sprites/?utm_campaign=SocialNetwork&utm_source=Pinterest&utm_medium=top-down-pixel-ent-character-sprites>)
 
@@ -488,6 +496,10 @@ pinterest_e1_AfqPShxakLG7gvZkHRYAlrtJG4Yaq-XkIYHNvcat1cSLQhWkVhD8.jpg · 360 × 
 
 O contorno indica tipo de recipiente e a cor o conteúdo. Testar se poções de funções diferentes continuam distintas em escala de cinza.
 
+**Padrão visual.** A matriz repete o mesmo formato de vidro em cada coluna e o mesmo líquido em cada linha. Rolha, borda fria e reflexo claro mantêm a categoria quando o recipiente passa de largo para triangular ou estreito.
+
+**Aplicação no D4F.** Escolher uma informação para a forma carregar, como o tipo de uso, e outra para o conteúdo, como a família de efeito. Se duas poções da mesma forma precisarem ser reconhecidas depressa, variar também o símbolo, o nível do líquido ou um detalhe do contorno. Comparar com a [ficha 155](#ficha-155) no tamanho do inventário e sobre o chão.
+
 pinterest_e1_AfqPShxARLzg5IdUK6yi0dEDld7BhRf6DIT6cDM2rvl_pD2lxg81.jpg · 350 × 630 px · [Pin](https://www.pinterest.com/pin/e1_AfqPShxARLzg5IdUK6yi0dEDld7BhRf6DIT6cDM2rvl_pD2lxg81/)
 
 <a name="ficha-043"></a>
@@ -776,6 +788,8 @@ pinterest_e1_AfqPShxQ1VpnIf-a46digJ6a4DUPZk-jn1jvQRX_aTxeqJHsji_S.jpg · 1000 ×
 
 **Aspecto retrô e animação.** O aspecto retrô aparece nos recortes em degraus, nas áreas de cor conectadas e nos vazios que separam braços, armas e mandíbulas. A prancha é estática. Para conservar esse aspecto em movimento, construir primeiro poses-chave legíveis e usar os quadros intermediários para fazer o peso passar entre elas. Elementos como a capa, a cauda ou um acessório podem continuar se movendo depois do corpo.
 
+**Padrão para o elenco.** A boca aberta do tubarão cria um vazio triangular, o cubo se lê por faces grandes e as serpentes por curvas contínuas e dobras. A diferença começa no contorno. A unidade vem dos degraus nítidos e das massas de luz. No D4F, definir um contorno dominante por papel de combate e guardar o contraste mais forte para o ponto que revela a ação. Avaliar o brilho no chão da arena, onde o preto da prancha deixa de separar as formas.
+
 **Teste futuro.** Na fase de desenho, comparar um mago, um inimigo baixo e uma criatura larga, todos originais. Revisar primeiro a silhueta, depois os valores em cinza, a paleta e a leitura sobre a arena durante um ataque. Usar os pins 22 e 25 como referência de acabamento intermediário e o 27 para estudar onde uma figura maior comporta mais luz e sombra. A mesma lógica de forma dominante, cor local e brilho concentrado pode orientar props, biomas e ícones.
 
 pinterest_e1_AfqPShxQXhPWkOi5FUEOGc_S9COr3LNBj04vZ3zeDe_QcMsctt5_.png · 1056 × 896 px · [Pin](https://www.pinterest.com/pin/e1_AfqPShxQXhPWkOi5FUEOGc_S9COr3LNBj04vZ3zeDe_QcMsctt5_/)
@@ -933,6 +947,8 @@ pinterest_e1_AfqPShy4UFWxbM5KG8wQqjwVorjL15cpQ2kRaTYYFDsE5CP8hepg.jpg · 550 × 
 **Leitura visual.** A folha mostra variantes lado a lado. O slime muda de verde para roxo e ganha um objeto preso ao corpo. Um esqueleto recebe coroa e mantém espada, corpo e pose próximos. Os cavaleiros se distinguem pela largura do elmo, pelo desenho do visor e pela rampa de metal. As figuras encapuzadas preservam o vazio do rosto e o cajado como âncoras. Vampiros e espectros variam asa, barra ou cauda. Nas árvores, tronco, raízes e galhos tortos fazem o papel que o capacete e a arma exercem no humanoide.
 
 O contorno escuro, o fundo neutro, a luz concentrada e as massas compactas mantêm parentesco entre materiais bem diferentes. Os acentos quentes nos cavaleiros e olhos ou orbes dos conjuradores ficam reservados às áreas de leitura. A prancha 29 ajuda a definir a energia cromática geral; esta aprofunda como expandir o elenco em famílias e como desenhar variantes.
+
+**O que fica e o que muda.** Nos slimes, o corpo baixo e abaulado permanece enquanto o objeto inclinado rompe o topo. Nos esqueletos, a espada vertical e as pernas abertas sustentam a semelhança, enquanto a coroa muda a altura da cabeça. No D4F, usar uma forma que permaneça em toda a família e mudar a região da silhueta ligada à função nova. Na [fórmula dos inimigos](jogabilidade.md#formula-dos-inimigos), essa mudança deve corresponder a um sinal ou a uma resposta do jogador.
 
 **Teste futuro.** Prototipar um cavaleiro, um conjurador e um inimigo vegetal originais com tratamento comum de contorno e luz. Fazer uma variante de cada preservando a assinatura principal e mudando pelo menos uma forma visível à distância. Conferir as duas versões lado a lado e em combate para ver o que comunica parentesco e função.
 
@@ -1487,6 +1503,8 @@ pinterest_e1_AfqPShzF970-RBX2kpusTBlTVUxVziAE5-EcQ0no4VLBZObwUxRc.webp · 256 ×
 
 **Leitura visual.** As nove figuras ocupam uma grade comum, mas mudam massa, pose e espaços vazios. A abóbora começa pela cabeça redonda e o laranja; a bruxa pela ponta curva e pela vassoura; o fantasma pela barriga clara e pelos braços abertos; o lobisomem pela curva do dorso e pelo focinho. No vampiro, a capa abre uma silhueta triangular. As bordas escuras, cores chapadas e pequenos acentos no rosto ou equipamento dão unidade sem nivelar a expressão.
 
+**Padrão para poses.** O fantasma abre os braços e mantém um miolo claro quase contínuo. O lobisomem concentra a massa no dorso curvo e projeta focinho e garras para a frente. Para um monstro original, decidir para onde a silhueta parece puxar e usar essa direção na preparação do ataque. Depois, fazer a pose do golpe se distinguir pela mudança de peso e pelos vãos, antes de acrescentar brilho.
+
 **Teste futuro.** Usar a imagem para estudar como um inimigo original pode ter uma pose e um acento imediatamente reconhecíveis. Bloquear três silhuetas da nossa prancha 46, testar cada uma parada e em preparação de ataque e só então aplicar uma paleta vibrante como nas 29 e 48. Comparar a leitura no fundo da arena e conferir quem ainda se distingue quando todos aparecem juntos.
 
 pinterest_e1_AfqPShzGPrHZ4pOLsjbCc-tBfTNhcHyh17v5xWhuHLIxgZCl-ZDa.png · 675 × 680 px · [Pin](https://www.pinterest.com/pin/e1_AfqPShzGPrHZ4pOLsjbCc-tBfTNhcHyh17v5xWhuHLIxgZCl-ZDa/) · [Link do pin para a fonte](<https://pbs.twimg.com/media/FgLNIOcacAA_p0B?format=png&name=small>)
@@ -1757,6 +1775,8 @@ pinterest_e1_AfqPShzYpNRDmZrSIGxFyZgNmjq1z-tpkJYLKJhmzUYHLI0_IXvb.jpg · 868 × 
 
 **Aplicação no D4F.** Manter a leitura de grimório pela encadernação e dar a cada escola um material, um motivo focal e um detalhe de perfil. A ficha [071](#ficha-071) ajuda a comparar o que torna o objeto reconhecível fechado e aberto.
 
+**Padrão de família.** Veios quentes no livro de brasa e gavinhas que saem da capa do livro verde usam regiões diferentes para chamar atenção. No ícone pequeno, manter a massa de livro e um motivo dominante. Na arena, o mesmo motivo pode reaparecer no efeito da magia para ligar item e ação.
+
 **Teste futuro.** Desenhar três grimórios originais com perfis diferentes. Comparar em preto sólido e em escala de cinza e depois revisar no inventário e no chão da arena. Ver se é possível distinguir os três sem legenda pelo motivo ou pela borda.
 
 <a name="ficha-155"></a>
@@ -1770,6 +1790,8 @@ pinterest_e1_AfqPShzYpNRDmZrSIGxFyZgNmjq1z-tpkJYLKJhmzUYHLI0_IXvb.jpg · 868 × 
 **Leitura visual.** Frascos compartilham a silhueta com rolha e reflexo de vidro, e o conteúdo cria a diferença. Asas usam simetria, a lâmina e o instrumento cortam a composição em diagonal, o arco abre um vão, e mochila e pergaminho usam massas compactas. Na parte inferior, anéis, flores e objetos finos dependem mais da forma externa, de vazios e de um ou dois contrastes internos. O livro aberto usa partículas que deixam visível a dobra central.
 
 **Aplicação no D4F.** Definir o perfil da categoria antes de distribuir efeitos e detalhes. Concentrar o brilho onde ele explica material ou magia. Usar um sinal de conteúdo para distinguir consumíveis com o mesmo frasco e reservar o espaço vazio dos itens que dependem dele.
+
+**Duas leituras de escala.** Nos ícones maiores, o livro aberto e o instrumento usam partículas ao redor. Nos menores, o vazio dos anéis, o centro claro da flor e a diagonal da espada fazem mais trabalho. Para um mesmo item do D4F, preservar a assinatura quando ele passar do inventário para o chão e reduzir os detalhes que atrapalham nessa escala.
 
 **Teste futuro.** Fazer dois consumíveis e um equipamento originais. Ver os três na escala do inventário e como loot sobre o chão, conferindo se o frasco e o equipamento se reconhecem de imediato e se os consumíveis se distinguem sem depender só da cor.
 
@@ -1785,6 +1807,8 @@ pinterest_e1_AfqPShzYpNRDmZrSIGxFyZgNmjq1z-tpkJYLKJhmzUYHLI0_IXvb.jpg · 868 × 
 
 **Aplicação no D4F.** Variar a disposição das pétalas, o número de flores e a largura do conjunto para definir espécies de bioma. Reaproveitar a forma principal no ícone se alguma espécie também for coletável.
 
+**Padrão de vegetação.** A flor amarela abre pontas a partir de um centro só, a vermelha concentra o volume num círculo e o grupo azul distribui três centros. Esse é um vocabulário de forma para espécies. Se uma delas virar coleta, dar ao estado coletável um sinal que sobreviva sobre a grama sem competir com avisos de ataque.
+
 **Teste futuro.** Montar três plantas originais sobre a grama da build. Comparar a leitura individual, em grupos e junto de um inimigo e um projétil. Dar ao item coletável um sinal consistente e conferir se ele se distingue da vegetação decorativa no tamanho do jogo.
 
 <a name="ficha-157"></a>
@@ -1795,8 +1819,10 @@ pinterest_e1_AfqPShzYpNRDmZrSIGxFyZgNmjq1z-tpkJYLKJhmzUYHLI0_IXvb.jpg · 868 × 
 
 **O que você gostou.** Esta é uma referência de personagem que você considera exemplar para o projeto.
 
-**Leitura visual.** A cabeça grande, a mecha no topo e os olhos azuis fazem o rosto aparecer primeiro. O tecido azul concentra a cor no tronco e nas laterais. O metal cinza aparece em grupos claros no peitoral, nos antebraços e nas botas. Cinto e calça marrons dão continuidade às sombras. O equipamento dourado projeta a silhueta em diagonal, do punho atrás do ombro à lâmina que aparece ao lado do corpo. Os recortes entre braços, tronco e pernas mantêm a pose frontal legível.
+**Leitura visual.** A cabeça grande, a mecha no topo e os olhos azuis fazem o rosto aparecer primeiro. O tecido azul concentra a cor no tronco e nas laterais. O metal cinza aparece em grupos claros no peitoral, nos antebraços e nas botas. Cinto e calça marrons dão continuidade às sombras. O punho atrás do ombro e a lâmina junto à mão prolongam a silhueta para lados opostos. Os recortes entre braços, tronco e pernas mantêm a pose frontal legível.
 
 **Aplicação no D4F.** Usar a referência como parâmetro de proporção expressiva e economia de detalhe para uma personagem original. Definir uma forma de cabeça reconhecível, uma massa dominante de tecido, um acento de metal e uma diagonal de equipamento que ajude a ler a pose na câmera do jogo.
+
+**Padrão de materiais.** O tecido azul aparece em massas maiores, o metal cinza em blocos mais claros e o dourado nos acabamentos e nas formas que ultrapassam o corpo. Em uma personagem original, escolher o que identifica o corpo quando ela está parada e o que indica o gesto quando ataca. Na escala do jogo, a mão e a lâmina precisam continuar distinguíveis mesmo se parte do detalhe do rosto desaparecer.
 
 **Teste futuro.** Provar duas proporções na célula atual de 32 px e numa amostra maior. Conferir se cabeça, braços, pés e lâmina continuam separados em idle e na antecipação de um golpe. Na vista de jogo, simplificar o rosto e o equipamento até preservar a leitura do gesto sobre a arena.

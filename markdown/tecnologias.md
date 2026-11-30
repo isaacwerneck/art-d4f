@@ -1,16 +1,37 @@
 # Tecnologias
 
-Ferramentas e conhecimentos para produzir, revisar e integrar arte no Dungeon for Fun. As opções externas foram conferidas na documentação. O ambiente local e a integração com o jogo ainda precisam de teste.
+Ferramentas e métodos para desenvolver o Dungeon for Fun, da proposta e do combate aos sprites, mapas e HUD. As integrações externas estão documentadas abaixo. A compatibilidade com o jogo precisa ser conferida na build usada para produção.
 
 ## Escolha por tarefa
 
 | Se queremos… | Primeira opção | O que o teste deve produzir |
 | --- | --- | --- |
-| Desenhar e animar um inimigo | [Aseprite AI Artist e CLI](#tecnologias-sprites-e-animacao) | Fonte editável e spritesheet PNG + JSON |
-| Rascunhar props e pickups | [Generating Dot Assets](#tecnologias-icones-e-props) | PNG transparente revisado no tamanho do jogo |
-| Prototipar uma arena | [Tiled](#tecnologias-tilesets-e-mapas) | Mapa de teste com camadas, obstáculos e pontos de spawn |
-| Planejar HUD e menus | [Figma ou FigJam](#tecnologias-interface-e-referencias) | Esboço do HUD em uma cena de combate |
-| Melhorar a qualidade da pixel art | [Lospec, Pixeli e o guia do projeto](#tecnologias-conhecimento-e-tecnicas) | Critérios de revisão aplicados a um sprite original |
+| Definir a proposta e melhorar a primeira onda | [Design e jogabilidade](jogabilidade.md#design-e-jogabilidade) | Arena curta com decisões de posição, ameaça legível e impacto visível |
+| Organizar ou revisar uma ideia de design | [Skills de documentação e design](tecnologias.md#skills-de-documentacao-e-design) | Uma regra, hipótese ou pergunta no documento que trata do assunto |
+| Revisar o primeiro minuto com jogadores, quando fizer sentido | [Founder Launch](tecnologias.md#revisão-com-jogadores) | Observações sobre entrada, reação ao golpe e vontade de repetir |
+| Desenhar e animar um inimigo | [Aseprite AI Artist e CLI](tecnologias.md#sprites-e-animação) | Fonte editável e spritesheet PNG + JSON |
+| Rascunhar props e pickups | [Generating Dot Assets](tecnologias.md#ícones-e-props) | PNG transparente revisado no tamanho do jogo |
+| Prototipar uma arena | `level-design` e o gerador do jogo, com [Tiled](tecnologias.md#tilesets-e-mapas) para editar um mapa à mão | Arena com espaço para recuar, obstáculos e pontos de spawn |
+| Planejar HUD e menus | `game-ui-ux`, com [Figma ou FigJam](tecnologias.md#interface-e-referências) para esboços compartilhados | HUD legível em uma cena de combate |
+| Melhorar a qualidade da pixel art | [Lospec, Pixeli e o guia do projeto](tecnologias.md#conhecimento-e-técnicas) | Critérios de revisão aplicados a um sprite original |
+| Testar ou empacotar a build Windows | [Validação e build](tecnologias.md#validação-e-build) | Resultado dos testes e executável empacotado |
+
+## Design e jogabilidade
+
+A proposta, a crítica da build e a sequência inicial de trabalho estão em [Design e jogabilidade](jogabilidade.md#design-e-jogabilidade). Use o [guia de jogabilidade](jogabilidade.md) para registrar mudanças nas regras e nas decisões do jogo.
+
+## Skills de documentação e design
+
+| Skills disponíveis | O que ajudam a organizar | Onde registrar |
+| --- | --- | --- |
+| `game-docs` | Dar um lugar a cada regra, registrar decisões e ligar as abas sem duplicar conteúdo | O Markdown que já trata do assunto |
+| `stress-testing-game-concepts` e `game-ai` | Descrever ação, resposta e consequência, questionar escolhas que acabam sempre iguais e identificar o que o inimigo percebe antes de agir | [Jogabilidade](jogabilidade.md) |
+| `level-design` | Organizar rotas, ritmo e combinações de inimigos no espaço da arena | [Fórmula da arena](jogabilidade.md#formula-da-arena) |
+| `directing-game-visuals` e `create-game-assets` | Extrair padrões de referências e definir papéis de silhueta, cor, contraste e movimento | [Direção visual](referencias-pinterest.md#direcao-visual) |
+| `pixel-art-sprites` | Detalhar os estudos de escala, paleta, contorno, tilesets e ciclos | [Técnicas](tecnicas-para-estudo.md) |
+| `game-ui-ux` e `auditing-game-screen-readability` | Organizar o fluxo de telas e identificar informação que precisa ser legível durante uma onda | [Interface e primeira impressão](tecnicas-para-estudo.md#interface-e-primeira-impressao) e [diagnóstico da build](diagnostico-build-local.md) |
+| `game-audio-director` e `audio-design` | Definir clima, prioridade dos avisos de combate e função da música entre ondas | [Perguntas para a próxima rodada](jogabilidade.md#perguntas-para-a-proxima-rodada) para reunir as primeiras decisões de áudio |
+| `evaluating-gameplay-balance` | Comparar estratégias e resultados quando houver dados de partidas | Regras em [Jogabilidade](jogabilidade.md) e observações com a versão correspondente |
 
 ## Como as integrações funcionam
 
@@ -61,7 +82,7 @@ Veja a [documentação de MCP no Codex](https://learn.chatgpt.com/docs/extend/mc
 
 **Skill pública.** Parte de uma imagem gerada, recorta o fundo, pixeliza, ajusta ao canvas e valida o PNG. A paleta pode ser fornecida quando o asset precisar combinar com um conjunto.
 
-**Requisitos.** Gerador de imagens acessível pelo agente, Node para executar os scripts e ImageMagick. No Windows, verificar se o comando chamado pela skill resolve para o executável do ImageMagick.
+**Requisitos.** Gerador de imagens acessível pelo agente, Node para executar os scripts e ImageMagick. A instalação local para Windows usa `magick` e `magick identify`. Rode `magick -version` no PowerShell que vai executar os scripts para conferir o acesso ao executável.
 
 **No Dungeon for Fun.** Rascunhar um pickup e um vaso. Conferir transparência, dimensões, contorno e legibilidade sobre o piso do jogo. Polir o asset escolhido no Aseprite.
 
@@ -134,6 +155,20 @@ Veja a [documentação de MCP no Codex](https://learn.chatgpt.com/docs/extend/mc
 
 [Galeria e benchmark](https://pixeli.pebbly.space/) · [Técnicas para estudo do projeto](tecnicas-para-estudo.md)
 
+## Validação e build
+
+Execute os comandos na raiz do repositório do jogo. O Dungeon for Fun usa JavaScript e raylib.
+
+| Comando | O que verifica |
+| --- | --- |
+| `npm test` | Regras do jogo, contratos de runtime e compatibilidade do catálogo com a cópia local de `db-d4f`. |
+| `npm run validate:art` | Arquivos e manifestos de arte usados no runtime. |
+| `npm run build` | Empacotamento para Windows. O comando recria `dist/dungeon4fun.exe`. |
+
+Durante a [etapa offline](jogo.md#primeira-conversa), falhas na comparação de catálogos entre `dungeon4fun` e `db-d4f` ficam registradas como pendências da etapa online. Continue rodando a suíte e investigue regressões do jogo offline normalmente.
+
+Para controles, consulte `input-systems`. Para colisões, consulte `physics-tuning` e a implementação do jogo. As outras recomendações de skills por tarefa estão em [AGENTS.md](../AGENTS.md).
+
 ## Piloto no Dungeon for Fun
 
 1. Escolher um inimigo original e definir silhueta, escala, paleta e gesto de ataque com base no guia de arte.
@@ -141,3 +176,44 @@ Veja a [documentação de MCP no Codex](https://learn.chatgpt.com/docs/extend/mc
 3. Exportar PNG + JSON e conferir compatibilidade com o manifesto, posição do sprite e sincronização do impacto.
 4. Colocar o inimigo em uma cena com outros inimigos e efeitos. Aprovar quando for possível identificar o inimigo, antecipar o ataque e distinguir o impacto durante a onda.
 5. Registrar as decisões que funcionaram e só então transformá-las em um workflow reutilizável no projeto.
+
+## Revisão com jogadores
+
+### Founder Launch e o primeiro minuto
+
+O Founder é um pacote voltado a posicionamento, concorrência, preço, operação e lançamento. O módulo Founder Launch propõe testar uma hipótese com pessoas antes de investir mais, organizar tarefas por responsável e data e definir quando revisar as decisões. No Dungeon for Fun, essa ideia virou um plano opcional de observação da entrada e da primeira onda. A hipótese é que jogadores de ação 2D no PC conseguem entrar rápido, ler o ataque e querem repetir a rodada. Uma futura validação comercial teria público, canal, preço e um sinal de interesse próprios. [Pacote Founder](https://github.com/Jakeschincariol/founder-skill) · [Founder Launch](https://github.com/Jakeschincariol/founder-skill/blob/main/skills/founder-launch/SKILL.md)
+
+### Preparação e roteiro
+
+1. Fixar build, arena, primeira onda, arma e equipamento inicial. Fazer uma rodada interna para confirmar que a build abre e que o inimigo piloto aparece e ataca. Corrigir bloqueios antes de marcar sessões.
+2. Convidar cinco pessoas com experiências variadas em jogos de ondas, incluindo quem ainda não conhece o Dungeon for Fun. Pedir que comecem uma partida como jogariam em casa. Contar o tempo a partir do menu e deixar jogar por até cinco minutos, observando pedidos de ajuda e a reação ao primeiro ataque.
+3. Perguntar o que a pessoa viu antes de receber dano, o que tentou fazer quando percebeu o ataque e se quer jogar outra rodada. Quando topar, observar se ela inicia outra tentativa.
+
+| Tempo aproximado | Ação |
+| --- | --- |
+| 0–2 min | Abrir a build e pedir que a pessoa comece uma partida. |
+| 2–7 min | Observar a jogada, a reação ao primeiro ataque e os bloqueios. |
+| 7–10 min | Fazer as perguntas, observar se começa outra rodada e fechar as notas. |
+
+### Sinais e decisões
+
+| Sinal | Meta sugerida para a rodada | Ajuste conforme o resultado |
+| --- | --- | --- |
+| Entrada rápida | Pelo menos 4 de 5 iniciam em até 60 segundos sem ajuda adicional. | Se ficar abaixo, simplificar a entrada e reduzir a distração do ranking vazio. |
+| Ataque legível | Pelo menos 4 de 5 entre quem viu o ataque reagem antes do impacto ou descrevem espontaneamente o sinal de preparação depois. | Se ficar abaixo, ajustar pose, contraste ou duração do aviso. Comparar uma mudança principal por rodada. |
+| Vontade de jogar mais | Pelo menos 3 de 5 iniciam uma segunda tentativa. | Se entrada e ataque estiverem claros, mas pouca gente repetir, revisar ritmo da onda, resposta dos controles e feedback do impacto. |
+
+Registrar um identificador de sessão, build, tempo até iniciar a partida, reação ao primeiro ataque, segunda tentativa e uma observação curta. Usar as primeiras cinco sessões para entrada e segunda tentativa. Quando alguém não chegar ao ataque, manter os dados de entrada e marcar a exposição como ausente. Usar sessões extras para completar cinco exposições válidas. Se os três sinais estiverem dentro das metas, adicionar um segundo inimigo que peça uma resposta diferente e comparar na mesma arena.
+
+### Cronograma de referência
+
+O plano local propôs estas datas para dezembro de 2026, condicionadas ao acesso à build e à integração do inimigo. A sequência pode ser retomada quando a equipe quiser fazer a rodada.
+
+| Quando | Responsável | Entrega |
+| --- | --- | --- |
+| 1–3 dez. | Desenvolvimento e arte | Fixar a build, integrar o inimigo e confirmar que o ataque aparece na primeira onda. |
+| 4 dez. | Responsável pelo playtest | Fazer a sessão interna, corrigir bloqueios e preparar o roteiro. |
+| 5–9 dez. | Responsável pelo playtest | Conduzir cinco sessões e reservar horários extras para completar as exposições ao ataque. |
+| 10 dez. | Projeto | Escolher o próximo ajuste a partir dos três sinais. |
+
+Nos dias 7, 14 e 30 após o início da rodada, o plano sugere escolher o maior bloqueio, comparar o resultado de um reteste e decidir se vale preparar uma demo mais ampla e qual hipótese de público investigar.
