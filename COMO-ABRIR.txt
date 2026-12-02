@@ -1,25 +1,12 @@
 DOCUMENTAÇÃO DO JOGO — DUNGEON FOR FUN
 
-Para ler e editar, execute abrir-relatorio.cmd no Windows.
-A documentação abre em http://127.0.0.1:4178/. Mantenha a janela do terminal aberta.
-Se preferir iniciar pelo terminal, use: node servidor.cjs
-É necessário ter Node.js instalado. O servidor escuta apenas neste computador.
+1. Para ler e editar no navegador, execute abrir-relatorio.cmd (ou "npm start" no terminal).
+   O site abre em http://127.0.0.1:4178/. Mantenha o terminal aberto enquanto estiver editando.
 
-Para consultar sem servidor, abra index.html. Alterações salvas pelo editor
-aparecem imediatamente na versão servida em http://127.0.0.1:4178/.
-Para atualizar a cópia de consulta, rode: node servidor.cjs --atualizar-copia
+2. Para apenas consultar sem servidor, abra o arquivo index.html diretamente no navegador.
+   Sempre que editar os arquivos em markdown/ fora do editor do site, rode:
+   npm run build:offline  (ou: node servidor.cjs --atualizar-copia)
 
-Na aba Fichas, busque pelo número, título ou termo da análise e abra uma
-miniatura. Use Anterior e Próxima para percorrer os resultados da busca.
-A opção Galeria volta para a mesma busca. Use Ampliar para ver a imagem.
-O filtro Enviadas ao projeto reúne as fichas 154 a 157.
-
-No servidor local, use Editar ficha ou Editar catálogo. As duas opções
-gravam em markdown/fichas.md.
-Na aba Jogabilidade, você pode editar o guia em markdown/jogabilidade.md.
-Na aba Técnicas, você pode editar o guia e o diagnóstico.
-Na aba Referências, você pode editar a direção de arte e as notas de pesquisa.
-Na aba Tecnologias, você pode editar o catálogo em markdown/tecnologias.md.
-
-Os arquivos gravados ficam na subpasta markdown desta pasta.
-As imagens ficam na subpasta imagens. Mantenha a pasta inteira junta.
+3. O seletor no topo direito alterna entre:
+   - Estudos de arte (Fichas, Jogabilidade, Identidade & Sprites, Animação & VFX, Referências, Tecnologias)
+   - Documentação do jogo (Visão geral, História, Personagens & Stylesheets, HUD, Menus, Inimigos, Habilidades, Armas, Cartas, Itens, Ondas, Progressão, Mundo, Áudio)

@@ -1,45 +1,56 @@
 # Mago
 
-Protagonista jogável do Dungeon for Fun. **Mago** é o nome provisório.
+Primeiro protagonista jogável do Dungeon for Fun. **Mago** é o nome provisório.
 
 ## Identidade e papel no mundo
 
-O passado e as motivações do protagonista ficam em [História](historia.md#personagens).
+- **Personalidade:** divertido, tranquilo e curioso; visual pouco intimidador que contrasta com grande poder mágico (referências de atitude: Luffy e Naruto).
+- **História:** saiu de seu vilarejo de magos rumo à Cidade dos Aventureiros para buscar companheiros e explorar dungeons por diversão. Veja [História](historia.md#o-mago-e-a-primeira-missao).
+- **Em aberto:** definir o nome definitivo.
 
-**Observado na build 3e7081c.** O chapéu azul ajudava a localizar o personagem. Veja o [diagnóstico da build](diagnostico-build-local.md).
+## Conceito visual aprovado
 
-**Em aberto.** Quem é o protagonista, por que ele entra na arena e quais traços do personagem atual você quer preservar?
+![Conceito final aprovado do Mago](../imagens/personagens/mago/conceito-final.png)
 
-## Aparência e silhueta
+- **Silhueta:** corpo esguio, chapéu pontudo alto e torto, poncho assimétrico sobre veste com corda na cintura e botas marrons.
+- **Rosto e contraste:** rosto totalmente na sombra sob a aba do chapéu, destacando apenas os olhos claros e a pedra ciano do cajado curto.
+- **Escala na dupla:** com os pés na mesma linha de chão, o topo do chapéu alinha-se ao topo do elmo do [Cavaleiro](cavaleiro.md). [Comparar dupla final](../imagens/personagens/dupla/mago-e-cavaleiro-final.jpg) · [Referência 067](fichas.md#ficha-067) · [Referência 132](fichas.md#ficha-132)
 
-**No código local.** O jogo registra o atlas Tattermage v8 como candidato ativo em `rendering/uiSystem.js`. O visor abre nesse sprite e permite comparar os candidatos e a referência com manifesto no acervo.
+## Stylesheet e paleta
 
-**Em aberto.** Definir os traços que identificam o Mago de frente, de costas e de perfil. Escolher chapéu, roupa, equipamentos visíveis e paleta com o personagem na escala da partida. Consulte a [direção de arte](referencias-pinterest.md#direcao-visual).
+[[stylesheet mago Em preparação · Turnaround completo (frente, costas e perfis) com detalhamento de chapéu, poncho, robe e cajado]]
 
-## Movimento e controles
+| Função no sprite | Paleta aprovada (sombra → luz) |
+| :--- | :--- |
+| Contorno, tecido ameixa e rosto em sombra | `#19151B`, `#251824`, `#322032`, `#452437`, `#592A43`, `#71344F`, `#833F60` |
+| Calças e punhos azul-escuros | `#181C29`, `#222837`, `#2F364A`, `#41485D` |
+| Couro, mão e madeira do cajado | `#2C211F`, `#44322D`, `#604639`, `#775843` |
+| Cinto e olhos | `#714326`, `#B78339`, `#E2B957`, `#F2D38B` |
+| Faixa do chapéu, borda e cristal | `#124453`, `#157487`, `#2598AA`, `#5CBACA`, `#A2E4DE` |
 
-**No código local.** Estado do jogador e movimento estão em `entities/player.js` e `entities/playerLocomotion.js`. As ações de mobilidade equipáveis têm inventário próprio em [Habilidades](habilidades.md).
+## Combate e ataque básico
 
-**Em aberto.** Definir a sensação desejada para andar, parar, mudar de direção e mirar.
+- **No código local (offline):** selecionável no menu **Characters** (`player.characterId`), com ataque básico próprio em **Espaço** (um toque por disparo; segurar não repete).
+- **Cajado e luz azul:** evento `cast.events.release` no tick **42**; amostra a posição do cursor na soltura e lança um projétil reto a partir da pedra do cajado.
+- **Valores provisórios da run inicial:** dano **2**, velocidade **3,4** unidades/tick, duração **40** ticks (alcance ~136 unidades) e recarga de **90** ticks. Melhorias gerais de projétil, *Dexterity* e *Last Stand* afetam o básico; armas extras vêm das cartas e do Legado.
+- **Módulos no jogo:** `gameplay/characters.js`, `gameplay/basicAttack.js`, `entities/player.js` e `gameplay/combatMotion.js`.
 
-## Combate e equipamentos
+## Spritesheet e animações
 
-**No código local.** `entities/player.js` desenha as armas em camadas separadas do corpo. `gameplay/combatMotion.js` controla a pose de ataque e a recuperação de cada arma. Consulte [Armas](armas.md), [Habilidades](habilidades.md) e [Progressão](progressao.md) para as regras de cada sistema.
+- **Atlas no jogo:** `tattermage-quatro-direcoes.json` (`132` quadros, `12` tags, célula `120 × 124 px`, folha `1440 × 1364 px`, pivô `(60, 116)`, desenhado em `36 × 37` unidades no jogo).
+- **Ações:** `idle` (8 quadros), `walk` (12 quadros) e `cast` (13 quadros) nas quatro direções (`down`, `left`, `up`, `right`).
 
-**Em aberto.** Definir o estilo de combate do Mago e o que precisa distinguir visualmente preparação, golpe e recuperação.
+| Ação | Prévia nas 4 direções |
+| :--- | :--- |
+| Repouso | [Repouso nas quatro direções](../imagens/personagens/mago/repouso-quatro-direcoes.gif) |
+| Caminhada | [Caminhada nas quatro direções](../imagens/personagens/mago/caminhada-quatro-direcoes.gif) |
+| Conjuração | [Ataque nas quatro direções](../imagens/personagens/mago/ataque-quatro-direcoes.gif) |
+| Grade completa | [Quatro vistas juntas](../imagens/personagens/mago/quatro-direcoes.gif) |
 
-## Sprite e animações
+[Fonte Aseprite](../imagens/personagens/mago/mago-quatro-direcoes.aseprite) · [Spritesheet PNG](../imagens/personagens/mago/mago-quatro-direcoes.png) · [Manifesto JSON](../imagens/personagens/mago/mago-quatro-direcoes.json)
 
-| Estado | Como aparece no visor |
-| --- | --- |
-| Andando | Quatro quadros por direção no atlas Tattermage v8. |
-| Idle | Dois quadros por direção no atlas Tattermage v8. |
-| Correndo | Prévia do ciclo de caminhada acelerado. O atlas v8 tem ciclos próprios para caminhada e idle. |
-| Atacando | Sprite em repouso com a arma animada pelas poses do código do jogo. A arma é selecionável. |
-| Tomando dano | Flash de cor aplicado ao sprite em repouso, seguindo a coloração de dano do código do personagem. |
+## Em aberto
 
-**Em aberto.** Decidir quais ações merecem quadros próprios e quais funcionam como efeitos ou camadas. Consulte os [estudos de animação](tecnicas-para-estudo.md#animacao-e-efeitos).
-
-## Sons e feedback
-
-**Em aberto.** Definir como o Mago comunica ataque, acerto, dano e ativação de habilidade por movimento, efeito e som. Consulte [Áudio](audio.md).
+- Criar o **Stylesheet / Turnaround** definitivo do Mago (todas as vistas + separação de peças).
+- Avaliar em playtest a leitura das 4 direções e dos novos tempos de disparo no meio de ondas densas.
+- Definir feedback sonoro específico de conjuração e acerto. Veja [Áudio](audio.md).

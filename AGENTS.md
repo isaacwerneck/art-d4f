@@ -1,44 +1,73 @@
-# Dungeon for Fun
+# Dungeon for Fun · Documentação, GDD e Direção de Arte (`art-d4f`)
 
-Use as skills disponíveis de acordo com a tarefa, mesmo quando o usuário pedir em linguagem natural e sem citar seus nomes. Escolha uma skill principal por objetivo e carregue uma complementar quando houver uma etapa distinta no pedido.
+Repositório mestre de design, direção visual, catálogo de referências, *Stylesheets* de personagens e site local do **Dungeon for Fun**.
 
-| Pedido | Skills a usar |
-| --- | --- |
-| Organizar ideias, registrar decisões ou atualizar o GDD | `game-docs` |
-| Direção de arte, paleta, silhueta e leitura visual | `directing-game-visuals` para definir critérios. Use `auditing-game-screen-readability` para conferir esses critérios em capturas de uma build. |
-| Produzir uma família de sprites, tiles e ícones coerentes | `create-game-assets` para especificar o conjunto e conferir as entregas. |
-| Montar spritesheets ou animar ciclos e ataques | `pixel-art-sprites` para técnica e planejamento. Use `aseprite:animate` para atuar no editor quando o MCP estiver conectado. |
-| Rascunhar pickups, ícones e props com fundo transparente | `generating-dot-assets` para gerar um rascunho e verificar tamanho, transparência e leitura na escala do jogo. |
-| Vibe sonora, trilha, ambiência e identidade dos sons | `game-audio-director` para direção e `audio-design` para eventos, mixagem e variação. Use o [modelo de direção sonora](https://github.com/AlterLab-IEU/AlterLab_GameForge/blob/main/templates/sound-bible.md) como referência para a seção de áudio. |
-| Inimigos, IA, resposta do jogador ou regras de combate | `game-ai` para definir o comportamento. Use `ai-behavior-trees-utility-ai` quando a implementação realmente pedir árvore de comportamento ou seleção por utilidade. Use `implementing-gameplay-invariants` para traduzir regras aprovadas em verificações. |
-| Impacto, animação de combate, shaders, câmera, física e colisões | Selecione conforme o pedido entre `game-feel`, `shader-programming`, `camera-systems` e `physics-tuning`. |
-| Arenas, biomas, geração procedural ou progressão | `level-design`, `procedural-gen`, `roguelike` e `rpg`, conforme a mecânica em discussão. |
-| HUD, menus e controles do jogo | `game-ui-ux` para o HUD e os menus em raylib. Use `input-systems` para ações, remapeamento e controles. Reserve `game-ui-frontend` para projetos de jogo no navegador. |
-| Protótipo, regressão ou desempenho | `prototype-fast`, `implementing-gameplay-invariants` e `performance-optimization`, conforme a pergunta a verificar. |
-| Avaliar ideias de mecânica ou balancear armas, poderes e ondas | `stress-testing-game-concepts` para avaliar propostas e `evaluating-gameplay-balance` para comparar resultados jogáveis. |
-| Preparar sessões com jogadores antes do lançamento | `founder-launch` para o roteiro, as metas e o registro das observações. |
+- **Os arquivos em `markdown/` são a fonte única da verdade de design** para você e para qualquer agente de IA (Codex ou Antigravity).
+- O código jogável e notas estritamente técnicas/ADRs ficam no repositório irmão `../dungeon4fun`.
 
-Use `find-skills` quando a tarefa pedir procurar uma ferramenta ou quando as skills disponíveis não cobrirem uma necessidade concreta. Se uma skill da tabela estiver indisponível, continue com a documentação e as ferramentas já presentes.
+## Roteiro obrigatório de início de sessão (para qualquer IA)
 
-Para gerar ou exportar um asset experimental, use um destino novo. Edite um arquivo-fonte ou altere os manifestos do jogo quando a tarefa pedir essa mudança. A escolha de uma skill por si só não aprova a substituição de um asset existente.
+Ao iniciar uma nova conversa ou antes de propor arte, mecânica ou código novo, leia nesta ordem para nunca perder o fio da meada:
+1. **Este `AGENTS.md`** — regras, skills disponíveis e mapa de documentos.
+2. **[Visão geral do jogo](markdown/jogo.md)** e **[Diagnóstico da build atual](markdown/diagnostico-build-local.md)** — estado atual verificado do jogo e prioridades abertas.
+3. **Os 2 Manuais Oficiais** antes de criar qualquer asset visual ou animação:
+   - [Manual de Identidade Visual e Sprites](markdown/tecnicas-para-estudo.md)
+   - [Manual de Animação, Timing e VFX](markdown/animacao-vfx.md)
+4. **O documento do sistema em foco** (`personagem.md`, `cavaleiro.md`, `inimigos.md`, `mundo.md`, etc.) e, se a tarefa envolver código/runtime, `../dungeon4fun/knowledge/00-inicio/Registro de Trabalho.md`.
 
-O Markdown é a fonte do site. Atualize o documento existente que trata do assunto e use links para fichas e referências. Ao trabalhar no GDD, edite o próprio documento e mantenha o status de ideias, decisões e comportamento verificado na build. Crie documentos adicionais somente quando o usuário pedir, mesmo se o modelo de uma skill sugerir outros arquivos.
+## Foco atual do projeto (onde paramos)
 
-## Game Docs neste repositório
+- **Protagonistas:** arte final da dupla **Mago e Cavaleiro** aprovada (`imagens/personagens/dupla/mago-e-cavaleiro-final.jpg` + retratos individuais `conceito-final.png`). Ambos já possuem seleção e ataque básico próprio no modo offline de `../dungeon4fun`.
+- **Próximos passos prioritários:** construir os **Stylesheets / Turnarounds** de Mago e Cavaleiro (`imagens/personagens/<id>/stylesheet.png`), revisar visualmente inimigos/biomas com o novo padrão oficial (4 direções para inimigos, animação elástica/cartunesca, pisos por bioma com contraste controlado) e fechar decisões em aberto de design antes de implementar em massa no jogo.
 
-A pasta base da documentação é a raiz deste repositório, onde está `index.html`. Aplique o modo de edição no formato existente da `game-docs`. O GDD é distribuído entre os Markdown em `markdown/`, e o site é o índice visual. Use esta estrutura em vez de criar o modelo padrão de pastas da skill.
+## Divisão de responsabilidade entre os repositórios
 
-| Assunto | Markdown de referência | Onde aparece |
-| --- | --- | --- |
-| Proposta, combate, elenco, ondas, armas e regras de arena | `markdown/jogabilidade.md` | Jogabilidade |
-| Direção visual e referências selecionadas | `markdown/referencias-pinterest.md` | Referências |
-| Análise de cada imagem | `markdown/fichas.md` | Fichas |
-| Estudos de produção e técnicas de arte | `markdown/tecnicas-para-estudo.md` | Técnicas |
-| Observações verificadas em uma versão do jogo | `markdown/diagnostico-build-local.md` | Técnicas → Diagnóstico da build |
-| Ferramentas, skills e integrações | `markdown/tecnologias.md` | Tecnologias |
+| Repositório | O que guarda |
+| :--- | :--- |
+| **`art-d4f` (este repo)** | GDD, design de combate, história, manuais de arte/animação, catálogo de referências (`fichas.md`), *Stylesheets* de personagens e site local. |
+| **`../dungeon4fun`** | Código JS/raylib, manifestos de runtime (`assets/manifests/`), testes, build Windows e notas técnicas/ADRs em `knowledge/`. |
 
-- Registre cada regra ou decisão em um lugar e faça links a partir de outras seções. Por exemplo, a mecânica do osso rosa fica em Jogabilidade. Uma técnica de animação pode apontar para essa regra ao explicar o sinal visual.
-- Use `##` para as seções que devem aparecer no índice lateral das abas documentais. Para decisões importantes, registre o que foi escolhido e por quê. Marque ideias, decisões em aberto e comportamento verificado na build. Ao afirmar que algo já funciona, cite a versão ou o trecho do código consultado.
-- Após editar um Markdown que aparece no site, rode `node servidor.cjs --atualizar-copia` para regenerar a consulta offline e confira os links e destinos no índice. Adicione uma aba ou um documento quando o usuário pedir esse novo espaço.
+## Mapa completo dos documentos (`markdown/`)
 
-O código do jogo fica em `../dungeon4fun` e usa JavaScript com raylib. Para perguntas sobre implementação, confira as instruções e o estado desse repositório. Quando a tarefa envolver validação do jogo, priorize os comandos do `package.json` dele, como `npm test`, `npm run validate:art` e `npm run build`, conforme a mudança e o pedido.
+### Modo Estudos e Direção de Arte
+| Arquivo | Assunto | Aba no site |
+| :--- | :--- | :--- |
+| `markdown/fichas.md` | Catálogo das 154 referências visuais (`001`–`157` em `imagens/fichas/`) | Fichas |
+| `markdown/jogabilidade.md` | Proposta, pilares, parry, diretor de combate, status e prioridades | Jogabilidade |
+| `markdown/tecnicas-para-estudo.md` | **Manual de Identidade Visual e Criação de Sprites** | Técnicas |
+| `markdown/animacao-vfx.md` | **Manual de Animação, Timing e VFX** | Animação & VFX |
+| `markdown/diagnostico-build-local.md` | Estado verificado na build atual e pendências v2 | Técnicas → Diagnóstico |
+| `markdown/referencias-pinterest.md` | Direção visual e padrões extraídos das fichas | Referências |
+| `markdown/tecnologias.md` | Stack, scripts de sincronização e ferramentas reais | Tecnologias |
+
+### Modo Documentação do Jogo
+| Arquivo | Assunto | Aba no site |
+| :--- | :--- | :--- |
+| `markdown/jogo.md` | Visão geral e status dos sistemas | Visão geral |
+| `markdown/historia.md` | Cronologia, mundo e motivações | História |
+| `markdown/personagem.md` | Mago (conceito final, stylesheet/paleta, combate e sprite) | Personagens → Mago |
+| `markdown/cavaleiro.md` | Cavaleiro (conceito final, stylesheet/paleta, combate e sprite) | Personagens → Cavaleiro |
+| `markdown/hud.md` | HUD da partida e feedback de nível | HUD |
+| `markdown/menus.md` | Telas, opções, acessibilidade, controles e seleção offline | Menus |
+| `markdown/inimigos.md` | Elenco completo (15 inimigos), comportamento e visores | Inimigos |
+| `markdown/habilidades.md` | Habilidades de mobilidade equipáveis e especializações | Habilidades |
+| `markdown/armas.md` | Ataques básicos, catálogo de 15 armas e ramos | Armas |
+| `markdown/cartas.md` | Ofertas de level-up, maldições e Mercador em partida | Cartas |
+| `markdown/itens.md` | Coletáveis de elite, chefe e vasos | Itens |
+| `markdown/ondas.md` | Ritmo e composição base de ondas | Ondas |
+| `markdown/progressao.md` | Ecos, fórmula/tetos, Legado, Conquistas e mapas | Progressão |
+| `markdown/mundo.md` | Biomas, ciclo dia/noite, encontros/casulos/torretas e mundo | Mundo |
+| `markdown/audio.md` | Trilha, ambiência e feedback sonoro | Áudio |
+
+## Regras para editar, criar e organizar
+
+1. **Fonte única de verdade:** registre cada regra ou decisão em apenas um documento e use links a partir dos outros. Não duplique listas de perguntas, críticas antigas nem capturas repetidas entre abas.
+2. **Fatos conferidos no código:** antes de afirmar que algo existe ou falta no jogo, confira `../dungeon4fun` (`knowledge/00-inicio/Registro de Trabalho.md` e módulos correspondentes). Marque claramente o que é **No código local**, **Aprovado / Direção definida** ou **Proposta / Em aberto**.
+3. **Estrutura de pastas de arte (`imagens/`):**
+   - `imagens/fichas/` — imagens `001` a `157` das fichas.
+   - `imagens/personagens/<personagem>/` — `conceito-final.png`, `stylesheet.png` (turnaround), `.aseprite`, spritesheet `.png`/`.json` e `.gif`s aprovados.
+   - `imagens/catalogo-runtime/` — gerado por `npm run sync:catalogo`.
+   - `_arquivo/` — experimentos superados e lições de anti-padrões (nunca misturar lixo experimental nas pastas ativas).
+4. **Padrão de produção visual e animação:** nunca gere ou anime um asset sem aplicar os checklists de `tecnicas-para-estudo.md` e `animacao-vfx.md`. Para assets experimentais, sempre use destino novo antes de aprovar.
+5. **Pós-edição obrigatório:** após alterar qualquer Markdown, CSS, JS do site ou sprite, rode `npm run build:offline` (`node servidor.cjs --atualizar-copia`) para atualizar `dados.js` e valide o site.
+6. **Skills por tarefa:** use `game-docs` para GDD e decisões; `directing-game-visuals`, `create-game-assets`, `pixel-art-sprites` e `aseprite-ai-artist` (MCP) para arte e spritesheets; `auditing-game-screen-readability` para leitura em tela; `game-ai`, `game-feel`, `level-design`, `game-ui-ux`, `input-systems` e `game-audio-director` conforme o sistema em foco.

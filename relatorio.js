@@ -3,6 +3,7 @@
 const copia = window.relatorioInicial.documentos
 const catalogo = 'fichas.md'
 const guia = 'tecnicas-para-estudo.md'
+const animacaoGuia = 'animacao-vfx.md'
 const referencias = 'referencias-pinterest.md'
 const tecnologias = 'tecnologias.md'
 const jogabilidade = 'jogabilidade.md'
@@ -10,6 +11,7 @@ const abasJogo = {
   jogo: 'jogo.md',
   historia: 'historia.md',
   personagem: 'personagem.md',
+  cavaleiro: 'cavaleiro.md',
   hud: 'hud.md',
   menus: 'menus.md',
   inimigos: 'inimigos.md',
@@ -22,7 +24,7 @@ const abasJogo = {
   mundo: 'mundo.md',
   audio: 'audio.md',
 }
-const abasDocumentais = { jogabilidade, tecnicas: guia, referencias, tecnologias, ...abasJogo }
+const abasDocumentais = { jogabilidade, tecnicas: guia, animacao: animacaoGuia, referencias, tecnologias, ...abasJogo }
 const abasEstudosNav = document.querySelector('#abas-estudos')
 const abasJogoNav = document.querySelector('#abas-jogo')
 const trocaModo = document.querySelector('#troca-modo')
@@ -35,6 +37,7 @@ const save = document.querySelector('#save')
 const status = document.querySelector('#save-status')
 const notification = document.querySelector('#notification')
 let documentos = { ...copia }
+let stylesheets = { ...(window.relatorioInicial.stylesheets ?? {}) }
 let alteracao
 let pesquisa = ''
 let filtro = 'todos'
@@ -42,15 +45,23 @@ let avisoTimeout
 let conectado = false
 let retorno
 let encerrarVisorMago
-const selecaoMago = { modelo: 0, acao: 'walk', direcao: 'down', arma: 'sword', pausado: null }
+let encerrarVisoresSprite
+let encerrarScrollSpy
+const selecaoMago = { modelo: 0, acao: 'idle', direcao: 'down', arma: 'sword', pausado: null }
 
 const escape = value => String(value).replace(/[&<>"']/g, char => ({
-  '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;',
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[char])
+
+const safeImgPath = /^imagens\/(?!.*\.\.)[A-Za-z0-9_/-]+\.(?:png|jpg|jpeg|webp|gif|aseprite|json|zip)$/i
 
 function hrefSeguro(value) {
   const link = value.trim().replace(/^<|>$/g, '')
   if (/^https?:\/\//i.test(link)) return escape(link)
+  if (link.startsWith('../imagens/')) {
+    const clean = link.slice(3)
+    return safeImgPath.test(clean) ? escape(clean) : ''
+  }
   const [arquivo, ancora] = link.split('#', 2)
   if (arquivo === catalogo || !arquivo) {
     if (/^ficha-\d{3}$/.test(ancora)) return '#' + ancora
@@ -68,20 +79,243 @@ function hrefSeguro(value) {
   return ''
 }
 
+function classeBadge(texto) {
+  const norm = normalize(texto)
+  if (norm.startsWith('em aberto') || norm.startsWith('planejado') || norm.startsWith('proposta') || norm.startsWith('diagnostico pendente')) {
+    return 'badge badge-aberto'
+  }
+  if (norm.startsWith('no codigo local') || norm.startsWith('selecao de personagem') || norm.startsWith('repaginacao')) {
+    return 'badge badge-codigo'
+  }
+  if (norm.startsWith('direcao definida') || norm.startsWith('conceito visual') || norm.startsWith('aprovado') || norm.startsWith('regra definida')) {
+    return 'badge badge-aprovado'
+  }
+  return ''
+}
+
 function inline(texto) {
-  const tokens = /\[([^\]]+)\]\((<[^>]+>|[^)\s]+)\)|\*\*([^*]+)\*\*|\x60([^\x60]+)\x60/g
+  const tokens = /!\[([^\]]+)\]\(\.\.\/(imagens\/(?!.*\.\.)[A-Za-z0-9_/-]+\.(?:png|jpg|jpeg|webp|gif))\)|\[([^\]]+)\]\((<[^>]+>|[^)\s]+)\)|\*\*([^*]+)\*\*|\*([^*\n]+)\*|\x60([^\x60]+)\x60/g
   let html = ''
   let inicio = 0
   for (const match of texto.matchAll(tokens)) {
     html += escape(texto.slice(inicio, match.index))
     if (match[1]) {
-      const href = hrefSeguro(match[2])
-      html += href ? '<a href="' + href + '">' + escape(match[1]) + '</a>' : escape(match[1])
-    } else if (match[3]) html += '<strong>' + escape(match[3]) + '</strong>'
-    else html += '<code>' + escape(match[4]) + '</code>'
+      const src = match[2]
+      const isIcon = /^imagens\/catalogo-runtime\/(?!cena-)/.test(src)
+      const isConceito = /\/conceito-final\.png$/.test(src)
+      const classe = isIcon ? 'catalogo-icone' : isConceito ? 'conceito-retrato zoomavel' : 'catalogo-cena zoomavel'
+      html += '<img class="' + classe + '" src="' + escape(src) + '" alt="' + escape(match[1]) + '" loading="lazy" decoding="async">'
+    } else if (match[3]) {
+      const href = hrefSeguro(match[4])
+      html += href ? '<a href="' + href + '">' + escape(match[3]) + '</a>' : escape(match[3])
+    } else if (match[5]) {
+      const badge = classeBadge(match[5])
+      html += badge
+        ? '<strong class="' + badge + '">' + escape(match[5]) + '</strong>'
+        : '<strong>' + escape(match[5]) + '</strong>'
+    } else if (match[6]) {
+      html += '<em>' + escape(match[6]) + '</em>'
+    } else {
+      const codeVal = match[7]
+      if (/^#[0-9A-Fa-f]{6}$/.test(codeVal)) {
+        html += '<button type="button" class="swatch-chip" data-cor="' + escape(codeVal) +
+          '" title="Copiar ' + escape(codeVal) + '"><i style="background:' + escape(codeVal) +
+          '"></i><code>' + escape(codeVal) + '</code></button>'
+      } else {
+        html += '<code>' + escape(codeVal) + '</code>'
+      }
+    }
     inicio = match.index + match[0].length
   }
   return html + escape(texto.slice(inicio))
+}
+
+function renderStylesheetCard(id, nota) {
+  const pronta = stylesheets[id]
+  if (pronta) {
+    return '<figure class="stylesheet-card stylesheet-pronto">' +
+      '<div class="stylesheet-topo"><span class="badge badge-aprovado">Stylesheet publicado</span>' +
+      '<a href="' + escape(pronta) + '" target="_blank" rel="noopener">Abrir imagem original ↗</a></div>' +
+      '<img class="zoomavel" src="' + escape(pronta) + '" alt="Stylesheet / Turnaround · ' + escape(id) + '" loading="lazy">' +
+      '<figcaption>' + escape(nota) + '</figcaption></figure>'
+  }
+  return '<div class="stylesheet-card stylesheet-pendente">' +
+    '<div class="stylesheet-topo"><span class="badge badge-aberto">Stylesheet · Em preparação</span>' +
+    '<code>imagens/personagens/' + escape(id) + '/stylesheet.png</code></div>' +
+    '<p class="stylesheet-nota">' + escape(nota) + '</p>' +
+    '<ul class="stylesheet-checklist">' +
+      '<li><strong>Vistas:</strong> frente, costas, perfil esquerdo e perfil direito na mesma altura</li>' +
+      '<li><strong>Peças e roupa:</strong> separação de camadas, silhueta sem acessórios e detalhes do equipamento</li>' +
+      '<li><strong>Integração automática:</strong> ao salvar <code>stylesheet.png</code> na pasta do personagem, o site exibe a prancha aqui automaticamente</li>' +
+    '</ul></div>'
+}
+
+function visorCavaleiro() {
+  const sprite = window.relatorioInicial.animacoes?.sprites.cavaleiro
+  if (!sprite) return ''
+  const opcoes = Object.keys(sprite.states).map(acao => '<option value="' + escape(acao) + '"' +
+    (acao === sprite.acaoInicial ? ' selected' : '') + '>' + escape(nomesAcoesSprite[acao] || acao) + '</option>').join('')
+  return '<figure class="mago-visor visor-sprite" data-sprite="cavaleiro" aria-label="Visor de sprites do Cavaleiro">' +
+    '<div class="mago-palco"><canvas width="' + sprite.cell.width + '" height="' + sprite.cell.width +
+    '" role="img" aria-label="Sprite do Cavaleiro"></canvas></div>' +
+    '<div class="mago-direcoes" data-direcoes aria-label="Direção do sprite">' +
+    '<button type="button" data-passo="-1" aria-label="Direção anterior">←</button>' +
+    '<output aria-live="polite"></output>' +
+    '<button type="button" data-passo="1" aria-label="Próxima direção">→</button></div>' +
+    '<div class="mago-acoes"><button type="button" data-acao-passo="-1" aria-label="Animação anterior">‹</button>' +
+    '<label>Animação <select>' + opcoes + '</select></label>' +
+    '<button type="button" data-acao-passo="1" aria-label="Próxima animação">›</button></div>' +
+    '<button type="button" data-sprite-pausa aria-pressed="false">Pausar</button>' +
+    '<figcaption>Animação quadro a quadro nas quatro direções (<code>cavaleiro.json</code>).</figcaption></figure>'
+}
+
+function visorCatalogo(tipo, id, nome) {
+  if (tipo === 'sprite') {
+    const sprite = window.relatorioInicial.animacoes?.sprites[id]
+    if (!sprite) return ''
+    const opcoes = Object.keys(sprite.states).map(acao => '<option value="' + escape(acao) + '"' +
+      (acao === sprite.acaoInicial ? ' selected' : '') + '>' + escape(nomesAcoesSprite[acao] || acao) + '</option>').join('')
+    const tamanho = id === 'cavaleiro' ? sprite.cell.width : 64
+    return '<figure class="catalogo-visor visor-sprite" data-sprite="' + id + '"><canvas width="' + tamanho +
+      '" height="' + tamanho + '" role="img" aria-label="' +
+      escape(nome) + '"></canvas><div class="catalogo-controles"><div class="catalogo-acoes">' +
+      (Object.keys(sprite.states).length > 1 ? '<button type="button" data-acao-passo="-1" aria-label="Animação anterior">‹</button>' : '') +
+      '<label>Animação <select>' + opcoes + '</select></label>' +
+      (Object.keys(sprite.states).length > 1 ? '<button type="button" data-acao-passo="1" aria-label="Próxima animação">›</button>' : '') +
+      '</div><div class="mago-direcoes" data-direcoes hidden>' +
+      '<button type="button" data-passo="-1" aria-label="Direção anterior">‹</button><output aria-live="polite"></output>' +
+      '<button type="button" data-passo="1" aria-label="Próxima direção">›</button></div>' +
+      '<button type="button" data-sprite-pausa aria-pressed="false">Pausar</button></div></figure>'
+  }
+  const possuiAlternativa = tipo === 'arma' && id !== 'sword'
+  const modo = { arma: 'ataque', hostil: 'projetil', habilidade: 'habilidade' }[tipo]
+  const imagem = caminho => 'imagens/catalogo-runtime/' + caminho + '-' + id + '.png'
+  const botao = (rotulo, path, ativo) => '<button type="button" data-catalogo-imagem="' + imagem(path) +
+    '" aria-pressed="' + ativo + '">' + rotulo + '</button>'
+  return '<figure class="catalogo-visor"><div class="catalogo-quadros" role="img" aria-label="' +
+    escape(nome) + '" style="background-image:url(' + imagem(modo) + ')"></div><div class="catalogo-controles">' +
+    (possuiAlternativa ? botao('Ataque', 'ataque', true) + botao(
+      ['lunar', 'bell'].includes(id) ? 'Efeito isolado' : 'Projétil', 'projetil', false) : '') +
+    '<button type="button" data-catalogo-pausa aria-pressed="false">Pausar</button></div></figure>'
+}
+
+const nomesAcoesSprite = {
+  attack: 'Giro de espada', hurt: 'Reação ao dano',
+  idle: 'Em repouso', walk: 'Andar', hover: 'Pairar', throw: 'Arremessar', shoot: 'Disparar',
+  cast: 'Conjurar', charge: 'Investida', warn: 'Preparar ataque', active: 'Ataque ativo', recover: 'Recuperação', spent: 'Encerramento',
+  impact: 'Impacto', spark: 'Faísca', puff: 'Dissipação', burn: 'Queimadura', poison: 'Veneno',
+  freeze: 'Congelamento', teleport: 'Teleporte', flight: 'Em voo', arrive: 'Chegada ao HUD', reveal: 'Aparecer',
+}
+
+function iniciarVisoresSprite() {
+  const { sprites, imagens } = window.relatorioInicial.animacoes ?? {}
+  if (!sprites || !imagens) return () => {}
+  const nomesDirecao = { down: 'Frente', left: 'Esquerda', up: 'Costas', right: 'Direita' }
+  const ordem = Object.keys(nomesDirecao)
+  const ativos = new Map()
+  const visiveis = new Set()
+  let quadro
+  const observer = new IntersectionObserver(entradas => {
+    for (const entrada of entradas) {
+      const player = ativos.get(entrada.target)
+      if (entrada.isIntersecting) { visiveis.add(player); player.reiniciar() }
+      else visiveis.delete(player)
+    }
+    agendar()
+  })
+  function agendar() {
+    if (quadro === undefined && [...visiveis].some(player => player.animando())) {
+      quadro = requestAnimationFrame(rodar)
+    }
+  }
+  function rodar(agora) {
+    quadro = undefined
+    for (const player of visiveis) if (player.animando()) player.desenhar(agora)
+    agendar()
+  }
+  for (const visor of content.querySelectorAll('[data-sprite]')) {
+    const fonte = sprites[visor.dataset.sprite]
+    if (!fonte) continue
+    const canvas = visor.querySelector('canvas')
+    const ctx = canvas.getContext('2d')
+    ctx.imageSmoothingEnabled = false
+    const acao = visor.querySelector('select')
+    const controlesDirecao = visor.querySelector('[data-direcoes]')
+    const rotulo = controlesDirecao.querySelector('output')
+    const pausa = visor.querySelector('[data-sprite-pausa]')
+    let direcao = 'down'
+    let inicio
+    let tick = 0
+    let pausado = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const atlas = new Image()
+    const { drawSize, pivot, cell } = fonte
+    const tamanho = canvas.width
+    const escala = visor.dataset.sprite === 'cavaleiro' ? cell.width / drawSize.width
+      : Math.min(2, 48 / Math.max(drawSize.width, drawSize.height))
+    const w = Math.max(1, Math.round(drawSize.width * escala))
+    const h = Math.max(1, Math.round(drawSize.height * escala))
+    const x = Math.round((tamanho - w) / 2)
+    const y = Math.round((tamanho - h) / 2 + (pivot.y / cell.height - .5) * 8)
+
+    const estado = () => fonte.states[acao.value]
+    function direcoes() {
+      const disponiveis = Object.keys(estado().directions)
+      return [...ordem, ...disponiveis.filter(d => !ordem.includes(d))].filter(d => disponiveis.includes(d))
+    }
+    const frames = () => estado().directions[direcao] ?? estado().directions[direcoes()[0]]
+    function desenhar(agora) {
+      if (!atlas.complete || !atlas.naturalWidth) return
+      if (!pausado && agora !== undefined) {
+        inicio ??= agora - tick / .06
+        tick = (agora - inicio) * .06
+      }
+      const { frameDurations, frameDuration, loop } = estado()
+      const quadros = frames()
+      const duracoes = frameDurations ?? quadros.map(() => frameDuration)
+      const total = duracoes.reduce((soma, valor) => soma + valor, 0)
+      let fase = Math.min(tick % (total + (loop ? 0 : 24)), total - .001)
+      let i = 0
+      while (fase >= duracoes[i]) fase -= duracoes[i++]
+      const frame = quadros[i]
+      ctx.clearRect(0, 0, tamanho, tamanho)
+      ctx.drawImage(atlas, frame.x, frame.y, frame.width, frame.height, x, y, w, h)
+    }
+    function sincronizar(reset = true) {
+      const opcoes = direcoes()
+      if (!opcoes.includes(direcao)) direcao = opcoes[0]
+      controlesDirecao.hidden = opcoes.length < 2
+      rotulo.textContent = nomesDirecao[direcao] ?? ''
+      pausa.setAttribute('aria-pressed', pausado)
+      pausa.textContent = pausado ? 'Reproduzir' : 'Pausar'
+      if (reset) tick = 0
+      inicio = undefined
+      desenhar()
+      agendar()
+    }
+    acao.addEventListener('change', () => sincronizar())
+    for (const botao of visor.querySelectorAll('[data-acao-passo]')) {
+      botao.addEventListener('click', () => {
+        const total = acao.options.length
+        acao.selectedIndex = (acao.selectedIndex + Number(botao.dataset.acaoPasso) + total) % total
+        sincronizar()
+      })
+    }
+    for (const botao of controlesDirecao.querySelectorAll('[data-passo]')) {
+      botao.addEventListener('click', () => {
+        const opcoes = direcoes()
+        const indice = Math.max(0, opcoes.indexOf(direcao))
+        direcao = opcoes[(indice + Number(botao.dataset.passo) + opcoes.length) % opcoes.length]
+        sincronizar()
+      })
+    }
+    pausa.addEventListener('click', () => { pausado = !pausado; sincronizar(false) })
+    atlas.onload = () => desenhar()
+    atlas.src = imagens[fonte.image]
+    ativos.set(visor, { desenhar, animando: () => !pausado && frames().length > 1, reiniciar: () => { inicio = undefined } })
+    sincronizar()
+    observer.observe(visor)
+  }
+  return () => { observer.disconnect(); cancelAnimationFrame(quadro) }
 }
 
 function renderMarkdown(texto) {
@@ -92,16 +326,66 @@ function renderMarkdown(texto) {
     const linha = linhas[i].trim()
     const heading = linha.match(/^#{1,6}\s+(.+)/)
     if (!linha) { i++; continue }
+    if (/^<!--[^>]*-->$/.test(linha)) { i++; continue }
+
+    const sheet = linha.match(/^\[\[stylesheet ([A-Za-z0-9_-]+) ([^\]]+)\]\]$/)
+    if (sheet) {
+      blocos.push(renderStylesheetCard(sheet[1], sheet[2]))
+      i++
+      continue
+    }
+
+    const soloClip = linha.match(/^\[\[(arma|hostil|habilidade|sprite) ([A-Za-z0-9_-]+) ([^\]]+)\]\]$/)
+    if (soloClip) {
+      blocos.push('<div class="catalogo-ficha">' + visorCatalogo(...soloClip.slice(1)) + '<div></div></div>')
+      i++
+      continue
+    }
+
+    const imgSolo = linha.match(/^!\[([^\]]+)\]\(\.\.\/(imagens\/(?!.*\.\.)[A-Za-z0-9_/-]+\.(?:png|jpg|jpeg|webp|gif))\)$/)
+    if (imgSolo && !/^imagens\/catalogo-runtime\/(?!cena-)/.test(imgSolo[2])) {
+      const isConceito = /\/conceito-final\.png$/.test(imgSolo[2])
+      blocos.push('<figure class="catalogo-captura' + (isConceito ? ' captura-conceito' : '') + '">' +
+        inline(linha) + '<figcaption>' + escape(imgSolo[1]) + '</figcaption></figure>')
+      i++
+      continue
+    }
+
+    if (/^#{3,4} /.test(linha)) {
+      let cursor = i + 1
+      while (cursor < linhas.length && !linhas[cursor].trim()) cursor++
+      const clip = linhas[cursor]?.match(/^\[\[(arma|hostil|habilidade|sprite) ([A-Za-z0-9_-]+) ([^\]]+)\]\]$/)
+      if (clip) {
+        const nivel = linha.startsWith('#### ') ? 4 : 3
+        let fim = cursor + 1
+        while (fim < linhas.length && !new RegExp('^#{1,' + nivel + '}\\s').test(linhas[fim])) fim++
+        const [, tipo, id] = clip
+        const ancora = (tipo === 'sprite' ? id : { habilidade: 'habilidades-habilidade-', hostil: 'inimigos-projetil-', arma: 'armas-arma-' }[tipo] + id).toLowerCase()
+        blocos.push('<section class="catalogo-ficha" id="' + ancora + '" tabindex="-1">' + visorCatalogo(...clip.slice(1)) +
+          '<div><h' + nivel + '>' + inline(heading[1]) + '</h' + nivel + '>' + renderMarkdown(linhas.slice(cursor + 1, fim).join('\n')) +
+          '</div></section>')
+        i = fim
+        continue
+      }
+    }
     if (heading) {
       const nivel = Math.min(heading[0].indexOf(' ') + 1, 6)
       blocos.push('<h' + nivel + '>' + inline(heading[1]) + '</h' + nivel + '>')
       i++
       continue
     }
-    if (linha.startsWith('|') && /^\s*\|\s*:?---/.test(linhas[i+1] || '')) {
+    if (linha.startsWith('>')) {
+      const cita = []
+      while (i < linhas.length && linhas[i].trim().startsWith('>')) {
+        cita.push(linhas[i++].trim().replace(/^>\s?/, ''))
+      }
+      blocos.push('<blockquote>' + renderMarkdown(cita.join('\n')) + '</blockquote>')
+      continue
+    }
+    if (linha.startsWith('|') && /^\s*\|\s*:?---/.test(linhas[i + 1] || '')) {
       const cells = (row, tag) => '<tr>' + row.trim().slice(1).replace(/\|$/, '').split('|').map(cell =>
         '<' + tag + '>' + inline(cell.trim()) + '</' + tag + '>').join('') + '</tr>'
-      let table = '<div class="table-wrap"><table><thead>' + cells(linha,'th') + '</thead><tbody>'
+      let table = '<div class="table-wrap"><table><thead>' + cells(linha, 'th') + '</thead><tbody>'
       i += 2
       while (i < linhas.length && linhas[i].trim().startsWith('|')) table += cells(linhas[i++], 'td')
       blocos.push(table + '</tbody></table></div>')
@@ -123,8 +407,50 @@ function renderMarkdown(texto) {
   return blocos.join('')
 }
 
+content.addEventListener('click', event => {
+  const corBtn = event.target.closest('[data-cor]')
+  if (corBtn) {
+    const hex = corBtn.dataset.cor
+    navigator.clipboard?.writeText(hex).then(() => aviso('Cor copiada: ' + hex)).catch(() => aviso(hex))
+    return
+  }
+  const zoomImg = event.target.closest('img.zoomavel')
+  if (zoomImg) {
+    const imagem = ampliacao.querySelector('img')
+    imagem.alt = zoomImg.alt || 'Imagem ampliada'
+    imagem.src = zoomImg.src
+    ampliacao.querySelector('#ampliacao-titulo').textContent = zoomImg.alt || 'Visualização'
+    ampliacao.showModal()
+    return
+  }
+  const comparaBtn = event.target.closest('[data-comparar-dupla]')
+  if (comparaBtn) {
+    const imagem = ampliacao.querySelector('img')
+    imagem.alt = 'Dupla final aprovada · Mago e Cavaleiro'
+    imagem.src = 'imagens/personagens/dupla/mago-e-cavaleiro-final.jpg'
+    ampliacao.querySelector('#ampliacao-titulo').textContent = 'Escala comparativa · Mago e Cavaleiro'
+    ampliacao.showModal()
+    return
+  }
+  const botao = event.target.closest('[data-catalogo-imagem], [data-catalogo-pausa]')
+  if (!botao) return
+  const visor = botao.closest('.catalogo-visor')
+  const quadros = visor.querySelector('.catalogo-quadros')
+  if (botao.hasAttribute('data-catalogo-pausa')) {
+    const pausado = botao.getAttribute('aria-pressed') !== 'true'
+    botao.setAttribute('aria-pressed', pausado)
+    botao.textContent = pausado ? 'Reproduzir' : 'Pausar'
+    quadros.classList.toggle('catalogo-pausado', pausado)
+    return
+  }
+  quadros.style.backgroundImage = 'url(' + botao.dataset.catalogoImagem + ')'
+  for (const opcao of visor.querySelectorAll('[data-catalogo-imagem]')) {
+    opcao.setAttribute('aria-pressed', opcao === botao)
+  }
+})
+
 function lerFichas(arquivos = documentos) {
-  const secoes = /^<a name="ficha-(\d{3})"><\/a>\r?\n\r?\n## \1 [—–-] ([^\r\n]+)\r?\n\r?\n\[Imagem\]\(\.\.\/(imagens\/\1\.(?:jpg|png|gif|webp))\)\r?\n([\s\S]*?)(?=^<a name="ficha-\d{3}"><\/a>|(?![\s\S]))/gm
+  const secoes = /^<a name="ficha-(\d{3})"><\/a>\r?\n\r?\n## \1 [—–-] ([^\r\n]+)\r?\n\r?\n\[Imagem\]\(\.\.\/(imagens\/(?:fichas\/)?\1\.(?:jpg|png|gif|webp))\)\r?\n([\s\S]*?)(?=^<a name="ficha-\d{3}"><\/a>|(?![\s\S]))/gm
   return Array.from(arquivos[catalogo].matchAll(secoes), match => {
     const [, id, titulo, src, conteudo] = match
     const rodape = conteudo.search(/^pinterest_[^\r\n]+\[Pin\]/m)
@@ -241,12 +567,14 @@ function renderRecursos(texto) {
 
 function visorMago() {
   return '<figure class="mago-visor" aria-label="Visor de sprites do Mago">' +
-    '<div class="mago-palco"><canvas width="48" height="64" role="img" aria-label="Sprite do Mago"></canvas></div>' +
+    '<div class="mago-palco"><canvas width="64" height="64" role="img" aria-label="Sprite do Mago"></canvas></div>' +
     '<div class="mago-direcoes" aria-label="Direção do sprite">' +
     '<button type="button" data-girar="-1" aria-label="Girar à esquerda">←</button>' +
     '<span id="mago-direcao" aria-live="polite"></span>' +
     '<button type="button" data-girar="1" aria-label="Girar à direita">→</button></div>' +
+    '<div class="mago-acoes"><button type="button" data-mago-acao="-1" aria-label="Animação anterior">‹</button>' +
     '<label>Animação <select id="mago-acao"></select></label>' +
+    '<button type="button" data-mago-acao="1" aria-label="Próxima animação">›</button></div>' +
     '<label id="mago-armas" hidden>Arma <select id="mago-arma"></select></label>' +
     '<label>Sprite <select id="mago-modelo"></select></label>' +
     '<button type="button" id="mago-reproducao">Pausar</button>' +
@@ -267,20 +595,22 @@ function iniciarVisorMago() {
   const direcao = visor.querySelector('#mago-direcao')
   const nota = visor.querySelector('#mago-nota')
   const reproducao = visor.querySelector('#mago-reproducao')
-  const nomes = { idle:'Idle', walk:'Andando', run:'Correndo', attack:'Atacando', hurt:'Tomando dano' }
-  const nomesDirecao = { down:'Frente', left:'Esquerda', up:'Costas', right:'Direita', default:'Frente' }
-  const nomesArmas = { sword:'Espada', bow:'Arco', fireball:'Bola de fogo', ice:'Gelo', lightning:'Raio', poison:'Veneno',
-    boomerang:'Bumerangue', shuriken:'Shuriken', holy:'Sagrado', lunar:'Fio lunar', bell:'Sino', mortar:'Morteiro',
-    wisp:'Wisp', fan:'Leque de facas', rail:'Rail', blood:'Sangue' }
+  const nomes = { idle: 'Em repouso', walk: 'Andando', cast: 'Disparo básico', run: 'Correndo', attack: 'Atacando', hurt: 'Tomando dano' }
+  const nomesDirecao = { down: 'Frente', left: 'Esquerda', up: 'Costas', right: 'Direita', default: 'Frente' }
+  const nomesArmas = {
+    sword: 'Espada', bow: 'Arco', fireball: 'Bola de fogo', ice: 'Gelo', lightning: 'Raio', poison: 'Veneno',
+    boomerang: 'Bumerangue', shuriken: 'Shuriken', holy: 'Sagrado', lunar: 'Fio lunar', bell: 'Sino', mortar: 'Morteiro',
+    wisp: 'Wisp', fan: 'Leque de facas', rail: 'Rail', blood: 'Sangue',
+  }
   const opcoes = (elemento, itens) => {
     elemento.replaceChildren(...itens.map(([valor, legenda]) => new Option(legenda, valor)))
   }
-  opcoes(modelo, modelos.map(({ nome }, i) => {
+  opcoes(modelo, modelos.map(({ nome, noJogo }, i) => {
     const legenda = nome.replace('arcane-adventurer-walk-candidate-', 'Adventurer · ')
       .replace('tattermage-locomotion-candidate-', 'Locomoção · ')
       .replace('tattermage-walk-candidate-', 'Caminhada · ')
       .replace('tattermage-reference-', 'Referência · ')
-    return [i, i ? legenda : 'No jogo · ' + (nome.match(/v\d+$/)?.[0] ?? legenda)]
+    return [i, noJogo ? 'No jogo · ' + (nome.match(/v\d+$/)?.[0] ?? legenda) : legenda]
   }))
   opcoes(arma, Object.keys(armas).map(tipo => [tipo, nomesArmas[tipo] ?? tipo]))
   modelo.value = escolha.modelo
@@ -295,10 +625,12 @@ function iniciarVisorMago() {
     if (!figuras.has(caminho)) {
       const img = new Image()
       img.onload = () => { if (canvas.isConnected) desenhar(tempo) }
-      img.onerror = () => { if (canvas.isConnected) {
-        erroImagem = true
-        nota.textContent = 'Não foi possível carregar a folha do sprite.'
-      } }
+      img.onerror = () => {
+        if (canvas.isConnected) {
+          erroImagem = true
+          nota.textContent = 'Não foi possível carregar a folha do sprite.'
+        }
+      }
       figuras.set(caminho, img)
       img.src = imagens[caminho]
     }
@@ -320,8 +652,9 @@ function iniciarVisorMago() {
     while (fase >= duracoes[i]) fase -= duracoes[i++]
     const { x, y, width, height } = quadros[i]
     const { cell, pivot, drawSize } = fonte
-    const px = 24 - Math.round(pivot.x * drawSize.width / cell.width)
-    const py = 47 - Math.round(pivot.y * drawSize.height / cell.height)
+    const centro = canvas.width / 2
+    const px = fonte.conceito ? 0 : centro - Math.round(pivot.x * drawSize.width / cell.width)
+    const py = fonte.conceito ? 0 : 47 - Math.round(pivot.y * drawSize.height / cell.height)
     const faseEfeito = Math.floor(tick % 60)
     const equipada = escolha.acao === 'attack' ? armas[escolha.arma] : null
     const pose = equipada?.poses[escolha.direcao]?.[Math.min(faseEfeito, 18)]
@@ -331,7 +664,7 @@ function iniciarVisorMago() {
       const [ax, ay, rotacao, , flash] = pose
       const { x, y, width, height } = equipada.frame
       ctx.save()
-      ctx.translate(24 + ax, 42 + ay)
+      ctx.translate(centro + ax, 42 + ay)
       ctx.rotate(rotacao * Math.PI / 180)
       ctx.drawImage(atlas, x, y, width, height, -equipada.grip[0], -equipada.grip[1], width, height)
       if (flash > 0) {
@@ -368,9 +701,16 @@ function iniciarVisorMago() {
 
   function atualizar() {
     fonte = modelos[escolha.modelo]
+    const { width, height } = fonte.conceito ? fonte.cell : { width: 64, height: 64 }
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width
+      canvas.height = height
+      ctx.imageSmoothingEnabled = false
+    }
+    canvas.classList.toggle('mago-conceito', Boolean(fonte.conceito))
     const acoes = Object.keys(fonte.states)
-    if (fonte.states.walk) acoes.push('run')
-    if (escolha.modelo === 0) acoes.push('attack', 'hurt')
+    if (!fonte.conceito && fonte.states.walk) acoes.push('run')
+    if (fonte.noJogo) acoes.push('attack', 'hurt')
     if (!acoes.includes(escolha.acao)) escolha.acao = fonte.defaultState
     opcoes(acao, acoes.map(id => [id, nomes[id] ?? id]))
     acao.value = escolha.acao
@@ -381,9 +721,14 @@ function iniciarVisorMago() {
     direcao.textContent = nomesDirecao[escolha.direcao] ?? escolha.direcao
     for (const botao of botoesGirar) botao.disabled = direcoes.length < 2
     visor.querySelector('#mago-armas').hidden = escolha.acao !== 'attack'
-    const detalhes = { run:'Prévia em velocidade maior com os quadros da caminhada.',
-      attack:'Pose da arma e sprite em repouso.', hurt:'Flash de dano sobre o sprite em repouso.' }
-    const detalhe = detalhes[escolha.acao] ?? (escolha.modelo === 0 ? 'Atlas registrado no jogo · candidato.' : 'Sprite de arquivo.')
+    const detalhes = {
+      cast: 'O Mago puxa o cajado, concentra a luz e estende o braço para soltar a esfera azul.',
+      run: 'Prévia em velocidade maior com os quadros da caminhada.',
+      attack: 'Pose da arma e sprite em repouso.',
+      hurt: 'Flash de dano sobre o sprite em repouso.',
+    }
+    const detalhe = detalhes[escolha.acao] ?? (fonte.conceito ? 'Animação quadro a quadro nas quatro direções.' :
+      fonte.noJogo ? 'Atlas registrado no jogo · candidato.' : 'Sprite de arquivo.')
     nota.textContent = erroImagem ? 'Não foi possível carregar a folha do sprite.' : detalhe
     canvas.setAttribute('aria-label', 'Mago · ' + (nomes[escolha.acao] ?? escolha.acao) + ' · ' + direcao.textContent)
     inicio = undefined
@@ -392,6 +737,12 @@ function iniciarVisorMago() {
   }
 
   acao.addEventListener('change', () => { escolha.acao = acao.value; atualizar() })
+  for (const botao of visor.querySelectorAll('[data-mago-acao]')) botao.addEventListener('click', () => {
+    const total = acao.options.length
+    const indice = (acao.selectedIndex + Number(botao.dataset.magoAcao) + total) % total
+    escolha.acao = acao.options[indice].value
+    atualizar()
+  })
   modelo.addEventListener('change', () => { escolha.modelo = Number(modelo.value); erroImagem = false; atualizar() })
   arma.addEventListener('change', () => { escolha.arma = arma.value; atualizar() })
   for (const botao of botoesGirar) botao.addEventListener('click', () => {
@@ -411,6 +762,36 @@ function iniciarVisorMago() {
   return () => cancelAnimationFrame(quadro)
 }
 
+function seletorPersonagens(aba) {
+  if (aba !== 'personagem' && aba !== 'cavaleiro') return ''
+  const elenco = [
+    { id: 'personagem', nome: 'Mago', thumb: 'imagens/personagens/mago/conceito-final.png', nota: 'Cajado · Luz azul' },
+    { id: 'cavaleiro', nome: 'Cavaleiro', thumb: 'imagens/personagens/cavaleiro/conceito-final.png', nota: 'Greatsword · 360°' },
+  ]
+  return '<div class="personagens-barra"><nav class="seletor-personagem" aria-label="Personagens jogáveis">' +
+    elenco.map(p => '<a class="personagem-pill" href="#' + p.id + '"' + (p.id === aba ? ' aria-current="page"' : '') + '>' +
+      '<img src="' + p.thumb + '" alt=""><span><strong>' + p.nome + '</strong><small>' + p.nota + '</small></span></a>').join('') +
+    '<span class="personagem-pill personagem-slot" aria-disabled="true"><span><strong>+ Novo herói</strong><small>Espaço para futuros stylesheets</small></span></span>' +
+    '</nav><button type="button" class="botao-dupla" data-comparar-dupla>Comparar dupla final</button></div>'
+}
+
+function iniciarScrollSpy() {
+  const links = [...content.querySelectorAll('.documentos-indice a')]
+  const secoes = links.map(a => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean)
+  if (!links.length || !secoes.length) return () => {}
+  const observer = new IntersectionObserver(entries => {
+    const visivel = entries.find(e => e.isIntersecting)
+    if (!visivel) return
+    const alvo = '#' + visivel.target.id
+    for (const link of links) {
+      if (link.getAttribute('href') === alvo) link.setAttribute('aria-current', 'location')
+      else link.removeAttribute('aria-current')
+    }
+  }, { rootMargin: '-15% 0px -70% 0px' })
+  for (const s of secoes) observer.observe(s)
+  return () => observer.disconnect()
+}
+
 function renderGrupoDocumental(arquivo, aba, hash) {
   const { titulo, corpo } = lerDocumento(arquivo)
   const [introducao, ...temas] = corpo.split(/(?=^##[ \t])/m)
@@ -424,26 +805,34 @@ function renderGrupoDocumental(arquivo, aba, hash) {
   const atalhos = emTecnicas ? [...secoes, { nome: 'Diagnóstico da build', id: 'diagnostico' }] : secoes
   const fichas = aba === 'referencias' ? new Map(lerFichas().map(ficha => [ficha.id, ficha])) : null
   const renderTema = {
-    jogabilidade: renderRecursos,
+    jogabilidade: renderMarkdown,
     referencias: texto => renderColecao(texto, fichas),
     tecnicas: renderMarkdown,
-    tecnologias: renderRecursos,
+    tecnologias: renderMarkdown,
   }[aba] ?? renderMarkdown
-  const temVisor = aba === 'personagem' && window.relatorioInicial.mago
+  const ehPersonagem = aba === 'personagem' || aba === 'cavaleiro'
+  const visorLateral = aba === 'personagem' && window.relatorioInicial.mago
+    ? visorMago()
+    : aba === 'cavaleiro' && window.relatorioInicial.animacoes?.sprites?.cavaleiro
+      ? visorCavaleiro()
+      : ''
   const abertura = '<section class="document documento-abertura">' +
     cabecalhoDocumento(arquivo, titulo) + renderMarkdown(introducao) + '</section>'
   const corpoDocumento = secoes.map(({ nome, id, texto }) => '<section class="document documento-tema" id="' + id +
       '" tabindex="-1"><h2>' + escape(nome) + '</h2>' +
       renderTema(texto) + '</section>').join('') +
     (emTecnicas ? renderDocumento('diagnostico-build-local.md', 'diagnostico') : '')
-  const artigo = temVisor
-    ? '<article class="mago-ficha">' + abertura + visorMago() + '<div>' + corpoDocumento + '</div></article>'
-    : '<article>' + abertura + corpoDocumento + '</article>'
+  const miolo = visorLateral
+    ? '<div class="mago-ficha">' + abertura + visorLateral + '<div>' + corpoDocumento + '</div></div>'
+    : abertura + corpoDocumento
+  const artigo = '<article>' + (ehPersonagem ? seletorPersonagens(aba) : '') + miolo + '</article>'
   content.innerHTML = '<div class="documentos-layout"><nav class="documentos-indice" aria-label="Tópicos da aba">' +
     '<h2>Nesta aba</h2>' + atalhos.map(({ nome, id }) =>
       '<a href="#' + id + '"' + (id === hash ? ' aria-current="location"' : '') + '>' + escape(nome) + '</a>').join('') +
     '</nav>' + artigo + '</div>'
-  if (temVisor) encerrarVisorMago = iniciarVisorMago()
+  if (aba === 'personagem' && window.relatorioInicial.mago) encerrarVisorMago = iniciarVisorMago()
+  if (content.querySelector('[data-sprite]')) encerrarVisoresSprite = iniciarVisoresSprite()
+  encerrarScrollSpy = iniciarScrollSpy()
 }
 
 function renderColecao(texto, fichas) {
@@ -458,6 +847,10 @@ function renderColecao(texto, fichas) {
 function render() {
   encerrarVisorMago?.()
   encerrarVisorMago = undefined
+  encerrarVisoresSprite?.()
+  encerrarVisoresSprite = undefined
+  encerrarScrollSpy?.()
+  encerrarScrollSpy = undefined
   const hash = location.hash.slice(1)
   const tab = hash === 'diagnostico' ? 'tecnicas'
     : Object.keys(abasDocumentais).find(aba => hash === aba || hash.startsWith(aba + '-')) ?? 'fichas'
@@ -469,8 +862,9 @@ function render() {
   abasJogoNav.hidden = !emJogo
   trocaModo.href = destinosModo[emJogo ? 'estudos' : 'jogo']
   trocaModo.firstChild.textContent = emJogo ? 'Ver estudos de arte' : 'Ver documentação do jogo'
+  const abaPrincipal = tab === 'cavaleiro' ? 'personagem' : tab
   for (const link of document.querySelectorAll('[data-tab]')) {
-    if (link.dataset.tab === tab) link.setAttribute('aria-current', 'page')
+    if (link.dataset.tab === abaPrincipal) link.setAttribute('aria-current', 'page')
     else link.removeAttribute('aria-current')
   }
   if (tab === 'fichas') {
@@ -548,6 +942,7 @@ editor.addEventListener('cancel', event => { if (save.disabled) event.preventDef
 
 content.addEventListener('error', event => {
   if (event.target.tagName !== 'IMG') return
+  if (!event.target.nextElementSibling?.classList.contains('image-fallback')) return
   event.target.hidden = true
   event.target.nextElementSibling.hidden = false
   const figura = event.target.closest('figure')
@@ -572,14 +967,14 @@ document.querySelector('#editor-form').addEventListener('submit', async event =>
     }
     validarCatalogo(arquivo, original, novo)
     const response = await fetch('/api/documentos?nome=' + encodeURIComponent(arquivo), {
-      method:'PUT', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ before:original, text:novo }),
+      method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ before: original, text: novo }),
     })
     const result = await response.json()
     if (!response.ok) throw new Error(result.error)
     documentos[arquivo] = novo
     editor.close()
     render()
-    if (ficha) document.querySelector('[data-ficha="' + ficha.id + '"]')?.focus({preventScroll:true})
+    if (ficha) document.querySelector('[data-ficha="' + ficha.id + '"]')?.focus({ preventScroll: true })
     aviso('Salvo em markdown/' + arquivo)
   } catch (error) {
     status.textContent = error.message || 'Falha no salvamento.'
@@ -596,7 +991,7 @@ window.addEventListener('hashchange', () => {
 function posicionarPagina(focarFicha = false) {
   const hash = location.hash
   const tema = document.getElementById(hash.slice(1))
-  if (tema?.matches('.document')) {
+  if (tema?.matches('.document, .catalogo-ficha')) {
     tema.focus({ preventScroll: true })
     tema.scrollIntoView()
     return
@@ -608,6 +1003,9 @@ function posicionarPagina(focarFicha = false) {
   }
   window.scrollTo(0, 0)
   if (focarFicha) content.querySelector('.ficha h2')?.focus({ preventScroll: true })
+  if (hash === '#personagem' || hash === '#cavaleiro') {
+    content.querySelector('.seletor-personagem [aria-current]')?.focus({ preventScroll: true })
+  }
 }
 
 async function iniciar() {
@@ -615,9 +1013,11 @@ async function iniciar() {
     try {
       const response = await fetch('/api/documentos')
       if (!response.ok) throw new Error('Documentação indisponível')
-      const atualizados = await response.json()
+      const payload = await response.json()
+      const atualizados = payload.documentos ?? payload
       if (Object.keys(copia).every(nome => typeof atualizados[nome] === 'string')) {
         documentos = atualizados
+        if (payload.stylesheets) stylesheets = payload.stylesheets
         conectado = true
       } else {
         aviso('Reinicie o servidor local para editar o catálogo.')

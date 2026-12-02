@@ -1,7 +1,8 @@
 const fs = require('node:fs')
 const path = require('node:path')
 
-const jogo = path.resolve(__dirname, '../dungeon4fun')
+const raiz = path.resolve(__dirname, '..')
+const jogo = path.resolve(raiz, '../dungeon4fun')
 const { readManifest } = require(path.join(jogo, 'rendering/manifest.js'))
 const combate = require(path.join(jogo, 'gameplay/combatMotion.js'))
 const cadastro = fs.readFileSync(path.join(jogo, 'rendering/uiSystem.js'), 'utf8')
@@ -41,5 +42,5 @@ const armas = Object.fromEntries(Object.entries(equipamento.states).map(([tipo, 
   return [tipo, { frame: estado.directions.default[0], grip: def.grip, color: def.color, poses }]
 }))
 
-fs.writeFileSync(path.join(__dirname, 'imagens/mago.json'),
+fs.writeFileSync(path.join(raiz, 'imagens/mago.json'),
   JSON.stringify({ modelos, imagens, equipamento: equipamento.image, armas }) + '\n')

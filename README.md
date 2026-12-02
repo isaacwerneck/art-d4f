@@ -1,22 +1,22 @@
-# Dungeon for Fun · Documentação do jogo
+# Dungeon for Fun · Documentação do Jogo (`art-d4f`)
 
-Este repositório reúne a documentação do Dungeon for Fun. O site organiza o design da jogabilidade, a direção de arte, as referências e as ferramentas do projeto. Os arquivos em `markdown/` são a fonte do conteúdo do site.
+Site local e GDD em Markdown do **Dungeon for Fun**, organizado por estudos de arte e documentação de sistemas do jogo.
 
-## Conteúdo
+## Estrutura do repositório
 
-No canto superior direito, o seletor alterna entre os estudos de arte e o [inventário do jogo](markdown/jogo.md). Cada assunto do inventário tem uma aba e um índice de subtipos.
+- `markdown/` — Fonte de todo o conteúdo textual (GDD, fichas, direção visual, técnicas e inventário).
+- `imagens/fichas/` — Imagens das 154 fichas de referência (`001`–`157`).
+- `imagens/personagens/` — Conceitos finais aprovados, espaço de *Stylesheets* (turnarounds), fontes `.aseprite`, spritesheets e prévias da dupla e de cada protagonista.
+- `imagens/catalogo-runtime/` — Capturas automáticas extraídas do jogo irmão `../dungeon4fun`.
+- `scripts/` — Scripts de sincronização com `../dungeon4fun`.
+- `_arquivo/` — Histórico de experimentos descartados e lições do que não repetir.
 
-- [Jogabilidade](markdown/jogabilidade.md) — proposta de combate, papéis dos inimigos, armas e arena.
-- [Referências e direção de arte](markdown/referencias-pinterest.md) — decisões visuais e referências principais.
-- [Fichas de referência](markdown/fichas.md) — catálogo de imagens e análises.
-- [Técnicas](markdown/tecnicas-para-estudo.md) — estudos de pixel art, animação, cenários e interface.
-- [Tecnologias e integrações](markdown/tecnologias.md) — ferramentas, skills e recursos para o projeto.
-- [Diagnóstico da build local](markdown/diagnostico-build-local.md) — observações sobre a versão examinada do jogo.
+## Como abrir, editar e atualizar
 
-## Abrir e editar
-
-No Windows, execute `abrir-relatorio.cmd`. Pelo terminal, rode `node servidor.cjs` e acesse `http://127.0.0.1:4178/`. O editor do site grava nos arquivos Markdown.
-
-Para consultar sem servidor, abra `index.html`. Após editar os Markdown, rode `node servidor.cjs --atualizar-copia` para atualizar a versão de consulta.
-
-Para atualizar os sprites e poses da ficha do Mago a partir do jogo em `../dungeon4fun`, rode `node atualizar-mago.cjs` e gere novamente a cópia de consulta.
+- **Abrir com editor no Windows:** execute `abrir-relatorio.cmd` (ou `npm start`) e acesse `http://127.0.0.1:4178/`. As edições feitas pelo navegador salvam direto nos arquivos de `markdown/`.
+- **Abrir sem servidor:** abra `index.html` diretamente no navegador (usa a cópia empacotada em `dados.js`).
+- **Atualizar `dados.js` após editar Markdowns:** rode `npm run build:offline` (`node servidor.cjs --atualizar-copia`).
+- **Sincronizar capturas e animações com `../dungeon4fun`:**
+  - `npm run sync:mago`
+  - `npm run sync:animacoes`
+  - `npm run sync:catalogo` (adicione `-- --force --documentar` para regerar imagens e atualizar os blocos de inventário nos `.md`)

@@ -2,14 +2,10 @@
 
 ## Trilha e ambiência
 
-**No código local.** `audioState.js` centraliza volume e mudo da música. Há faixas no acervo de `assets/`.
+- **No código local (`audioState.js`):** centraliza volume e mudo de música, com faixas existentes em `assets/`.
+- **Em aberto:** definir o clima musical para menu, combate e intervalos entre ondas, além de decidir se cada bioma terá ambiência própria.
 
-**Em aberto.** Definir a sensação da trilha no menu, na exploração e nas ondas. Decidir se cada lugar pede uma ambiência própria.
+## Efeitos de combate e feedback
 
-## Efeitos de combate e interface
-
-**No código local.** `audioEffects.js` cadastra eventos de ataque, impacto, crítico, recompensa, seleção, erro e outros efeitos.
-
-## Relação entre som e visual
-
-**Em aberto.** Escolher quais eventos merecem um sinal sonoro reconhecível e que elemento deve acompanhá-lo na tela. Começar com aviso de ataque, confirmação de acerto e recompensa. Relacionar cada sinal ao [HUD](hud.md), ao [inimigo](inimigos.md) ou à ação que o produz.
+- **No código local (`audioEffects.js`):** cadastra eventos básicos de ataque, impacto, crítico, recompensa, seleção e erro.
+- **Em aberto:** definir sinais sonoros distintos para os eventos críticos de leitura em combate (ataque básico do Mago vs Cavaleiro, coleta/aviso do osso rosa, preparação de dash do Golem, ativação de habilidades e subida de nível).

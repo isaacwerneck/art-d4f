@@ -1,23 +1,20 @@
 # Visão geral do jogo
 
-Use este inventário para entender o que existe no Dungeon for Fun e decidir o que fica, o que muda e o que sai. A proposta de partida e as regras discutidas continuam em [Jogabilidade](jogabilidade.md).
+Este inventário reúne o estado atual de cada sistema do Dungeon for Fun e o que ainda está em aberto. As regras centrais de combate e fluxo ficam em [Jogabilidade](jogabilidade.md).
 
-## Estado de cada registro
+## Como ler o status dos registros
 
-- **No código local** significa que o sistema ou cadastro aparece no arquivo indicado.
-- **Observado em build** identifica algo visto em uma versão específica. Consulte o [diagnóstico da build 3e7081c](diagnostico-build-local.md).
-- **Em aberto** identifica uma escolha pendente. **Proposta** identifica uma opção que ainda precisa ser avaliada.
+- **No código local:** sistema ou valor conferido diretamente nos arquivos de `../dungeon4fun` (`v1.6.0` + modo offline atual).
+- **Direção definida / Aprovado:** escolha fechada de design ou arte.
+- **Proposta / Em aberto:** hipótese em discussão ou definição pendente.
 
 ## Sistemas do jogo
 
-- [História](historia.md) reúne a cronologia, o passado do mundo e a lore dos personagens.
-- [Personagem](personagem.md), [Habilidades](habilidades.md) e [Armas](armas.md) descrevem o que o jogador pode fazer.
-- [Inimigos](inimigos.md), [Ondas](ondas.md) e [Mundo](mundo.md) descrevem as ameaças, os encontros e os lugares em que eles acontecem.
-- [Cartas](cartas.md), [Itens](itens.md) e [Progressão](progressao.md) registram escolhas, recompensas e desbloqueios.
-- [HUD](hud.md), [Menus](menus.md) e [Áudio](audio.md) registram o que o jogo mostra e o que comunica pelo som.
+- **Elenco:** [Mago](personagem.md) e [Cavaleiro](cavaleiro.md) (com área reservada para *Stylesheets* / *Turnarounds*).
+- **Narrativa e mundo:** [História](historia.md) e [Mundo](mundo.md).
+- **Combate e conteúdo:** [Habilidades](habilidades.md), [Armas](armas.md), [Cartas](cartas.md), [Inimigos](inimigos.md), [Itens](itens.md) e [Ondas](ondas.md).
+- **Progressão e interface:** [Progressão](progressao.md), [Menus](menus.md), [HUD](hud.md) e [Áudio](audio.md).
 
-## Primeira conversa
+## Estratégia atual de desenvolvimento
 
-Escolher o que preservar no personagem e no começo da partida. Depois, descrever um inimigo e duas armas pela decisão que cada um provoca. Isso dá um caso concreto para conversar sobre sprites, animações, interface e som.
-
-**Decisão de implementação — offline primeiro.** Desenvolver e validar o jogo no modo offline. Depois, tratar o modo online e o salvamento em banco de dados, com a atualização do servidor por último. A sincronização de preços, recompensas e especializações com o `db-d4f` fica para essa etapa. Consulte [Validação e build](tecnologias.md#validação-e-build) para interpretar os testes durante o trabalho offline.
+- **Offline primeiro:** novos personagens, ataques e melhorias são implementados e validados primeiro no modo offline (`node main.js`). A homologação online e a sincronização de preços/especializações com o backend `db-d4f` ficam para a etapa seguinte. Veja [Tecnologias](tecnologias.md) e [Diagnóstico da build atual](diagnostico-build-local.md).

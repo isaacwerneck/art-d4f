@@ -1,19 +1,18 @@
-# Diagnóstico da build local
+# Diagnóstico da build atual
 
-Teste no Windows com a build local `3e7081c`. Observei a entrada, o menu offline e os primeiros segundos da onda 1 com arco. Na ocasião, a branch `main` no GitHub apontava para `155a339` e o `git pull --ff-only` falhou por permissão na pasta da cópia local.
+Estado observado no repositório irmão `../dungeon4fun` (tag `v1.6.0` — repaginação visual v1 — somada às alterações locais do modo offline verificadas em **01/12/2026**).
 
-As observações abaixo descrevem a versão examinada. A [proposta de combate](jogabilidade.md) e a [direção de arte](referencias-pinterest.md) registram as decisões e ideias do projeto.
+Consulte também a [proposta de jogabilidade](jogabilidade.md) e o [registro de trabalho do jogo](../dungeon4fun/knowledge/00-inicio/Registro%20de%20Trabalho.md).
 
-## Entrada e menu
+## O que já evoluiu desde a build 3e7081c
 
-O chapéu acima do título dá à tela uma forma própria. A tipografia pixel também estabelece um ponto de continuidade com o HUD. Na entrada, o formulário e os retângulos escuros dominam a composição. No menu offline, o botão de nova partida tem destaque claro, enquanto o painel do ranking vazio ocupa boa parte da lateral direita e chama atenção para a mensagem vermelha de erro. Há pouco da cor e da ação da partida nessa primeira impressão.
+- **Repaginação visual v1 concluída (`v1.6.0`):** menus de grama e marfim, painéis opacos, telas de Livro (*Book*), Legado (*Legacy*) e árvores de melhorias de arma e mobilidade integradas.
+- **Três biomas implementados:** *Dusk Meadow*, *Mist Graveyard* e *Arcane Ruins* com iluminação e elementos de cenário próprios. Veja [Mundo](mundo.md).
+- **Seleção de personagem e ataques básicos no offline:** o menu **Characters** permite escolher entre [Mago](personagem.md) (cajado com projétil azul reto) e [Cavaleiro](cavaleiro.md) (golpe 360° de *greatsword*), com 196 manifestos validados e 381/383 testes passando (as 2 pendências são de paridade online com `db-d4f`).
 
-## Arena e combate
+## Pontos em aberto para a repaginação v2
 
-A abertura da primeira onda mostra um piso de grama com detalhe fino espalhado de maneira uniforme. Isso dá textura, mas poucos pontos de orientação no enquadramento inicial. O chapéu azul ajuda a localizar o personagem. Os inimigos marrons têm pequenos pontos alaranjados e a massa escura do corpo fica menos evidente em cima da grama. A flecha alongada com extremidade clara aparece como um sinal de ação bem definido. É uma boa referência interna para a leitura de outros ataques.
-
-O HUD divulga vida, experiência, onda e equipamento em áreas distintas. Na cena testada, as caixas escuras oferecem leitura estável nos cantos. Vale observar nas referências como moldura, ícones e feedback podem aproximar essa interface dos materiais e das formas do mundo.
-
-## Animação a investigar
-
-O manifesto do Tattermage v8 no GitHub descreve dois frames de idle e quatro de caminhada por direção. A sessão curta permite levantar hipóteses, mas a avaliação do ritmo pede uma sequência de frames ou vídeo. Na próxima revisão, observar apoio do pé, mudança de pose, balanço secundário da roupa e o tempo entre preparação, impacto e recuperação no ataque.
+- **Personagens e Stylesheets:** produzir os *Model Sheets* (turnarounds de todos os ângulos) da dupla aprovada e validar a leitura das 4 direções do Mago e do Cavaleiro em ondas avançadas.
+- **Inimigos em combate denso:** revisar a leitura noturna do *Wraith*, a clareza dos avisos dos *Costureiros* e a diferenciação visual/comportamental de ratos e morcegos.
+- **Cenário e efeitos:** conferir margens de líquidos, texturas sob iluminação noturna e excesso de ruído visual quando há muitos projéteis simultâneos.
+- **Fluxo online e playtest:** homologar migrações pendentes no servidor (`db-d4f`), revisar o destaque do ranking offline vazio no menu e rodar playtest de partida longa.

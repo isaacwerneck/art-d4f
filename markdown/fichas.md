@@ -8,7 +8,7 @@ As fichas 001 a 153 preservam os IDs do download do Pinterest. A numeração seg
 
 ## 001 — Biomas em maquetes
 
-[Imagem](../imagens/001.jpg)
+[Imagem](../imagens/fichas/001.jpg)
 
 **Seleção 01 · O que você gostou.** Você gostou das casinhas, montanhas e do mini relevo. Cada quadrado dá vontade de olhar porque parece ter volume e um lugar específico ali dentro.
 
@@ -22,7 +22,7 @@ pinterest_e1_AfqPShw-bCnGgiFre9Zbuwr1eqk8ysjdfRi1y-pzYkUnW88r0FpG.jpg · 443 × 
 
 ## 002 — Ceifador e orbes
 
-[Imagem](../imagens/002.jpg)
+[Imagem](../imagens/fichas/002.jpg)
 
 O arco da foice e a repetição dos anéis verdes definem corpo e magia sem misturá-los. Testar familiar com cor partilhada e silhueta separada.
 
@@ -32,7 +32,7 @@ pinterest_e1_AfqPShw0AsltRS7mdLmwh0GBDjKel25oJG5C6vRRwcQtvSzIvSr-.jpg · 750 × 
 
 ## 003 — Mago lilás
 
-[Imagem](../imagens/003.webp)
+[Imagem](../imagens/fichas/003.webp)
 
 Chapéu escalonado, barba clara e cajado vertical fazem três massas legíveis. Testar o herói reduzido a três valores e conferir se a mão continua legível.
 
@@ -42,7 +42,7 @@ pinterest_e1_AfqPShw5cG2QUo8AFZJOIASQ-PnrEw3fdU1uC-0hr8LjvUQMallU.png · 600 × 
 
 ## 004 — Máscara de bico
 
-[Imagem](../imagens/004.webp)
+[Imagem](../imagens/fichas/004.webp)
 
 O rosto branco recortado no escuro concentra a atenção. Testar um inimigo com um sinal facial forte e roupa silenciosa.
 
@@ -56,7 +56,7 @@ pinterest_e1_AfqPShw5w9QFW90t1RrGJv9Dt3me__uvcYR-cm2IKZ_yOs8_92jM.png · 1254 ×
 
 ## 005 — Folha de arqueiro
 
-[Imagem](../imagens/005.jpg)
+[Imagem](../imagens/fichas/005.jpg)
 
 O capuz verde fixa a identidade enquanto arco e pernas mudam de ângulo. Comparar as poses-chave de disparo e queda à distância de combate.
 
@@ -66,7 +66,7 @@ pinterest_e1_AfqPShw7z5sERKyjLoYl6TtKxYy-4x89dtM5ogKm073Bxpv5Ykj7.jpg · 1024 ×
 
 ## 006 — Cabeça verde ampliada
 
-[Imagem](../imagens/006.webp)
+[Imagem](../imagens/fichas/006.webp)
 
 A largura da cabeça e a orelha pontuda dominam o tronco pequeno. Testar exagero proporcional antes de acrescentar marcas faciais.
 
@@ -76,7 +76,7 @@ pinterest_e1_AfqPShw8hq0u4cTTJOL-PuzZYl9Lfa7Sj4kpAm3v0-U8avdKAmea.png · 2048 ×
 
 ## 007 — Armas incandescentes
 
-[Imagem](../imagens/007.jpg)
+[Imagem](../imagens/fichas/007.jpg)
 
 **Seleção 02 · O que você gostou.** Você gostou de como três armaduras parecem pertencer ao mesmo minério e mesmo assim sugerem classes diferentes. As ferramentas também têm cara de coleção.
 
@@ -90,7 +90,7 @@ pinterest_e1_AfqPShw8v_7LpkX5Q98CddpOAJS1BwX-PuPfkhlTC1PF7LuL4MZD.jpg · 520 × 
 
 ## 008 — Kit de vegetação em contexto
 
-[Imagem](../imagens/008.jpg)
+[Imagem](../imagens/fichas/008.jpg)
 
 As vistas de floresta dão contexto às folhas de peças. Conferir árvores e chão em composição antes de aprovar o atlas.
 
@@ -104,7 +104,7 @@ pinterest_e1_AfqPShwA44xNz6g6c7LtPIL9GFMHN0EX_n5doQZluskGhgjLJ4kY.jpg · 1800 ×
 
 ## 009 — Kit de objetos e arquitetura
 
-[Imagem](../imagens/009.webp)
+[Imagem](../imagens/fichas/009.webp)
 
 Pedra, madeira e fogo têm materiais distinguíveis em peças modulares. Testar uma porta, pilar e baú com a mesma direção de luz.
 
@@ -114,7 +114,7 @@ pinterest_e1_AfqPShwAjGYRmbMJDk_ikyetjONGn1uuB6EWfhKulmiKIt1OX-h7.png · 450 × 
 
 ## 010 — Cavaleiro com capa
 
-[Imagem](../imagens/010.jpg)
+[Imagem](../imagens/fichas/010.jpg)
 
 **Seleção 03 · O que você gostou.** Você gostou do personagem marcado pelo vermelho. É uma inspiração pontual pra criar uma figura icônica.
 
@@ -128,7 +128,7 @@ pinterest_e1_AfqPShwaqtLBTZdEwlzH4HZXV1ViVY5d701jlS5vm-u8_oVgR6O6.jpg · 480 × 
 
 ## 011 — Facas e lâminas curtas
 
-[Imagem](../imagens/011.webp)
+[Imagem](../imagens/fichas/011.webp)
 
 A curva, o recorte da ponta e o cabo diferenciam as lâminas na mesma diagonal. Usar as miniaturas do próprio pin como critério para simplificar enfeites.
 
@@ -138,7 +138,7 @@ pinterest_e1_AfqPShwb37oQV9TA-vt9zoETDL2GiyoAB22qP9ifU4xsN6p-ayF4.webp · 360 ×
 
 ## 012 — Materiais em blocos
 
-[Imagem](../imagens/012.webp)
+[Imagem](../imagens/fichas/012.webp)
 
 **Seleção 04 · O que você gostou.** Você separou este pin como referência de chão. Pedra e madeira podem funcionar tanto em interiores quanto em regiões específicas do mapa.
 
@@ -152,7 +152,7 @@ pinterest_e1_AfqPShwcYrYn3h7cBS5azv95Li4cSZnq4sdbXtF32_hq19BcNHHZ.png · 300 × 
 
 ## 013 — Minérios e materiais
 
-[Imagem](../imagens/013.jpg)
+[Imagem](../imagens/fichas/013.jpg)
 
 **Seleção 05 · O que você gostou.** Você gostou de conseguir inferir o que os itens são pela combinação de forma e cor.
 
@@ -166,7 +166,7 @@ pinterest_e1_AfqPShwDAm-8jTKTgdHWR2AxRlWyQx8utUCN5cwNwPXIVS02NDk3.jpg · 946 × 
 
 ## 014 — Lâmina ciano
 
-[Imagem](../imagens/014.jpg)
+[Imagem](../imagens/fichas/014.jpg)
 
 O núcleo branco atravessa a espada e a empunhadura escura devolve hierarquia. Reservar branco para aresta de energia e testar sobre grama.
 
@@ -176,7 +176,7 @@ pinterest_e1_AfqPShwDJt1XU03B1D2D5I6E3iGdmvbOS2oVm7oxovzvA3rqvd0Q.jpg · 640 × 
 
 ## 015 — Nove espadas fantásticas
 
-[Imagem](../imagens/015.jpg)
+[Imagem](../imagens/fichas/015.jpg)
 
 **Seleção 06 · O que você gostou.** Nas espadas que você reconheceu como Terraria, você gostou da personalidade, da diversão e do acabamento. Quer aplicar esse mesmo cuidado ao jogo inteiro.
 
@@ -190,7 +190,7 @@ pinterest_e1_AfqPShwelPmvclxo0u04j4z0PafNiobWRvdohTRRBGm9OSvG_qlq.jpg · 1000 ×
 
 ## 016 — Mago de bico azul
 
-[Imagem](../imagens/016.jpg)
+[Imagem](../imagens/fichas/016.jpg)
 
 O amarelo fino contorna partes do manto em vez de iluminar toda a massa azul. Aplicar borda quente só onde ela explica o gesto e o volume.
 
@@ -200,7 +200,7 @@ pinterest_e1_AfqPShwhDnuTyVeGIJPjKT5upvxNxcVJ6qmXIZD0JlhojuAyjVVV.jpg · 554 × 
 
 ## 017 — Grade de gestos
 
-[Imagem](../imagens/017.png)
+[Imagem](../imagens/fichas/017.png)
 
 A orientação do polegar e o espaço entre dedos dão sentido sem cor. Testar ícones de interação em um só valor antes de colorir.
 
@@ -210,7 +210,7 @@ pinterest_e1_AfqPShwKtXmbXZw81V1ZW5uBXLui87ZW4q3Arw6xtEBTPU8Q90Xv.png · 504 × 
 
 ## 018 — Arsenal de silhuetas finas
 
-[Imagem](../imagens/018.jpg)
+[Imagem](../imagens/fichas/018.jpg)
 
 **Seleção 07 · O que você gostou.** Você gostou de como armas de ferro comuns têm personalidade própria pela geometria. A mesma análise vale pros arcos, machados e armaduras.
 
@@ -224,7 +224,7 @@ pinterest_e1_AfqPShwl9mSjuy1gydwmT9Ne9nT_Sl3kaUqhFoA5D2pJG3X6y764.jpg · 703 × 
 
 ## 019 — Construção do cavaleiro
 
-[Imagem](../imagens/019.webp)
+[Imagem](../imagens/fichas/019.webp)
 
 O estudo separa anatomia por regiões, encaixa placas e só depois ilumina. Adaptar a ordem a um sprite menor e testar a pose com espada antes do acabamento.
 
@@ -234,7 +234,7 @@ pinterest_e1_AfqPShwl9u0PMimzexVJgHW8wildfz3lCXZILNX6ZRe_gjXvnrTe.webp · 1024 �
 
 ## 020 — Escudos em molduras
 
-[Imagem](../imagens/020.jpg)
+[Imagem](../imagens/fichas/020.jpg)
 
 **Seleção 08 · O que você gostou.** Você gostou de ver escudos separados por forma e cor, apesar de aparecerem em molduras iguais.
 
@@ -248,7 +248,7 @@ pinterest_e1_AfqPShwLowEowN49KNS6AzqUevj6cV84GorXMW_ts2hKZZt70nMZ.jpg · 1048 ×
 
 ## 021 — Grade de ícones quadrados
 
-[Imagem](../imagens/021.jpg)
+[Imagem](../imagens/fichas/021.jpg)
 
 **Seleção 09 · O que você gostou.** Você gostou da simplificação de objetos e símbolos conhecidos, com cores vivas e acabamento pixelado nos ícones.
 
@@ -262,7 +262,7 @@ pinterest_e1_AfqPShwNivNtGr4ZGJledFQpjMYI4SsPzpntcXkOmmA7MXdIWfLS.jpg · 959 × 
 
 ## 022 — Elenco compacto multicolor
 
-[Imagem](../imagens/022.jpg)
+[Imagem](../imagens/fichas/022.jpg)
 
 **Seleção 10 · O que você gostou.** Você gostou de reconhecer personagens diferentes pela cor mesmo quando quase não há espaço pra detalhe.
 
@@ -276,7 +276,7 @@ pinterest_e1_AfqPShwNt1MCkUXNbWBQkkldmD27UxxAMq02A01QB63W6SkkHsyT.jpg · 1080 ×
 
 ## 024 — Vegetação por variações
 
-[Imagem](../imagens/024.jpg)
+[Imagem](../imagens/fichas/024.jpg)
 
 Copas densas e touceiras abertas alternam massa e vazio. Derivar variantes com frequência desigual para reduzir aspecto de carimbo no mapa.
 
@@ -286,7 +286,7 @@ pinterest_e1_AfqPShwPetiwPrWVqGzxAdvqByIoH2jN3ZDrLb6bwOsg3lDFKmo7.jpg · 506 × 
 
 ## 025 — Aventureira em azul
 
-[Imagem](../imagens/025.jpg)
+[Imagem](../imagens/fichas/025.jpg)
 
 **Seleção 12 · O que você gostou.** Você quer explorar a pixel art de personagem maior e mais detalhada. Neste pin, cabelo, roupa e desenho das formas chamaram atenção.
 
@@ -300,7 +300,7 @@ pinterest_e1_AfqPShwphPPHAjHJdi4WdwEhoUA8n-FG9JkPGowIItqyiu2lmUl5.jpg · 576 × 
 
 ## 026 — Bruxa de cabelo lilás
 
-[Imagem](../imagens/026.png)
+[Imagem](../imagens/fichas/026.png)
 
 **Seleção 13 · O que você gostou.** Você gostou deste contraste com a imagem 12. É menor e mais próximo de um sprite jogável, mas ainda tem acabamento e personalidade.
 
@@ -314,7 +314,7 @@ pinterest_e1_AfqPShwpl7vs-SewB-ySxiRlNxWOOKqwIQBdLbMBjWoyzLt8btrO.png · 245 × 
 
 ## 027 — Campo verde com clareiras
 
-[Imagem](../imagens/027.jpg)
+[Imagem](../imagens/fichas/027.jpg)
 
 Grandes áreas limpas alternam com detalhes pontuais e manchas de terra. Testar arena com corredores visuais e bordas mais ocupadas.
 
@@ -324,7 +324,7 @@ pinterest_e1_AfqPShwQ2Yhdfgr8og9ZRh73DKjudpk6EIXYaqeoWVcOksOFyLGv.jpg · 1200 ×
 
 ## 028 — Painel de retratos e símbolos
 
-[Imagem](../imagens/028.jpg)
+[Imagem](../imagens/fichas/028.jpg)
 
 A diversidade de enquadramentos torna o conjunto rico, mas exige leitura por região. Extrair uma regra de recorte para retratos do livro.
 
@@ -334,7 +334,7 @@ pinterest_e1_AfqPShwtCCha4ZDIEi8m53Iqn_wt9h5gaEw-X0fWlTkF_a-eWSkf.jpg · 519 × 
 
 ## 029 — Animal de capa
 
-[Imagem](../imagens/029.jpg)
+[Imagem](../imagens/fichas/029.jpg)
 
 Orelhas e focinho em contraste com um manto simples fazem o rosto dominar. Testar personagem que se identifique pelo topo da silhueta.
 
@@ -344,7 +344,7 @@ pinterest_e1_AfqPShwWqLK1gfnTr7gErCSx9O1Rff7QTCN7Je6NmaTwz_ui6XHc.jpg · 597 × 
 
 ## 030 — Criaturas luminosas
 
-[Imagem](../imagens/030.png)
+[Imagem](../imagens/fichas/030.png)
 
 Brilhos coloridos em fundo preto enfatizam articulações e pontas. Ver quais luzes continuam legíveis no verde da arena e em meio aos projéteis.
 
@@ -354,7 +354,7 @@ pinterest_e1_AfqPShwxHwdfZq7zkJtiDeN9gVn56MDle6YXEB_VMPKe8ZU3y9hf.png · 1224 ×
 
 ## 031 — Caminhos com margem vegetal
 
-[Imagem](../imagens/031.webp)
+[Imagem](../imagens/fichas/031.webp)
 
 O trajeto amarelo largo fica separado do entorno mais detalhado. Testar essa diferença de densidade para orientar circulação durante uma onda.
 
@@ -364,7 +364,7 @@ pinterest_e1_AfqPShwy9THUQjU6ZR2qpBhAkHnnpmZP35K-NOrSdMkh6TyojoeG.png · 823 × 
 
 ## 032 — Cavaleiros metálicos
 
-[Imagem](../imagens/032.jpg)
+[Imagem](../imagens/fichas/032.jpg)
 
 **Seleção 14 · O que você gostou.** Nos personagens que você associou a Dark Souls, você gostou da coerência do elenco. Cada armadura tem personalidade e todas parecem sair do mesmo mundo.
 
@@ -378,7 +378,7 @@ pinterest_e1_AfqPShx_a3IDOWhV5gPUC14mj4t2ySPerJhpKmC1bozgHfErdYCc.jpg · 831 × 
 
 ## 033 — Personagem rosa em quatro vistas
 
-[Imagem](../imagens/033.webp)
+[Imagem](../imagens/fichas/033.webp)
 
 O cabelo mantém massa e cor ao virar. Testar continuidade do volume, da altura dos olhos e da âncora no pé entre direções.
 
@@ -388,7 +388,7 @@ pinterest_e1_AfqPShx2L2oXmicOs22Yq-Hhv22AgNRjFV2FTO4RctGDBNvyfxqF.png · 1024 ×
 
 ## 034 — Gemas com facetas
 
-[Imagem](../imagens/034.jpg)
+[Imagem](../imagens/fichas/034.jpg)
 
 **Seleção 15 · O que você gostou.** Você gostou do efeito de volume nas joias e quer explorar como levar facetas e brilho pra alguns efeitos.
 
@@ -402,7 +402,7 @@ pinterest_e1_AfqPShx2wimj6HJ_U7u8je_3b7KaE0i81oN4WnfctgSoDKpODjnK.jpg · 736 × 
 
 ## 035 — Elenco em tons frios
 
-[Imagem](../imagens/035.png)
+[Imagem](../imagens/fichas/035.png)
 
 **Seleção 16 · O que você gostou.** Você leu os slimes verde, amarelo e vermelho como uma progressão de ameaça, e os goblins como inimigos com funções ou habilidades diferentes. Essa é a sua leitura da imagem, sem confirmação de atributos do elenco original.
 
@@ -416,7 +416,7 @@ pinterest_e1_AfqPShx62DT1EfeJz-AiNEkTyrLZ_hNoyQT7PzT0zZZAVbtwqVzi.png · 685 × 
 
 ## 036 — Atlas de inventário escuro
 
-[Imagem](../imagens/036.png)
+[Imagem](../imagens/fichas/036.png)
 
 Itens repetem ângulos e escala dentro de grupos, e a densidade varia entre linhas. Testar o subconjunto de armas lado a lado em tamanho real.
 
@@ -426,7 +426,7 @@ pinterest_e1_AfqPShx7_1xQ-BPwsTnNhXRPAijx93ZBZFWmHoaxbS3hEQqbmWv-.png · 476 × 
 
 ## 037 — Criatura longilínea
 
-[Imagem](../imagens/037.webp)
+[Imagem](../imagens/fichas/037.webp)
 
 **Seleção 17 · O que você gostou.** Você voltou a este GIF pelo realismo em poucos pixels. Ele te lembrou o volume de um modelo 3D pixelizado como no Dead Cells, com um acabamento que também parece desenhado à mão.
 
@@ -440,7 +440,7 @@ pinterest_e1_AfqPShx901OHFbG1mluJ3HXdagXwA6RBTnY0SOy-Uq5_aAeyAoag.gif · 540 × 
 
 ## 038 — Oito personagens compactos
 
-[Imagem](../imagens/038.jpg)
+[Imagem](../imagens/fichas/038.jpg)
 
 Corpos mínimos deixam cabeça, orelhas e monitor comandarem a leitura. Testar trocar só a cabeça e avaliar o que o corpo precisa carregar.
 
@@ -450,7 +450,7 @@ pinterest_e1_AfqPShx9eDzw-TvgJWZXa5bed6Kogt5OOVPSScT3ID-2trA5pxfO.jpg · 640 × 
 
 ## 039 — Mago azul com chapéu amarelo
 
-[Imagem](../imagens/039.jpg)
+[Imagem](../imagens/fichas/039.jpg)
 
 **Seleção 18 · O que você gostou.** Você usou este mago simples como referência pro protagonista atual. O desenho final do protagonista continua em aberto.
 
@@ -464,7 +464,7 @@ pinterest_e1_AfqPShx9Q9QCFNlnJE6s-yvT6W0K6cVZLtdcfCsP12180GfSGx3R.jpg · 800 × 
 
 ## 040 — Ruínas e construções pequenas
 
-[Imagem](../imagens/040.jpg)
+[Imagem](../imagens/fichas/040.jpg)
 
 **Seleção 19 · O que você gostou.** Você gostou de como todos os castelos são imediatamente reconhecíveis e ainda parecem lugares específicos.
 
@@ -478,7 +478,7 @@ pinterest_e1_AfqPShx9X5uXUMnG7F0tfV3CeiVn-seUUzqNoFE7PZm2sys_GF5M.jpg · 640 × 
 
 ## 041 — Guerreiro com fogo no rosto
 
-[Imagem](../imagens/041.jpg)
+[Imagem](../imagens/fichas/041.jpg)
 
 **Seleção 20 · O que você gostou.** A figura mais gordinha te passou força mediana. Você quer usar esse tipo de leitura pra pensar o que cada inimigo comunica antes do combate.
 
@@ -492,7 +492,7 @@ pinterest_e1_AfqPShxakLG7gvZkHRYAlrtJG4Yaq-XkIYHNvcat1cSLQhWkVhD8.jpg · 360 × 
 
 ## 042 — Frascos em famílias
 
-[Imagem](../imagens/042.jpg)
+[Imagem](../imagens/fichas/042.jpg)
 
 O contorno indica tipo de recipiente e a cor o conteúdo. Testar se poções de funções diferentes continuam distintas em escala de cinza.
 
@@ -506,7 +506,7 @@ pinterest_e1_AfqPShxARLzg5IdUK6yi0dEDld7BhRf6DIT6cDM2rvl_pD2lxg81.jpg · 350 × 
 
 ## 043 — Cartela densa de criaturas
 
-[Imagem](../imagens/043.jpg)
+[Imagem](../imagens/fichas/043.jpg)
 
 O conjunto permite comparar peso de figuras pequenas e grandes numa identidade compartilhada. Testar um trio por função sem copiar criaturas do painel.
 
@@ -516,7 +516,7 @@ pinterest_e1_AfqPShxbFJz65NP3cclqNEJX-k3DU7gJxJ-j4buQivAFY6jR_2TC.jpg · 736 × 
 
 ## 044 — Coleção de itens de fantasia
 
-[Imagem](../imagens/044.png)
+[Imagem](../imagens/fichas/044.png)
 
 **Seleção 21 · O que você gostou.** Você quer usar esta coleção mágica e um pouco fofa como referência para ícones de inventário e itens equipados.
 
@@ -530,7 +530,7 @@ pinterest_e1_AfqPShxBkmT93IzvopjARQ_lZDqIp-o-K6sX5qzKQxxMIKDpUR3K.png · 355 × 
 
 ## 045 — Figura vermelha com chama
 
-[Imagem](../imagens/045.jpg)
+[Imagem](../imagens/fichas/045.jpg)
 
 **Seleção 22 · O que você gostou.** Você validou esta imagem como uma referência concreta de detalhe intermediário. Ela tem o contraste e o acabamento que você procura, com espaço pra explorar um pouco mais de realismo.
 
@@ -544,7 +544,7 @@ pinterest_e1_AfqPShxBOaWJic2IbwEVfHYBkUhlMaMbcQUVObRKU-a5WTA9cIkN.jpg · 675 × 
 
 ## 046 — Miniaturas de classes e efeitos
 
-[Imagem](../imagens/046.webp)
+[Imagem](../imagens/fichas/046.webp)
 
 **Seleção 23 · O que você gostou.** Você gostou de como poucos pixels bastam quando cor, tamanho e forma carregam informações diferentes.
 
@@ -558,7 +558,7 @@ pinterest_e1_AfqPShxBQpVY6Vc780uGUiuEIKQpUpmRW5DIoZPLb2b-V3jkIjg0.png · 1116 ×
 
 ## 047 — Mago compacto de azul
 
-[Imagem](../imagens/047.gif)
+[Imagem](../imagens/fichas/047.gif)
 
 O ciclo de 19 quadros dá movimento às mãos e à cabeça enquanto o chapéu mantém o perfil dominante. Comparar com 136 para separar gesto cotidiano e ação mágica.
 
@@ -568,7 +568,7 @@ pinterest_e1_AfqPShxCh7JKFTcFW9Fd4aW21twTW9YIyXDDaPTCtqxme2tpvA14.gif · 288 × 
 
 ## 048 — Anéis, cajados e pingentes
 
-[Imagem](../imagens/048.webp)
+[Imagem](../imagens/fichas/048.webp)
 
 **Seleção 24 · O que você gostou.** Você guardou esta folha como repertório de itens.
 
@@ -582,7 +582,7 @@ pinterest_e1_AfqPShxduJz7IUgcAoTJokzmeS1n7CWmvRbDmnEl70o5A5WzQcii.png · 1200 ×
 
 ## 049 — Mago encapuzado azul e laranja
 
-[Imagem](../imagens/049.webp)
+[Imagem](../imagens/fichas/049.webp)
 
 **Seleção 25 · O que você gostou.** Você marcou este pin como inspiração forte pro protagonista e outro exemplo do meio-termo de detalhe que procura.
 
@@ -596,7 +596,7 @@ pinterest_e1_AfqPShxE8y3vkm_yiYBWIsW9BfLijB2jGuZhDn5pWY9zJaFMOMHm.png · 700 × 
 
 ## 050 — Faces monocromáticas
 
-[Imagem](../imagens/050.png)
+[Imagem](../imagens/fichas/050.png)
 
 Boca e olhos dão expressão por deslocamentos mínimos. Testar reações do herói em um ícone estático antes de decidir frames.
 
@@ -606,7 +606,7 @@ pinterest_e1_AfqPShxf5Wu2O_GH81z8FS6zGpWxTVAfm6PKWJZi8XXj-pYqGJoi.png · 528 × 
 
 ## 051 — Itens e baús por categoria
 
-[Imagem](../imagens/051.webp)
+[Imagem](../imagens/fichas/051.webp)
 
 Colunas de cor e fileiras de objetos permitem comparar variantes. Testar forma do fecho como sinal de raridade além do dourado.
 
@@ -616,7 +616,7 @@ pinterest_e1_AfqPShxfLCpUq5HdLrTQfiNQfPmUYg_LUBDi--rWkU1nh0GOMstY.png · 464 × 
 
 ## 052 — Inventário de objetos cotidianos
 
-[Imagem](../imagens/052.jpg)
+[Imagem](../imagens/fichas/052.jpg)
 
 A mesma diagonal e contorno constroem unidade entre comida, arma e mobiliário. Usar o balde e a espada para verificar a escala de detalhe.
 
@@ -626,7 +626,7 @@ pinterest_e1_AfqPShxGag9c1ySVfu2OdU7SWREUUkvubLn4UXb2M3DWwD2jR-ny.jpg · 400 × 
 
 ## 053 — Cursores e mãos
 
-[Imagem](../imagens/053.jpg)
+[Imagem](../imagens/fichas/053.jpg)
 
 Traço preto e interior claro suportam leitura sobre fundos variados. Testar o cursor de interação sobre a grama e o menu escuro.
 
@@ -636,7 +636,7 @@ pinterest_e1_AfqPShxHc7qfcjyOSTxyc9hY23HvYk9XvWsLqntkptkJB6EIkWDq.jpg · 736 × 
 
 ## 054 — Figura chifruda verde e azul
 
-[Imagem](../imagens/054.jpg)
+[Imagem](../imagens/fichas/054.jpg)
 
 Os dois focos verdes flanqueiam uma massa vertical escura. Testar simetria como sinal de conjuração e separar o brilho da zona de dano.
 
@@ -646,7 +646,7 @@ pinterest_e1_AfqPShxI6YS1n4z5lUdVgN_7ydZ34AoU4ToOFehnZByO3d0-3Oih.jpg · 225 × 
 
 ## 055 — Martelos de fantasia
 
-[Imagem](../imagens/055.webp)
+[Imagem](../imagens/fichas/055.webp)
 
 Uma cabeça pesada concentra forma e brilho enquanto o cabo fica mais discreto. Testar leitura de peso distinguindo volume da cabeça e sentido do swing.
 
@@ -656,7 +656,7 @@ pinterest_e1_AfqPShxiM7s-_QOqAMi6PAnEIAECJ7xAD7XwsKwX-Mp80EbMnqsI.webp · 360 ×
 
 ## 056 — Efeitos agrupados por cor
 
-[Imagem](../imagens/056.jpg)
+[Imagem](../imagens/fichas/056.jpg)
 
 Orbes, raios e explosões usam motivos repetidos dentro de rampas por família. Testar um elemento em preparação, voo e impacto com a mesma assinatura.
 
@@ -666,7 +666,7 @@ pinterest_e1_AfqPShxj2Q_ZNGmUSvU0mNmgOmCsQoGq3yRzzZZ5pEr8SKvNkVPf.jpg · 480 × 
 
 ## 057 — Portal apagado e ativo
 
-[Imagem](../imagens/057.webp)
+[Imagem](../imagens/fichas/057.webp)
 
 A moldura e a base permanecem, o interior ciano muda de estado. Usar a diferença de luminosidade como indicação funcional à distância.
 
@@ -676,7 +676,7 @@ pinterest_e1_AfqPShxJkbrrqY4p9xrJsGzqx1NZesXSA_ys8uxx2oRl-SDBZIp0.png · 750 × 
 
 ## 058 — Personagem em quatro escalas
 
-[Imagem](../imagens/058.png)
+[Imagem](../imagens/fichas/058.png)
 
 As versões maiores adicionam articulação e detalhes; as menores retêm cor e silhueta. Escolher resolução conforme distância de jogo, com estudo lado a lado.
 
@@ -686,7 +686,7 @@ pinterest_e1_AfqPShxjvRGTo6iW8b9ZPXYwJlHprVl1OztgQa2MVbTsjs_0XShq.png · 550 × 
 
 ## 059 — Barril em vistas e estados
 
-[Imagem](../imagens/059.png)
+[Imagem](../imagens/fichas/059.png)
 
 A cinta e o aro mantêm material e volume enquanto a inclinação e o conteúdo variam. Testar prop intacto, aberto e quebrado com a mesma âncora.
 
@@ -696,7 +696,7 @@ pinterest_e1_AfqPShxJWFa4Rq5Om7YfSmUo9L2X4tTYJvU8u1wv-Rnq8_mIZB4x.png · 574 × 
 
 ## 060 — Loot em paleta viva
 
-[Imagem](../imagens/060.webp)
+[Imagem](../imagens/fichas/060.webp)
 
 Na amostra de oito quadros, alguns itens giram e passam brevemente por um perfil estreito. Testar se a chave e a estrela continuam identificáveis no quadro de menor largura.
 
@@ -706,7 +706,7 @@ pinterest_e1_AfqPShxlTQzai8kQb3pWfcxHE1IQLt7XiUVb0Rw7UVItrewVtpjA.gif · 506 × 
 
 ## 061 — Atlas muito vertical
 
-[Imagem](../imagens/061.jpg)
+[Imagem](../imagens/fichas/061.jpg)
 
 Alimentos, garrafas e lâminas ocupam faixas de escala parecida. Lâminas repetem a diagonal, mas mudam largura, curva e guarda. Montar uma comparação de armas originais omitindo as cores.
 
@@ -716,7 +716,7 @@ pinterest_e1_AfqPShxMLNxLYxIQ7p4sJMWL0ueo6QQCBxaMPtAXBQcT0QoWqwKl.jpg · 476 × 
 
 ## 062 — Tesouros com materiais distintos
 
-[Imagem](../imagens/062.jpg)
+[Imagem](../imagens/fichas/062.jpg)
 
 **Seleção 26 · O que você gostou.** Você apontou estes itens como exemplo de Terraria e quer aproveitar como cor, tamanho e formato dão personalidade a cada peça.
 
@@ -730,7 +730,7 @@ pinterest_e1_AfqPShxn1Gg2F0pvkiUT6SexgkQDLo8jKf8y47ACLa0i43O_hBaS.jpg · 860 × 
 
 ## 063 — Figura alada assimétrica
 
-[Imagem](../imagens/063.jpg)
+[Imagem](../imagens/fichas/063.jpg)
 
 **Seleção 27 · O que você gostou.** Você destacou o acabamento gótico, o vestido, as asas, o cabelo e o contraste entre claro e escuro. A escala maior deixa explorar iluminação e sombras mantendo o desenho da figura.
 
@@ -744,7 +744,7 @@ pinterest_e1_AfqPShxnpKZYpn6H3V-KAl2GkH3qFkBYj52e7sg6S5DzD2UFq1LU.jpg · 832 × 
 
 ## 064 — Atlas denso sobre preto
 
-[Imagem](../imagens/064.png)
+[Imagem](../imagens/fichas/064.png)
 
 As poções variam em colunas de cor e ordem de recipientes; anéis e gemas usam cavidades e brilho pontual. Testar silhueta por função e cor por variante no inventário.
 
@@ -754,7 +754,7 @@ pinterest_e1_AfqPShxoPOVampPUjo6iwCanycrr2CsQv63ro0NNEy_X9urI5X_b.png · 512 × 
 
 ## 065 — Morcego em massa escura
 
-[Imagem](../imagens/065.jpg)
+[Imagem](../imagens/fichas/065.jpg)
 
 O negativo entre orelhas e asas explica a forma com pouca cor. Testar a mesma silhueta sobre piso escuro com um acento controlado no rosto.
 
@@ -764,7 +764,7 @@ pinterest_e1_AfqPShxPHO98Y1DrD9y1bCoIBaFOc2Dmther1KYx7S2efZnjrzcj.jpg · 829 × 
 
 ## 066 — Bola de cristal lilás
 
-[Imagem](../imagens/066.jpg)
+[Imagem](../imagens/fichas/066.jpg)
 
 **Seleção 28 · O que você gostou.** Você quer estudar o brilho e a combinação do roxo e rosa com o amarelo da base. A técnica pode entrar em itens mágicos, metais ou outros elementos do mundo.
 
@@ -778,7 +778,7 @@ pinterest_e1_AfqPShxQ1VpnIf-a46digJ6a4DUPZk-jn1jvQRX_aTxeqJHsji_S.jpg · 1000 ×
 
 ## 067 — Elenco sobre preto
 
-[Imagem](../imagens/067.png)
+[Imagem](../imagens/fichas/067.png)
 
 **Seleção 29 · O que você gostou.** Sua favorita da seleção e a referência principal para a identidade do Dungeon for Fun. Você quer a aparência vibrante de jogo antigo, personagens imediatamente distintos e um mundo que pareça inteiro, com animação fluida no jogo.
 
@@ -798,7 +798,7 @@ pinterest_e1_AfqPShxQXhPWkOi5FUEOGc_S9COr3LNBj04vZ3zeDe_QcMsctt5_.png · 1056 ×
 
 ## 068 — Atlas compacto em azul
 
-[Imagem](../imagens/068.gif)
+[Imagem](../imagens/fichas/068.gif)
 
 GIF de um quadro com poses e efeitos em grade azul. As repetições adjacentes tornam comparáveis as poses-chave por família. Preparar uma folha de comparação para uma única ação do herói.
 
@@ -808,7 +808,7 @@ pinterest_e1_AfqPShxrRkYFMRJ3xmrJEkNZqwoyEhhVVrWd2PJV7r29COMOHnPX.gif · 512 × 
 
 ## 069 — Formas com variações de luz
 
-[Imagem](../imagens/069.webp)
+[Imagem](../imagens/fichas/069.webp)
 
 **Seleção 30 · O que você gostou.** Você marcou esta folha como importante para entender como se acrescentam iluminação e profundidade, da esquerda pra direita.
 
@@ -822,7 +822,7 @@ pinterest_e1_AfqPShxTmmiZVtIO03vp1HDjVOhua67ZvHUwBmgLTA3ekLvAHrV4.png · 340 × 
 
 ## 070 — Bolsa dourada
 
-[Imagem](../imagens/070.webp)
+[Imagem](../imagens/fichas/070.webp)
 
 Moedas criam o valor mais alto, com pregas orientadas para a amarração. Testar pickup reconhecível por boca aberta e brilho concentrado.
 
@@ -832,7 +832,7 @@ pinterest_e1_AfqPShxVo2gZJntFV40ISSvk91Tt77Ns8W_3vOpCLuZP-rrd_vVk.png · 1200 ×
 
 ## 071 — Livros de cores variadas
 
-[Imagem](../imagens/071.jpg)
+[Imagem](../imagens/fichas/071.jpg)
 
 **Seleção 31 · O que você gostou.** Você gostou destes livros como referência para grimórios e livros de magia.
 
@@ -846,7 +846,7 @@ pinterest_e1_AfqPShxVOF8LwS31hycTCS6eLNsaTnUi1Qem_j6ku3VgGe0t-JzG.jpg · 626 × 
 
 ## 072 — Elenco de RPG sombrio
 
-[Imagem](../imagens/072.webp)
+[Imagem](../imagens/fichas/072.webp)
 
 Armas, poses e contornos diferenciam figuras em uma paleta terrosa baixa. Comparar leitura sobre o chão local, onde tons marrons já somem.
 
@@ -856,7 +856,7 @@ pinterest_e1_AfqPShxXuBSTrin7KJPCRPV0gqnYd9QGnfMcNDdpl9Lza3TJVXf_.png · 630 × 
 
 ## 073 — Figura encapuzada escura
 
-[Imagem](../imagens/073.jpg)
+[Imagem](../imagens/fichas/073.jpg)
 
 Pequenas áreas de pele e lâmina recortam um manto quase contínuo. Aplicar pontos de contraste que expressem direção e intenção de ataque.
 
@@ -866,7 +866,7 @@ pinterest_e1_AfqPShy-SMeuyEWgzHjWK6DvxvZtZy0eC471eRxjcyTz9bM25ZPm.jpg · 350 × 
 
 ## 074 — Árvore roxa e variações
 
-[Imagem](../imagens/074.jpg)
+[Imagem](../imagens/fichas/074.jpg)
 
 Copa larga de cor fria domina tronco curto e sombra deslocada. Testar três bordas de copa e posicionar a sombra de acordo com a luz do cenário.
 
@@ -876,7 +876,7 @@ pinterest_e1_AfqPShy-wZ0Mh6eAMiCNgm2rY2gfd1DN5BicB9CABRwy2kGAM_mr.jpg · 940 × 
 
 ## 075 — Cartela de biomas
 
-[Imagem](../imagens/075.jpg)
+[Imagem](../imagens/fichas/075.jpg)
 
 **Seleção 32 · O que você gostou.** Você gostou de como biomas fictícios mantêm personalidade mesmo apresentados na mesma escala. Quer usar isso para construir um mundo original do Dungeon for Fun.
 
@@ -892,7 +892,7 @@ pinterest_e1_AfqPShy1kq_HVtklb2S9uAssSy8ogYM0jtlu71PchwCVoZBF_luh.jpg · 736 × 
 
 ## 076 — Vassoura em diagonal
 
-[Imagem](../imagens/076.jpg)
+[Imagem](../imagens/fichas/076.jpg)
 
 O cabo fino contrapõe as cerdas em leque, mantendo leitura com tons próximos. Usar a diferença de largura para props finos e testar no chão.
 
@@ -902,7 +902,7 @@ pinterest_e1_AfqPShy39Lf45KaQwUlMAugdnFmQpMbQCw0kVoA64vXUHtel-u2X.jpg · 736 × 
 
 ## 077 — Mago vermelho e fogo
 
-[Imagem](../imagens/077.jpg)
+[Imagem](../imagens/fichas/077.jpg)
 
 **Seleção 33 · O que você gostou.** A descrição do mago pequeno, do cajado e do fogo corresponde à imagem 33 nesta seleção. Você quer entender como ela concentra sombra e brilho mesmo com poucos pixels.
 
@@ -916,7 +916,7 @@ pinterest_e1_AfqPShy3y_2_8oKVmHZVpQBn39w9-VhBqd5IWd-W1bHKD7Bi08Wi.jpg · 736 × 
 
 ## 078 — Olho cercado por ornamentos
 
-[Imagem](../imagens/078.jpg)
+[Imagem](../imagens/fichas/078.jpg)
 
 Um ponto verde central e a íris vermelha ordenam um contorno rico. Isolar o olho como sinal de estado e reduzir a moldura no sprite menor.
 
@@ -926,7 +926,7 @@ pinterest_e1_AfqPShy4uBKE3-sVrLVNKRZj0U2Yp8OR7W6s_rh2fPGj_nSyB4IP.jpg · 750 × 
 
 ## 079 — Miniaturas com proporção mínima
 
-[Imagem](../imagens/079.jpg)
+[Imagem](../imagens/fichas/079.jpg)
 
 **Seleção 34 · O que você gostou.** Você apontou como poucos pixels ainda comunicam personagem e objeto quando cor e forma são bem escolhidas.
 
@@ -940,7 +940,7 @@ pinterest_e1_AfqPShy4UFWxbM5KG8wQqjwVorjL15cpQ2kRaTYYFDsE5CP8hepg.jpg · 550 × 
 
 ## 080 — Criaturas em escala variável
 
-[Imagem](../imagens/080.jpg)
+[Imagem](../imagens/fichas/080.jpg)
 
 **Seleção 35 · O que você gostou.** Sua segunda favorita. Você destacou a variedade de cavaleiros, magos, necromantes, vampiros, árvores e bichos que parecem conviver no mesmo universo.
 
@@ -958,7 +958,7 @@ pinterest_e1_AfqPShy5YAgKqmngoJ6bRgwzgOk547D9Y2jcgpH_fJAqaXFOtj8O.jpg · 500 × 
 
 ## 081 — Plantas de vaso
 
-[Imagem](../imagens/081.jpg)
+[Imagem](../imagens/fichas/081.jpg)
 
 A repetição do recipiente dá unidade a folhas, caules e flores com perfis diferentes. Testar três variantes no cenário e avaliar agrupamento, sem repeti-las em grade.
 
@@ -968,7 +968,7 @@ pinterest_e1_AfqPShy7VAjqVPZ2Aw_8EKZgdMFriEqVbvz5T9rVlKPfHN0YYca9.jpg · 736 × 
 
 ## 082 — Escala de armas e ferramentas
 
-[Imagem](../imagens/082.jpg)
+[Imagem](../imagens/fichas/082.jpg)
 
 Lâminas e ferramentas aparecem em incrementos de tamanho e perfil. Usar uma régua visual para alinhar comprimento aparente, mão e ícone.
 
@@ -978,7 +978,7 @@ pinterest_e1_AfqPShy7wGjNrIT6xfkwveQbYR0hECLU1SwDXlVR0ZWPwKyTArGn.jpg · 288 × 
 
 ## 083 — Armas com núcleo dourado
 
-[Imagem](../imagens/083.webp)
+[Imagem](../imagens/fichas/083.webp)
 
 **Seleção 36 · O que você gostou.** Você gostou da ideia de um conjunto de Halloween, associado por você ao Terraria, em que o material é o mesmo e o formato indica função. O link salvo aponta para a galeria de MadaoSan no Planet Minecraft; a origem exata da prancha não foi confirmada.
 
@@ -992,7 +992,7 @@ pinterest_e1_AfqPShy9WLTr-DWCwIt73U6JXSOncx3Od2epMl84eJ69bAFp5_K2.webp · 360 ×
 
 ## 084 — Ferramentas por material
 
-[Imagem](../imagens/084.jpg)
+[Imagem](../imagens/fichas/084.jpg)
 
 Fileiras têm funções equivalentes e a rampa muda entre tons terrosos, aço, azul e roxo. Testar progressão cromática apenas onde o perfil já entrega a função.
 
@@ -1002,7 +1002,7 @@ pinterest_e1_AfqPShyahvOKKwzaCJYSyhRANN-JG2cH3LmT0Eh8Lo2Zz2pCCKJb.jpg · 640 × 
 
 ## 085 — Espadas com formas extremas
 
-[Imagem](../imagens/085.webp)
+[Imagem](../imagens/fichas/085.webp)
 
 **Seleção 37 · O que você gostou.** Você destacou como esses itens, associados por você ao Terraria, parecem cheios de vida mesmo parados. O link salvo aponta para a galeria de MadaoSan no Planet Minecraft; o estudo usa a imagem como referência visual.
 
@@ -1016,7 +1016,7 @@ pinterest_e1_AfqPShyaR15ajAOxbvdMEntT8NqfNJCnQYxivqq8NwwxcKcayQVr.webp · 360 ×
 
 ## 086 — Vela em interior escuro
 
-[Imagem](../imagens/086.jpg)
+[Imagem](../imagens/fichas/086.jpg)
 
 A chama clara cria um pequeno centro de atenção com tons quentes no entorno. Testar uma fonte local de luz que deixe ameaças visíveis além do halo.
 
@@ -1026,7 +1026,7 @@ pinterest_e1_AfqPShyCPDrWTkYRK2e23BQhqqrjvaf20AComAaAMM9Jt9d8wP1Y.jpg · 1200 ×
 
 ## 087 — Arcos em grade
 
-[Imagem](../imagens/087.jpg)
+[Imagem](../imagens/fichas/087.jpg)
 
 **Seleção 38 · O que você gostou.** Você guardou a prancha como referência de variações de arco.
 
@@ -1040,7 +1040,7 @@ pinterest_e1_AfqPShydu5GmFgz7IoVmRIxYIB9Kt-4eb_vtthnDy7AUUEywFLPT.jpg · 1038 ×
 
 ## 088 — Cogumelos em cartela clara
 
-[Imagem](../imagens/088.jpg)
+[Imagem](../imagens/fichas/088.jpg)
 
 **Seleção 39 · O que você gostou.** Você quer variedade de vegetação e destacou cogumelos como exemplo de detalhe pro mapa.
 
@@ -1054,7 +1054,7 @@ pinterest_e1_AfqPShyeEMagcjHirJVgqD11ktLef5P5AJmb0zO6uUuzvwE--WuL.jpg · 736 × 
 
 ## 089 — Miniaturas de personagens
 
-[Imagem](../imagens/089.webp)
+[Imagem](../imagens/fichas/089.webp)
 
 A cor ocupa blocos compactos em torno do rosto com proporções repetidas. Montar um elenco inicial e verificar pares que se confundem lado a lado.
 
@@ -1064,7 +1064,7 @@ pinterest_e1_AfqPShyEnAP5UMBiCBpE8mQPiZbIRnfJ7FkJFVjdtYqTjKPt3SO1.png · 255 × 
 
 ## 091 — Grama verde aberta
 
-[Imagem](../imagens/091.jpg)
+[Imagem](../imagens/fichas/091.jpg)
 
 Textura escura em toques e flores brancas bem espaçadas deixam áreas de respiro. Comparar com o piso atual trocando densidade, sem mexer na câmera.
 
@@ -1074,7 +1074,7 @@ pinterest_e1_AfqPShyH401VPEqc14EziMQyiVXi_6wz23Xj-V9-3eppCPkjrMUi.jpg · 800 × 
 
 ## 092 — VFX por famílias cromáticas
 
-[Imagem](../imagens/092.webp)
+[Imagem](../imagens/fichas/092.webp)
 
 A grade de 24 quadros mantém famílias de cor e muda o contorno de anéis, faíscas e marcas de impacto ao longo do tempo. Testar se dois ataques ainda se distinguem pelo ritmo de expansão com a paleta igual.
 
@@ -1084,7 +1084,7 @@ pinterest_e1_AfqPShyHF007EPNZgK_Ppjp4ZyWMoTOkTayI9Th4JnZDfnPJgeo7.gif · 960 × 
 
 ## 093 — Cenas de criaturas ornamentadas
 
-[Imagem](../imagens/093.webp)
+[Imagem](../imagens/fichas/093.webp)
 
 A iluminação em pequenos pontos contorna massas densas sem clarear todo o painel. Usar a lógica para retratos ou chefes e medir a simplificação para arena.
 
@@ -1094,7 +1094,7 @@ pinterest_e1_AfqPShyhjhF_oRUy145_iBT5YmmdF1I7XROdEft_wbEkDUE5vcJh.png · 624 × 
 
 ## 094 — Cogumelo em etapas
 
-[Imagem](../imagens/094.jpg)
+[Imagem](../imagens/fichas/094.jpg)
 
 O caule claro estabiliza estudos que mudam contorno e manchas do chapéu. Comparar cada etapa a 1× para escolher a menor complexidade com identidade.
 
@@ -1104,7 +1104,7 @@ pinterest_e1_AfqPShyim4z97-T_PckpGbjdMcIeUg_BTQgjMzlsPWPw97u0YY9x.jpg · 720 × 
 
 ## 095 — Ícones e orbes luminosos
 
-[Imagem](../imagens/095.jpg)
+[Imagem](../imagens/fichas/095.jpg)
 
 O contraste entre miolo saturado e borda escura concentra a cor; a silhueta separa gota de orbe. Testar ao lado da flecha atual em fundo verde.
 
@@ -1114,7 +1114,7 @@ pinterest_e1_AfqPShyjGyMfR5WkdJJNiULVWLt-wH5BIDSXNlfSOxRXSsurlu0S.jpg · 1152 ×
 
 ## 096 — Folha de bruxa em ação
 
-[Imagem](../imagens/096.webp)
+[Imagem](../imagens/fichas/096.webp)
 
 O chapéu lilás persiste nas poses e os efeitos mudam de tamanho ao redor. Comparar poses-chave de conjuração e manter uma assinatura quando o efeito encobre parte do sprite.
 
@@ -1124,7 +1124,7 @@ pinterest_e1_AfqPShyKhV8Tya77aSHKQLfygtGH2YNgkFRPwIwO5yEtTEeOXLWm.png · 1356 ×
 
 ## 097 — Frascos com formas atrevidas
 
-[Imagem](../imagens/097.jpg)
+[Imagem](../imagens/fichas/097.jpg)
 
 Bomba, garrafa, orbe e poção têm perfis inclinados distintos. Testar identidade de habilidade pelo recipiente e brilho pelo estado.
 
@@ -1134,7 +1134,7 @@ pinterest_e1_AfqPShykRRRhjC-RIxGBASlpL8lcHEPUK2JdJIZq-aPNqXSdiLad.jpg · 1470 ×
 
 ## 098 — Figura com lanterna e capa
 
-[Imagem](../imagens/098.jpg)
+[Imagem](../imagens/fichas/098.jpg)
 
 A lanterna quente na frente e o rastro frio atrás criam direção. Experimentar dois focos com funções diferentes em um inimigo que avança.
 
@@ -1144,7 +1144,7 @@ pinterest_e1_AfqPShyphfw9cfbzZLFr2NxGsy1UBE-RNVFaWx0lvLVVz1Xh0y8d.jpg · 1024 ×
 
 ## 099 — Tiles naturais e arcanos
 
-[Imagem](../imagens/099.jpg)
+[Imagem](../imagens/fichas/099.jpg)
 
 **Seleção 40 · O que você gostou.** Você destacou o acabamento de pintura, os recortes da grama e a cor vibrante. A imagem é importante como referência de material e de composição do terreno.
 
@@ -1158,7 +1158,7 @@ pinterest_e1_AfqPShyPy7nRdjfe7zO_YnXNf9PxhLA29FiL_Ofk627xzR7KFBSX.jpg · 1024 ×
 
 ## 100 — Bordas de sebe conectadas
 
-[Imagem](../imagens/100.jpg)
+[Imagem](../imagens/fichas/100.jpg)
 
 Cantos internos e externos funcionam em formas fechadas e abertas. Montar uma prancha de encaixes de 24 px e conferir quinas e corredores.
 
@@ -1168,7 +1168,7 @@ pinterest_e1_AfqPShyq78MN_YlCaei0pSsaVKU30e284WxgNDyHUUba7SU0wfOH.jpg · 680 × 
 
 ## 101 — Espadachim e escudo
 
-[Imagem](../imagens/101.gif)
+[Imagem](../imagens/fichas/101.gif)
 
 A amostra de 84 quadros mostra repouso, espada levantada, extensão lateral e queda. Preparação e golpe mudam claramente a silhueta; testar essas poses separadas antes de interpolar.
 
@@ -1178,7 +1178,7 @@ pinterest_e1_AfqPShyqeyYeWN5qOiYWDaYOnyrAQx-u4liNWBKJ3a6EkMcYakb8.gif · 320 × 
 
 ## 102 — Baús e peças em grade
 
-[Imagem](../imagens/102.webp)
+[Imagem](../imagens/fichas/102.webp)
 
 **Seleção 41 · O que você gostou.** Você apontou os baús como referência direta do Terraria e destacou como a família continua reconhecível com muita variação de cor e personalidade.
 
@@ -1192,7 +1192,7 @@ pinterest_e1_AfqPShyrkmri6zEYIDIi5NlsdfoZTksz4b0a5ciRUs-mClMne6bx.png · 240 × 
 
 ## 103 — Capacete com visor
 
-[Imagem](../imagens/103.jpg)
+[Imagem](../imagens/fichas/103.jpg)
 
 **Seleção 42 · O que você gostou.** Você voltou ao capacete pelo realismo e sugeriu combinar esse acabamento com as cores e a energia da imagem 29. O interesse é criar uma identidade própria pro Dungeon for Fun.
 
@@ -1206,7 +1206,7 @@ pinterest_e1_AfqPShys2bLQ5Fn8lRCR0OVj1EVu0RxGrzaGxRNy_c24bT5Xdl0t.jpg · 828 × 
 
 ## 104 — Colagem de ícones quadrados
 
-[Imagem](../imagens/104.jpg)
+[Imagem](../imagens/fichas/104.jpg)
 
 O recorte fechado põe motivos muito diversos no mesmo formato. Aplicar a ideia de enquadramento só aos retratos e comparar a repetição de pontos focais.
 
@@ -1216,7 +1216,7 @@ pinterest_e1_AfqPShysdDkTc7-gdbgIEiMi5iMgiWeIZK0scRf9sKKL-avK3C1v.jpg · 1470 ×
 
 ## 105 — Mandíbula e espaço estrelado
 
-[Imagem](../imagens/105.jpg)
+[Imagem](../imagens/fichas/105.jpg)
 
 Dentes claros molduram um vazio escuro com luzes pontuais. Testar o recorte como entrada ou ataque de chefe em que o vazio indique a área perigosa.
 
@@ -1226,7 +1226,7 @@ pinterest_e1_AfqPShySqJDHT23VXRUnloCDguaqn7i1uiW0Y181pIMYC3Dm8Q3b.jpg · 652 × 
 
 ## 106 — Kit de cenário em perspectiva
 
-[Imagem](../imagens/106.webp)
+[Imagem](../imagens/fichas/106.webp)
 
 Kit apresentado em planos isométricos para vários biomas. Montanhas, árvores, construções e depósitos formam repertórios por material. Aproveitar a organização por bioma e testar os volumes na projeção própria do jogo.
 
@@ -1236,7 +1236,7 @@ pinterest_e1_AfqPShyUPAABlOkcNoyAWXqvxADX26ub-V_UxXX3eKLFwJGqhi64.png · 650 × 
 
 ## 107 — Insetos e criaturas brilhantes
 
-[Imagem](../imagens/107.png)
+[Imagem](../imagens/fichas/107.png)
 
 Apêndices e pontas ocupam espaços projetados em torno do corpo. Testar um apêndice dominante por criatura para conservar identidade no movimento.
 
@@ -1246,7 +1246,7 @@ pinterest_e1_AfqPShyVuih8vzZD98ki2rTfLR5pSQNchWPc1iEZHY0rhjSqjR5M.png · 1701 ×
 
 ## 108 — Arsenal ciano e aço
 
-[Imagem](../imagens/108.jpg)
+[Imagem](../imagens/fichas/108.jpg)
 
 O brilho frio unifica perfis de espada, arco e ferramenta em diagonais comuns. Conferir se o metal também se lê em variantes com brilho desligado.
 
@@ -1256,7 +1256,7 @@ pinterest_e1_AfqPShywl7VelG7K7_5NLV3Nw2IyEttL8tnwhDzvbk2UwSUBUNZB.jpg · 1440 ×
 
 ## 109 — Capas em múltiplas vistas
 
-[Imagem](../imagens/109.jpg)
+[Imagem](../imagens/fichas/109.jpg)
 
 **Seleção 43 · O que você gostou.** Você guardou esta imagem como referência pontual de como uma capa pode aparecer no jogo.
 
@@ -1270,7 +1270,7 @@ pinterest_e1_AfqPShyX1sEHqsU50TFifVxS8vRWD4PpvNLZyBXIhfpTkvVx4j3R.jpg · 736 × 
 
 ## 110 — Grade de itens e criaturas coloridos
 
-[Imagem](../imagens/110.jpg)
+[Imagem](../imagens/fichas/110.jpg)
 
 Acentos fortes e contornos escuros seguram figuras variadas em fundo neutro. Separar grupos de função ao comparar cores em tamanho real.
 
@@ -1280,7 +1280,7 @@ pinterest_e1_AfqPShyxgl9cjNkXiz3vGAUXdvZR0A1Mdv6xgcTdaPI95Ho3XA97.jpg · 417 × 
 
 ## 111 — Chapéu roxo com faixa dourada
 
-[Imagem](../imagens/111.jpg)
+[Imagem](../imagens/fichas/111.jpg)
 
 A ponta curva, aba horizontal e fivela em valor alto estabelecem hierarquia. Testar versão reduzida em que a faixa ocupe poucos pixels.
 
@@ -1290,7 +1290,7 @@ pinterest_e1_AfqPShyxqs9gSOBYet0hva0DUwqsNGFzV6tOn2uCa4vOH0ToiMag.jpg · 800 × 
 
 ## 112 — Mão surgindo do chão
 
-[Imagem](../imagens/112.jpg)
+[Imagem](../imagens/fichas/112.jpg)
 
 Massa escura junto ao piso ancora o gesto vertical. Testar contato com o chão e uma sombra coerente antes de animar os dedos.
 
@@ -1300,7 +1300,7 @@ pinterest_e1_AfqPShyY9U-BD3f791GDF4zTSez353UAHrqVdlzZHFUEXNfqxMuI.jpg · 750 × 
 
 ## 113 — Esferas de materiais
 
-[Imagem](../imagens/113.jpg)
+[Imagem](../imagens/fichas/113.jpg)
 
 A forma de prova constante revela diferenças de textura e reflexão. Fazer uma prancha semelhante para madeira, pedra e metal com a luz do jogo.
 
@@ -1310,7 +1310,7 @@ pinterest_e1_AfqPShyycQkiSaQV-V3ZqLlK4bnYoq4I_8RhwclrdDZmDjnOzuwA.jpg · 1206 ×
 
 ## 114 — Criaturas quentes e verdes
 
-[Imagem](../imagens/114.jpg)
+[Imagem](../imagens/fichas/114.jpg)
 
 Silhuetas diferentes se valem de rampas intensas em fundo preto. Testar se a cor identifica facção e se a forma identifica comportamento.
  Arquivo de imagem idêntico ao 139.
@@ -1321,7 +1321,7 @@ pinterest_e1_AfqPShyYrw7OU8BhbtJoA6fQ8scxfPOFX-iROYy7x6X_arwW51Vg.jpg · 480 × 
 
 ## 115 — Pedras com faces grandes
 
-[Imagem](../imagens/115.jpg)
+[Imagem](../imagens/fichas/115.jpg)
 
 Planos claros e escuros recortam silhuetas sem microtextura. Produzir um par de rochas com o mesmo material e diferença de volume.
 
@@ -1331,7 +1331,7 @@ pinterest_e1_AfqPShz_xRG1UntzpkwcqyClsWFCnGxpq1-5skO6KgD40cUxiAGt.jpg · 340 × 
 
 ## 116 — Espadas Swordtember
 
-[Imagem](../imagens/116.webp)
+[Imagem](../imagens/fichas/116.webp)
 
 Cada lâmina tem motivo e perfil próprios, da curva à ponta irregular. Extrair a técnica de variação morfológica e validar em silhuetas originais.
 
@@ -1341,7 +1341,7 @@ pinterest_e1_AfqPShz-4mHy_aEIo5C7iclQNzNfwMad1c5QEznKZ1lRxqCEg1qE.png · 1260 ×
 
 ## 117 — Portais de pedra
 
-[Imagem](../imagens/117.webp)
+[Imagem](../imagens/fichas/117.webp)
 
 Altura e arco diferenciam os portais, e o interior ciano sinaliza ativação. Testar um estado inativo e um ativo em diferentes biomas.
 
@@ -1351,7 +1351,7 @@ pinterest_e1_AfqPShz-TOCtwOxnABKoNa02fUqeJ6ch2t2MLcJfPB8RlBP-nXy_.png · 315 × 
 
 ## 118 — Criaturas com contornos complexos
 
-[Imagem](../imagens/118.webp)
+[Imagem](../imagens/fichas/118.webp)
 
 **Seleção 44 · O que você gostou.** Você gostou do efeito psicodélico e quer estudar como a mistura de cores e formas muda o sentimento de quem olha. É uma referência pontual de exploração.
 
@@ -1365,7 +1365,7 @@ pinterest_e1_AfqPShz4_ZPMzDsW8u8s-dVbE5lBb7GvxGltooN5Ye_qe1dw34bw.png · 624 × 
 
 ## 119 — Atlas extremamente estreito na prévia
 
-[Imagem](../imagens/119.webp)
+[Imagem](../imagens/fichas/119.webp)
 
 Atlas de ícones com trechos extensos de poções, armas diagonais, efeitos e itens emoldurados. Nas espadas, os recortes da ponta e do cabo evitam que as diagonais virem a mesma forma. Testar a comparação de armas a 1×.
 
@@ -1375,7 +1375,7 @@ pinterest_e1_AfqPShz5ONYk7ag1iLQFUxvtaAKkkEJriKdJEwNmIs5F8ESrY9EV.png · 512 × 
 
 ## 120 — Carnes e alimentos
 
-[Imagem](../imagens/120.webp)
+[Imagem](../imagens/fichas/120.webp)
 
 O interior claro e a borda rosa distinguem cortes crus dos tons dourados. Verificar leitura em fundo quente e evitar depender só da saturação.
 
@@ -1385,7 +1385,7 @@ pinterest_e1_AfqPShz6iX8ItCCkrbKFHFlb5P5_7ApAKoeCcdSL1JGbY123s7pl.png · 255 × 
 
 ## 121 — Tiles de três materiais
 
-[Imagem](../imagens/121.webp)
+[Imagem](../imagens/fichas/121.webp)
 
 Contorno semelhante e miolo de tijolo, pedra ou grama deixam o material fazer a variação. Testar poucos detalhes por tile e comparar vizinhos lado a lado.
 
@@ -1395,7 +1395,7 @@ pinterest_e1_AfqPShz729kWqVFFIpOPGPAl9ajqzqlSWBhVwnCj2_3DqFRR2BCD.jpg · 1024 ×
 
 ## 122 — Elenco sobre fundo verde
 
-[Imagem](../imagens/122.jpg)
+[Imagem](../imagens/fichas/122.jpg)
 
 Os brancos e escuros recortam figuras apesar de um fundo saturado. Usar como prova de contraste de sprites sobre grama viva.
 
@@ -1405,7 +1405,7 @@ pinterest_e1_AfqPShz85DfCXS72-RvHcw8vKKpqEigiMfOL2ih98yi2wW-naFuS.jpg · 576 × 
 
 ## 123 — Cena em paleta restrita
 
-[Imagem](../imagens/123.webp)
+[Imagem](../imagens/fichas/123.webp)
 
 **Seleção 45 · O que você gostou.** Você voltou ao monstro verde pelo rosto expressivo e pelas formas pontudas. A imagem transmite algo ameaçador, radical e brincalhão ao mesmo tempo.
 
@@ -1419,7 +1419,7 @@ pinterest_e1_AfqPShz8O7qhxOjUqegu_7aBEpD75GdGgLvor4lADrevlXKU9hzb.png · 1000 ×
 
 ## 124 — Bruxa roxa em interior cinza
 
-[Imagem](../imagens/124.jpg)
+[Imagem](../imagens/fichas/124.jpg)
 
 O fundo pouco saturado dá palco à figura, e paredes e piso enquadram a pose. Adaptar a hierarquia para menu e arena com a mesma personagem.
 
@@ -1429,7 +1429,7 @@ pinterest_e1_AfqPShza-86Se_YQ1cYfIdxErKTAmPODP8yVSk124cs2k-Q6U5-3.jpg · 640 × 
 
 ## 125 — Machados e ferramentas mágicas
 
-[Imagem](../imagens/125.webp)
+[Imagem](../imagens/fichas/125.webp)
 
 As cabeças mudam de geometria e ganham brilhos isolados; os cabos preservam direção. Testar família legível com uma silhueta forte e um acento por cabeça.
 
@@ -1439,7 +1439,7 @@ pinterest_e1_AfqPShza6bSGvm3hEiLj0HDNPWGXcABMP6oB-Ya1FNhAE1STUZAp.webp · 360 ×
 
 ## 126 — Chaves variadas
 
-[Imagem](../imagens/126.jpg)
+[Imagem](../imagens/fichas/126.jpg)
 
 Dentes e orifícios mudam em peças minúsculas. Fazer dois ícones de chave cuja função se identifique sem depender da cor.
 
@@ -1449,7 +1449,7 @@ pinterest_e1_AfqPShzbH5Zm1OAT1__GLH5sIhgdyrGy1RQBxVas7ViV7wORnF8k.jpg · 600 × 
 
 ## 127 — Paleta aplicada a um único rosto
 
-[Imagem](../imagens/127.png)
+[Imagem](../imagens/fichas/127.png)
 
 O motivo repetido mostra como rampas mudam profundidade e humor. Testar uma matriz com o mesmo sprite em rampas alternativas antes de fixar cores.
 
@@ -1459,7 +1459,7 @@ pinterest_e1_AfqPShzCYcZmBOWfxpPvjlv2zm1ZvjNMlxmF9ABvtcwARsQL8NVQ.png · 583 × 
 
 ## 129 — Estudo de silhuetas
 
-[Imagem](../imagens/129.jpg)
+[Imagem](../imagens/fichas/129.jpg)
 
 **Seleção 46 · O que você gostou.** Você propôs uma prancha própria de monstros, personagens e equipamentos para planejar o universo. A primeira passada seria em preto e branco, estudando forma e tamanho.
 
@@ -1473,7 +1473,7 @@ pinterest_e1_AfqPShzDsjsF9f0QSFFqI-L4JFD_Ppw-8xDWgQDmLGdF6toOvVio.jpg · 1080 ×
 
 ## 130 — Espadas finas em fundos escuros
 
-[Imagem](../imagens/130.webp)
+[Imagem](../imagens/fichas/130.webp)
 
 **Seleção 47 · O que você gostou.** Você gostou do material das espadas, que te lembrou o realismo do capacete da imagem 42, e das diferenças de geometria entre modelos.
 
@@ -1487,7 +1487,7 @@ pinterest_e1_AfqPShzdSpl5JReeUh0CxiZpa2vlwFSv4vSlk3spFn3kyKN6DZZY.png · 1080 ×
 
 ## 131 — Morcego rubro de asas abertas
 
-[Imagem](../imagens/131.webp)
+[Imagem](../imagens/fichas/131.webp)
 
 O vinco lilás separa asa e corpo enquanto os olhos fazem o foco. Comparar com 065 e testar as versões sobre grama de dia e noite.
 
@@ -1497,7 +1497,7 @@ pinterest_e1_AfqPShzF970-RBX2kpusTBlTVUxVziAE5-EcQ0no4VLBZObwUxRc.webp · 256 ×
 
 ## 132 — Monstros de fantasia compactos
 
-[Imagem](../imagens/132.png)
+[Imagem](../imagens/fichas/132.png)
 
 **Seleção 48 · O que você gostou.** Sua terceira favorita, junto à 29 como grande inspiração para o Dungeon for Fun. Você destacou como cada monstro de Halloween é icônico pela cor e pelo formato.
 
@@ -1513,7 +1513,7 @@ pinterest_e1_AfqPShzGPrHZ4pOLsjbCc-tBfTNhcHyh17v5xWhuHLIxgZCl-ZDa.png · 675 × 
 
 ## 133 — Itens em tons quentes e pastéis
 
-[Imagem](../imagens/133.jpg)
+[Imagem](../imagens/fichas/133.jpg)
 
 Os brilhos suaves combinam armas e consumíveis sem que tudo pareça metal. Testar materiais por borda, textura e valor, além do tom.
 
@@ -1523,7 +1523,7 @@ pinterest_e1_AfqPShzgWGw7ZESBOrB8FkjWwvYNu5_TZ9n5km92co9IDfQ6RtQC.jpg · 539 × 
 
 ## 134 — Armas com motivos vegetais
 
-[Imagem](../imagens/134.png)
+[Imagem](../imagens/fichas/134.png)
 
 Veios e folhas repetidos unem arma longa, arco e amuleto. Criar uma família original em que o motivo se adapte ao formato em vez de cobrir a arma toda.
 
@@ -1533,7 +1533,7 @@ pinterest_e1_AfqPShzi5A5iVqbjWLBw2H4CrwPdYsA7iZ4rD0oHrCqalk5zMArM.png · 1200 ×
 
 ## 135 — Elenco compacto muito denso
 
-[Imagem](../imagens/135.jpg)
+[Imagem](../imagens/fichas/135.jpg)
 
 **Seleção 49 · O que você gostou.** Você destacou o elenco como outro exemplo de criaturas icônicas, com personalidades diferentes e um acabamento que faz todas parecerem do mesmo universo.
 
@@ -1547,7 +1547,7 @@ pinterest_e1_AfqPShziyqDpJtfGcI7Zd7v5sgO9stk9F6EuYDUdDhWDkM8wtUYM.jpg · 736 × 
 
 ## 136 — Mago azul com cajado
 
-[Imagem](../imagens/136.gif)
+[Imagem](../imagens/fichas/136.gif)
 
 Na amostra de 37 quadros, o foco amarelo cresce no cajado, quebra em pontos e desaparece. O rosto e o chapéu continuam legíveis. Testar crescimento, pico e dissipação sem encobrir a silhueta.
 
@@ -1557,7 +1557,7 @@ pinterest_e1_AfqPShzJCWzhN-te5CstZdgA4ZQ_78-FbOnRmBQLYPa4fqMiCiZb.gif · 576 × 
 
 ## 137 — Ruínas verdes e cinza
 
-[Imagem](../imagens/137.jpg)
+[Imagem](../imagens/fichas/137.jpg)
 
 **Seleção 50 · O que você gostou.** Você gostou do cenário de ruínas e achou o nível de detalhe interessante, mas sentiu verde demais nas áreas abertas.
 
@@ -1571,7 +1571,7 @@ pinterest_e1_AfqPShzl27DLtgk7RMg0TwJ3zyaq3G8htdf7k8EBxqcJD1L329F5.jpg · 927 × 
 
 ## 138 — Crânio em perfil
 
-[Imagem](../imagens/138.jpg)
+[Imagem](../imagens/fichas/138.jpg)
 
 **Seleção 51 · O que você gostou.** Você gostou de como este capacete sugere metal por reflexos, sombra e luz. Ele complementa o acabamento realista que te chamou atenção no 42.
 
@@ -1585,7 +1585,7 @@ pinterest_e1_AfqPShzMEzixdsd6g03NETSDYRZQRyuEvnYbba0Wd1GRIqHpqAZn.jpg · 1920 ×
 
 ## 139 — Grade de criaturas verdes e terrosas
 
-[Imagem](../imagens/139.jpg)
+[Imagem](../imagens/fichas/139.jpg)
 
 O painel é visualmente semelhante ao 114. Comparar os arquivos e manter uma nota comum se forem variantes da mesma arte.
  Arquivo de imagem idêntico ao 114.
@@ -1596,7 +1596,7 @@ pinterest_e1_AfqPShzMRoueitz0hn8qI3_Xs1GK2ZAWkwmyKtYyUPUk8tAbF2EU.jpg · 480 × 
 
 ## 140 — Personagens sobre arena verde
 
-[Imagem](../imagens/140.jpg)
+[Imagem](../imagens/fichas/140.jpg)
 
 **Seleção 52 · O que você gostou.** Você gostou da personalidade dos personagens, mesmo com todos desenhados pro mesmo cenário.
 
@@ -1610,7 +1610,7 @@ pinterest_e1_AfqPShzPg8qY8XGOoB8nuxCITxIN6xsBasGXyuoD4gn9fMsLi4y_.jpg · 564 × 
 
 ## 141 — Personagem de cabelo escuro
 
-[Imagem](../imagens/141.png)
+[Imagem](../imagens/fichas/141.png)
 
 A massa do cabelo inclina o perfil, e a faixa vermelha define o tronco compacto. Testar se uma única cor de roupa basta para reconhecer a figura em movimento.
 
@@ -1620,7 +1620,7 @@ pinterest_e1_AfqPShzQVNQzrXudM3xQ4LDChRQjPqlb2vm8pvKWrEQv6IHsEvgk.png · 235 × 
 
 ## 142 — Espadas em molduras quentes
 
-[Imagem](../imagens/142.jpg)
+[Imagem](../imagens/fichas/142.jpg)
 
 Ângulo constante torna a guarda, a ponta e o material comparáveis. Testar as armas sem moldura e depois calibrar o brilho da interface.
 
@@ -1630,7 +1630,7 @@ pinterest_e1_AfqPShzR34jJ4IX6tapgEpVItp5JJs4ygDxrVt-Dd3zpJpt5DTon.jpg · 1034 ×
 
 ## 143 — Clareira de terra cercada de verde
 
-[Imagem](../imagens/143.jpg)
+[Imagem](../imagens/fichas/143.jpg)
 
 A borda irregular e a ilha central definem áreas jogáveis por distribuição de cor. Testar transição sem linha artificial e verificar a leitura do centro.
 
@@ -1640,7 +1640,7 @@ pinterest_e1_AfqPShzR9IpCPXeFeVWVHH4lsn_HRmvFpIzHTO_traCHhLpqvtkg.jpg · 1280 ×
 
 ## 144 — Espada azul e estrelas
 
-[Imagem](../imagens/144.png)
+[Imagem](../imagens/fichas/144.png)
 
 A lâmina retém contorno próprio enquanto estrelas têm espaço entre si e o objeto. Testar brilhos de raridade com distância suficiente para não deformar a silhueta.
 
@@ -1650,7 +1650,7 @@ pinterest_e1_AfqPShzsqy2mfuebtGeMumEU4KvmD5WR6ElnnFva7aCtgFY6VcaD.png · 600 × 
 
 ## 145 — Retratos roxos e verdes
 
-[Imagem](../imagens/145.webp)
+[Imagem](../imagens/fichas/145.webp)
 
 Paletas fechadas e recortes consistentes unem rostos com gestos diferentes. Definir o quanto do fundo carrega a identidade de cada retrato.
 
@@ -1660,7 +1660,7 @@ pinterest_e1_AfqPShzuuq0J8OM02ni-bb18KRa2Codxif9wilp9BrrtsRyjW9Kj.png · 1140 ×
 
 ## 146 — Tabuleiro com peças neon
 
-[Imagem](../imagens/146.jpg)
+[Imagem](../imagens/fichas/146.jpg)
 
 Ciano e magenta separam grupos e o tabuleiro escuro organiza as posições. Testar cor de equipe com silhuetas distintas e reduzir textura sob peças pequenas.
 
@@ -1670,7 +1670,7 @@ pinterest_e1_AfqPShzvf6ZDL5tObgg19D7jmQZU9_LJqS3Blqors_ejrFw5kH3V.jpg · 1280 ×
 
 ## 147 — Chapéu de feiticeiro lilás
 
-[Imagem](../imagens/147.webp)
+[Imagem](../imagens/fichas/147.webp)
 
 **Seleção 53 · O que você gostou.** Você guardou este chapéu como referência pontual pro mago.
 
@@ -1684,7 +1684,7 @@ pinterest_e1_AfqPShzvpa_SstBgPa6dkGtmQR-l3ztoXm8A0Kh8QSybnf7Ass7V.png · 1378 ×
 
 ## 148 — Cogumelos em três rampas
 
-[Imagem](../imagens/148.jpg)
+[Imagem](../imagens/fichas/148.jpg)
 
 Marrom, vermelho e amarelo dividem espécies com chapéus e tamanhos variados. Verificar quais continuam distintos sem cor e reservar um perfil para pickups.
 
@@ -1694,7 +1694,7 @@ pinterest_e1_AfqPShzW_T-skORSDJiiAqUm4IXgwDjSOls37dqBiblLzf8vRXpQ.jpg · 612 × 
 
 ## 149 — Água luminosa em grade
 
-[Imagem](../imagens/149.jpg)
+[Imagem](../imagens/fichas/149.jpg)
 
 **Seleção 54 · O que você gostou.** Você destacou o contraste entre o quadrado de cima e as versões de baixo, a profundidade aparente e a possibilidade de animar lagos, rios e mares. Quer entender o que dá pra aproveitar em outros materiais.
 
@@ -1710,7 +1710,7 @@ pinterest_e1_AfqPShzWbIaiON2SNShssnjzeH5DF-ao9RiP1ntxTv4OpVYfTzDq.jpg · 864 × 
 
 ## 150 — Machados com cabeças variadas
 
-[Imagem](../imagens/150.jpg)
+[Imagem](../imagens/fichas/150.jpg)
 
 **Seleção 55 · O que você gostou.** A descrição dos machados corresponde à imagem 55 na seleção. Você gostou de como cada um tem uma identidade visual dentro da mesma categoria.
 
@@ -1724,7 +1724,7 @@ pinterest_e1_AfqPShzWWZIWU57cRwo7_KB-nSPV35b1LuelNh0UahIvzNyBhqZp.jpg · 400 × 
 
 ## 151 — Mapa em pergaminho
 
-[Imagem](../imagens/151.jpg)
+[Imagem](../imagens/fichas/151.jpg)
 
 **Seleção 56 · O que você gostou.** Você guardou o mapa como referência de item.
 
@@ -1738,7 +1738,7 @@ pinterest_e1_AfqPShzXu85QOorOOofxqf4mj1PBJ6nLJYlszwHBzUUDMon17hA4.jpg · 640 × 
 
 ## 152 — Figura roxa encapuzada
 
-[Imagem](../imagens/152.jpg)
+[Imagem](../imagens/fichas/152.jpg)
 
 A face em vazio preto e dois traços lilases sustentam a expressão. Testar microvariações de olho e deixar a mudança maior para a pose da capa.
 
@@ -1748,7 +1748,7 @@ pinterest_e1_AfqPShzyGz615VyPiS-hioVDT-v3yg1VeZqPZbisRGBG2skZSSAV.jpg · 542 × 
 
 ## 153 — Retratos escuros em molduras
 
-[Imagem](../imagens/153.jpg)
+[Imagem](../imagens/fichas/153.jpg)
 
 **Seleção 57 · O que você gostou.** Você quer retratos de diálogo que mantenham a identidade do sprite de campo, com mais expressão e acabamento de pintura. A moldura lembra um selo, e uma cor dominante por personagem é uma opção.
 
@@ -1762,7 +1762,7 @@ pinterest_e1_AfqPShzYpNRDmZrSIGxFyZgNmjq1z-tpkJYLKJhmzUYHLI0_IXvb.jpg · 868 × 
 
 ## 154 — Grimórios com personalidade visual
 
-[Imagem](../imagens/154.webp)
+[Imagem](../imagens/fichas/154.webp)
 
 **O que você gostou.** Os doze grimórios parecem pertencer a magias diferentes antes mesmo de abrir o livro. Cada capa tem personalidade própria, com volumes, ornamentos e materiais que sugerem o que há dentro.
 
@@ -1783,7 +1783,7 @@ pinterest_e1_AfqPShzYpNRDmZrSIGxFyZgNmjq1z-tpkJYLKJhmzUYHLI0_IXvb.jpg · 868 × 
 
 ## 155 — Itens de inventário em duas escalas
 
-[Imagem](../imagens/155.jpg)
+[Imagem](../imagens/fichas/155.jpg)
 
 **O que você gostou.** A prancha dá exemplos de equipamento, consumíveis e objetos mágicos com bastante variedade na mesma linguagem visual.
 
@@ -1799,7 +1799,7 @@ pinterest_e1_AfqPShzYpNRDmZrSIGxFyZgNmjq1z-tpkJYLKJhmzUYHLI0_IXvb.jpg · 868 × 
 
 ## 156 — Flores com quatro estruturas de pétala
 
-[Imagem](../imagens/156.jpg)
+[Imagem](../imagens/fichas/156.jpg)
 
 **O que você gostou.** Quatro flores pequenas mantêm personalidades distintas na mesma escala.
 
@@ -1815,7 +1815,7 @@ pinterest_e1_AfqPShzYpNRDmZrSIGxFyZgNmjq1z-tpkJYLKJhmzUYHLI0_IXvb.jpg · 868 × 
 
 ## 157 — Personagem de armadura azul e espada dourada
 
-[Imagem](../imagens/157.jpg)
+[Imagem](../imagens/fichas/157.jpg)
 
 **O que você gostou.** Esta é uma referência de personagem que você considera exemplar para o projeto.
 

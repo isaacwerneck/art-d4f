@@ -1,0 +1,249 @@
+diff --git a/entities/enemy.js b/entities/enemy.js
+--- a/entities/enemy.js	
++++ b/entities/enemy.js	
+@@ -246,6 +246,7 @@ function playerHurt(player, dmg, attacker, onKill) {
+     const reduced = Math.max(1, dmg * (player.curses?.includes('curse_glass') ? 1.25 : 1) * (player.challengeDamageMult || 1) - (player.armor || 0))
+     player.life     -= reduced
+     player.hurtFlash = 18
++    require('../gameplay/combatMotion').beginHurt(player)
+     if (!attacker?.periodic) player.invulnerability = 12
+     player.lastDamageSource = attacker?.type || 'Projectile'
+     audioEffects.play('hit')
+diff --git a/entities/player.js b/entities/player.js
+--- a/entities/player.js	
++++ b/entities/player.js	
+@@ -2,6 +2,7 @@ const ray = require('../runtime/raylib')
+ const { getNearbyColliders, findNearestWalkable, OFFSET_X, OFFSET_Y, MAP_COLS, MAP_ROWS, T } = require('../world/map')
+ const art = require('../rendering/artRegistry')
+ const combat = require('../gameplay/combatMotion')
++const { KNIGHT_PREVIEW } = require('../runtime/paths')
+ const { snapWorldPointToCamera } = require('../rendering/pixelSnap')
+ const { preferences } = require('../rendering/uiPreferences')
+ const {
+@@ -17,6 +18,11 @@ const walkDurations = require('../assets/manifests/player/tattermage-quatro-dire
+ const walkAtlasTicks = walkDurations.reduce((sum, duration) => sum + duration, 0)
+ 
+ art.register('player.tattermage', 'assets/manifests/player/tattermage-quatro-direcoes.json')
++const knightManifest = 'assets/manifests/player/cavaleiro.json'
++const knightWalkTicks = KNIGHT_PREVIEW
++    ? require('../' + knightManifest).states.walk.frameDurations.reduce((total, ticks) => total + ticks, 0)
++    : 0
++if (KNIGHT_PREVIEW) art.register('player.cavaleiro', knightManifest)
+ art.register('player.weapon-cohesion', 'assets/manifests/art-cohesion-v1/held.json')
+ 
+ function getScale() {
+@@ -174,6 +180,20 @@ playerDraw: function(options = {})
+ 
+     const hf = player.hurtFlash
+     const t  = player.weaponTick
++
++    if (KNIGHT_PREVIEW && art.draw('player.cavaleiro', {
++        ...combat.knightPose(player, {
++            state: player.moving ? 'walk' : 'idle',
++            direction: player.facing,
++            tick: player.moving
++                ? player.animationTick * knightWalkTicks / WALK_CYCLE_TICKS
++                : (player.combatMotion?.idleTick || 0),
++        }),
++        x,
++        y: y + r,
++        preservePosition: true,
++        tint: { ...(hf > 14 ? { r: 255, g: 190, b: 185 } : ray.WHITE), a: options.occlusionAlpha > 0 ? Math.min(170, Math.round(options.occlusionAlpha)) : 255 },
++    })) return
+     const settle = !preferences.reducedMotion && player.walkSettle
+     const gaitTick = player.moving ? player.animationTick : settle ? 5 + Math.floor(settle.tick / 10) * 10 : null
+     const primaryType = player.shotTypes[0] || null
+diff --git a/gameplay/combatMotion.js b/gameplay/combatMotion.js
+--- a/gameplay/combatMotion.js	
++++ b/gameplay/combatMotion.js	
+@@ -42,6 +42,10 @@ const RELEASE = {
+     rail: { speed: 2, rebound: .25, sweep: 2 },
+     blood: { speed: 1.5, rebound: .18, sweep: 8 },
+ }
++const { KNIGHT_PREVIEW } = require('../runtime/paths')
++const knightStates = KNIGHT_PREVIEW ? require('../assets/manifests/player/cavaleiro.json').states : null
++const knightStrikeTick = knightStates?.attack.events.strike
++const knightHurtTicks = knightStates?.hurt.frameDurations.reduce((total, ticks) => total + ticks, 0)
+ const aimRotation = (angle, base) => ((angle * 180 / Math.PI - base + 540) % 360) - 180
+ function meleeSwing(attack) {
+     const sweep = 1 - (1 - clamp(attack.age / 6)) ** 4
+@@ -61,6 +65,7 @@ function updateMotion(player, dt = 1) {
+         if (shot.age >= 18 || !player.shotTypes.includes(type)) delete m.shots[type]
+     }
+     if (m.melee && (m.melee.age += dt) >= 18) m.melee = null
++    if (m.knightHurt && (m.knightHurt.age += dt) >= knightHurtTicks) m.knightHurt = null
+ }
+ function releaseShot(player, type, angle) {
+     motionFor(player).shots[type] = { age: 0, angle }
+@@ -79,13 +84,40 @@ function projectileVisualPoint(projectile) {
+ }
+ function beginMelee(player) {
+     const m = motionFor(player)
+-    m.melee = { age: 0, angle: FACING_ANGLE[player.facing] ?? 0 }
++    const facing = m.knightWindup?.facing ?? player.facing
++    m.melee = { age: 0, angle: FACING_ANGLE[facing] ?? 0 }
++    if (KNIGHT_PREVIEW) {
++        m.melee.facing = facing
++        m.knightWindup = null
++    }
+     m.buffer = 0
+ }
+-function wantsMelee(player, cooldown) {
++function wantsMelee(player, cooldown, dt = 1) {
+     const m = motionFor(player)
+     if (player.inputState.space) m.buffer = 8
+-    return cooldown <= 0 && (m.buffer > 0 || Boolean(player.inputState.spaceHeld))
++    if (!KNIGHT_PREVIEW) return cooldown <= 0 && (m.buffer > 0 || Boolean(player.inputState.spaceHeld))
++    if (dt <= 0) return false
++    if (m.knightWindup) {
++        m.knightWindup.age += dt
++        return m.knightWindup.age >= knightStrikeTick && cooldown <= 0
++    }
++    if (cooldown <= knightStrikeTick && m.buffer > 0) {
++        m.knightWindup = { age: 0, facing: player.facing }
++        m.buffer = 0
++    }
++    return false
++}
++
++function beginHurt(player) {
++    if (KNIGHT_PREVIEW) motionFor(player).knightHurt = { age: 0, facing: player.facing }
++}
++
++function knightPose(player, locomotion) {
++    const motion = motionFor(player)
++    if (motion.knightWindup) return { state: 'attack', direction: motion.knightWindup.facing, tick: Math.min(motion.knightWindup.age, knightStrikeTick - 1) }
++    if (motion.melee) return { state: 'attack', direction: motion.melee.facing ?? player.facing, tick: knightStrikeTick + motion.melee.age }
++    if (motion.knightHurt) return { state: 'hurt', direction: motion.knightHurt.facing, tick: motion.knightHurt.age }
++    return locomotion
+ }
+ 
+ function weaponPose(player, type, side = 'right') {
+@@ -138,4 +170,4 @@ function weaponPose(player, type, side = 'right') {
+     return { x: Math.round(x), y: Math.round(y), rotation, rear, flash, grip: def.grip, color: def.color }
+ }
+ 
+-module.exports = { WEAPONS, createMotion, motionFor, updateMotion, releaseShot, releaseOffset, projectileVisualPoint, beginMelee, wantsMelee, weaponPose, meleeSwing }
++module.exports = { WEAPONS, createMotion, motionFor, updateMotion, releaseShot, releaseOffset, projectileVisualPoint, beginMelee, wantsMelee, beginHurt, knightPose, weaponPose, meleeSwing }
+diff --git a/gameplay/playing.js b/gameplay/playing.js
+--- a/gameplay/playing.js	
++++ b/gameplay/playing.js	
+@@ -1,5 +1,6 @@
+ const uiText = require('../rendering/reliquaryType')
+ const ray = require('../runtime/raylib')
++const { KNIGHT_PREVIEW } = require('../runtime/paths')
+ const player = require('../entities/player')
+ const { enemies, projectiles, updateEnemies, drawEnemies, drawProjectiles, drawParticles, hurtEnemy, resetEnemies } = require('../entities/enemy')
+ const { getScale } = require('../menu/state')
+@@ -504,6 +505,10 @@ function startNewRun() {
+     player.reset()
+     resetPlaying()
+     require('./metaProgression').applyPermanentBonuses(player)
++    if (KNIGHT_PREVIEW) {
++        player.shotTypes = []
++        player.slots.active = []
++    }
+ }
+ 
+ function startWeaponTrial(weaponId){
+@@ -613,7 +618,7 @@ function updatePlaying(frameScale = 1) {
+     }
+     const lastStandBonus = (player.lastStandActive && player.life <= player.maxLife * 0.25) ? 1.5 : 1.0
+     if (attackCooldown > 0) attackCooldown -= (player.wetTimer > 0 ? 0.5 : 1) * lastStandBonus * frameScale
+-    const meleeRequested = combat.wantsMelee(player, attackCooldown)
++    const meleeRequested = combat.wantsMelee(player, attackCooldown, frameScale)
+     if (meleeRequested && frameScale > 0) require('./parry').begin(player)
+     // ── inimigos ──────────────────────────────────────────────────────────────
+     updateEnemies(player, handleEnemyDefeated, frameScale)
+diff --git a/gameplay/presentation.js b/gameplay/presentation.js
+--- a/gameplay/presentation.js	
++++ b/gameplay/presentation.js	
+@@ -3,6 +3,7 @@ const art = require('../rendering/artRegistry')
+ const { palette } = require('../rendering/visualTheme')
+ const { snapWorldPointToCamera } = require('../rendering/pixelSnap')
+ const { meleeSwing } = require('./combatMotion')
++const { KNIGHT_PREVIEW } = require('../runtime/paths')
+ const { preferences } = require('../rendering/uiPreferences')
+ 
+ art.register('vfx.fire-impact', 'assets/manifests/vfx/fire-impact-v1.json')
+@@ -205,7 +206,7 @@ function drawMelee(player, options = {}) {
+     for (let i = 0; i < 32; i++) {
+         const angle = i * Math.PI * 2 / 32
+         const delta = Math.atan2(Math.sin(head - angle), Math.cos(head - angle))
+-        const bright = delta >= 0 && delta < 1.5
++        const bright = !KNIGHT_PREVIEW && delta >= 0 && delta < 1.5
+         const from = { x: root.x + Math.round(Math.cos(angle) * radius), y: root.y + Math.round(Math.sin(angle) * radius) }
+         const toAngle = angle + Math.PI * 2 / 32
+         const to = { x: root.x + Math.round(Math.cos(toAngle) * radius), y: root.y + Math.round(Math.sin(toAngle) * radius) }
+diff --git a/knowledge/00-inicio/Registro de Trabalho.md b/knowledge/00-inicio/Registro de Trabalho.md
+--- a/knowledge/00-inicio/Registro de Trabalho.md	
++++ b/knowledge/00-inicio/Registro de Trabalho.md	
+@@ -6,6 +6,12 @@ ultima_revisao: 2026-11-25
+ 
+ # Registro de Trabalho
+ 
++## Cavaleiro jogável em teste local — 2026-12-01
++
++A opção `--cavaleiro` carrega o novo atlas e o ataque radial original com quatro ticks de preparação para sincronizar o giro. O Mago continua como personagem padrão. Ver [arte de runtime](../05-arte-ui/Direcao%20Visual.md#cavaleiro-em-partida-de-teste) e [contrato de combate](../06-decisoes/ADR-008-Ataques-responsivos-e-armas-ancoradas.md#cavaleiro-em-teste-local).
++
++Validação em cópia do checkout: 196 manifestos, partida offline com entrada roteirizada no Cavaleiro e no Mago, 378 de 380 testes. As duas divergências com o backend local também aparecem na cópia sem a integração.
++
+ ## Inicialização após conflitos no merge · 2026-12-01
+ 
+ O merge b87438a continha marcadores de conflito em `entities/player.js` e no README. A resolução preserva o atlas e a conjuração do Mago, a acomodação ao parar e a silhueta sob obstáculos. O README mantém o formato curto e aponta para a [direção visual](../05-arte-ui/Direcao%20Visual.md#mago-em-partida).
+diff --git a/knowledge/05-arte-ui/Direcao Visual.md b/knowledge/05-arte-ui/Direcao Visual.md
+--- a/knowledge/05-arte-ui/Direcao Visual.md	
++++ b/knowledge/05-arte-ui/Direcao Visual.md	
+@@ -20,6 +20,11 @@ A repaginação v1 usa pixel art com silhuetas próprias, materiais de grama, te
+ 
+ Para produzir um asset, confirme âncora, escala, estados, pivô, retângulos e fallback no [contrato de manifestos](../../assets/manifests/README.md) e no código que carrega o asset. Compare as poses, o loop e a leitura em gameplay. Preserve os sinais mecânicos no modo de movimento reduzido.
+ 
++## Cavaleiro em partida de teste
++
++A opção de terminal `node main.js --cavaleiro` seleciona o [atlas do Cavaleiro](../../assets/manifests/player/cavaleiro.json) na partida. As quatro vistas têm repouso, marcha, giro de espada e reação ao dano. A espada e os dois punhos fazem parte da pose. O desenho usa a âncora do pé do Mago e ocupa cerca de 33 unidades de altura na guarda. A seleção e os dados da partida de teste são locais à execução.
++
++
+ ## Mago em partida
+ 
+ O [atlas de quatro direções](../../assets/manifests/player/tattermage-quatro-direcoes.json) é o sprite de runtime. Ele usa filtragem trilinear e mede 36 × 37 unidades no desenho. A Bola de Fogo no primeiro slot usa a varinha e a conjuração do atlas. O arco inicial e as demais armas usam a variante equipada com arma em camada própria.
+diff --git a/knowledge/06-decisoes/ADR-008-Ataques-responsivos-e-armas-ancoradas.md b/knowledge/06-decisoes/ADR-008-Ataques-responsivos-e-armas-ancoradas.md
+--- a/knowledge/06-decisoes/ADR-008-Ataques-responsivos-e-armas-ancoradas.md	
++++ b/knowledge/06-decisoes/ADR-008-Ataques-responsivos-e-armas-ancoradas.md	
+@@ -35,6 +35,10 @@ eram descartados e relógios de apresentação avançavam durante o desenho.
+   XP souls/arrival usam frameScale. Flash inimigo dura três ticks e não é
+   renovado por impactos simultâneos.
+ 
++## Cavaleiro em teste local
++
++Com `--cavaleiro`, o toque em Espaço trava a direção inicial e inicia quatro ticks de preparação. A animação marca a resolução radial no tick 4 e usa os 18 ticks de apresentação após o acerto. A resolução reaproveita o mesmo raio e os efeitos de combate. O buffer aceita toques durante o cooldown. A tecla mantida não repete o ataque do Cavaleiro. A reação visual acompanha o evento de dano e a direção atual, sem alterar a posição física.
++
+ ## Trade-offs e limites
+ 
+ Esta é uma primeira polida integrada, não novos atlases de ataque corporal.
+diff --git a/runtime/paths.js b/runtime/paths.js
+--- a/runtime/paths.js	
++++ b/runtime/paths.js	
+@@ -4,6 +4,7 @@ const path = require('path')
+ 
+ const PROJECT_ROOT = path.resolve(__dirname, '..')
+ const DISTRIBUTION_ROOT = process.pkg ? path.dirname(process.execPath) : PROJECT_ROOT
++const KNIGHT_PREVIEW = process.argv.includes('--cavaleiro')
+ const IS_PACKAGED = Boolean(process.pkg) || process.argv.includes('--d4f-packaged')
+ 
+ function assetPath(...segments) {
+@@ -18,6 +19,7 @@ function userDataDir() {
+     if (process.env.DUNGEON4FUN_DATA_DIR) {
+         return path.resolve(process.env.DUNGEON4FUN_DATA_DIR)
+     }
++    if (KNIGHT_PREVIEW) return path.join(os.homedir(), 'Dungeon4Fun-Cavaleiro')
+     if (!IS_PACKAGED) return path.join(PROJECT_ROOT, 'saves')
+ 
+     const appData = process.env.APPDATA || process.env.LOCALAPPDATA || os.homedir()
+@@ -34,6 +36,7 @@ module.exports = {
+     PROJECT_ROOT,
+     DISTRIBUTION_ROOT,
+     IS_PACKAGED,
++    KNIGHT_PREVIEW,
+     assetPath,
+     configPath,
+     userDataDir,

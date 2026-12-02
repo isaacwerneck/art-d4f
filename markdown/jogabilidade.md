@@ -1,192 +1,124 @@
 # Jogabilidade do Dungeon for Fun
 
-O [inventário do jogo por sistema](jogo.md) reúne o conteúdo atual e as decisões em aberto sobre cada parte da partida.
+**Proposta de jogo.** Sobreviver a ondas de criaturas expressivas em arenas top-down. Ler o que cada inimigo anuncia, decidir onde se posicionar e transformar pressão em abertura usando movimento, ataque básico e armas adquiridas.
 
-**Proposta de jogo.** Sobreviva a ondas de criaturas expressivas. Leia o que cada inimigo está fazendo, escolha onde ficar e use seu equipamento para transformar pressão em oportunidade.
-
-A identidade do combate vem da relação entre três escolhas. **O inimigo pede uma resposta. A arma muda de onde e quando vale responder. A arena define por onde essa resposta pode acontecer.** A arte torna cada uma dessas escolhas visível no tamanho real do jogo.
-
-Use este guia para registrar mecânicas e decisões. **Relato do jogo** identifica o comportamento descrito pelo projeto, **proposta** marca uma regra em discussão e **decisão em aberto** aponta o que falta definir. Comportamento conferido numa versão específica fica identificado no [diagnóstico da build](diagnostico-build-local.md).
-
-[Fórmula dos inimigos](jogabilidade.md#formula-dos-inimigos) · [Fórmula das armas](jogabilidade.md#formula-das-armas) · [Fórmula da arena](jogabilidade.md#formula-da-arena) · [Perguntas para a próxima rodada](jogabilidade.md#perguntas-para-a-proxima-rodada)
+O inventário detalhado de cada sistema fica em [Visão geral do jogo](jogo.md).
 
 ## Pilares do combate
 
-| Pilar | Pergunta de design | O que muda na partida |
-| --- | --- | --- |
-| Inimigos | O que esse inimigo me faz fazer? | Mover, interromper, pegar um objeto, sincronizar uma ação, recuar ou mudar de prioridade |
-| Armas | Onde e quando essa arma me favorece? | Distância, ângulo, ritmo, trajeto e oportunidade de atacar |
-| Ondas | Que dois problemas preciso resolver juntos? | A prioridade muda conforme os papéis dos inimigos se cruzam |
-| Arena | Que caminho posso escolher agora? | Linha de tiro, espaço para desviar, tempo de deslocamento e risco de cerco |
+A identidade do combate nasce da relação entre três decisões simultâneas: **o inimigo pede uma resposta, a arma muda de onde e quando vale responder, e a arena define por onde essa resposta pode acontecer.**
 
-O ciclo de uma troca de combate é **perceber → decidir → agir → aproveitar a abertura**. A resposta que o design incentiva precisa ser clara. Outras respostas podem funcionar quando tiverem custo ou resultado diferente. O mesmo inimigo pode ser simples sozinho e mudar a luta em grupo.
+| Pilar | Pergunta de design | O que muda na partida |
+| :--- | :--- | :--- |
+| **Inimigos** | O que esse inimigo me faz fazer? | Mover, interromper, buscar um objeto, sincronizar uma ação ou mudar prioridade |
+| **Armas** | Onde e quando essa arma me favorece? | Distância, ângulo, ritmo, trajeto e compromisso antes da próxima abertura |
+| **Ondas** | Que dois problemas preciso resolver juntos? | A prioridade muda quando papéis diferentes se sobrepõem |
+| **Arena** | Que caminho posso escolher agora? | Linha de tiro, espaço de recuo, custo de desvio e risco de cerco |
+
+- **Loop de troca:** `perceber → decidir → agir → aproveitar a abertura`.
+- **Controles básicos (padrão offline/remapeável):** movimentação em `WASD`/setas; **Espaço** executa o ataque básico do personagem escolhido (um toque por ataque, sem repetição automática ao segurar); **Q** ativa a habilidade de mobilidade equipada; **E** interage (ex.: mercador em partida). Veja [Mago](personagem.md#combate-e-ataque-basico), [Cavaleiro](cavaleiro.md#combate-e-ataque-basico) e [Menus → Opções](menus.md#opcoes-acessibilidade-e-controles).
+
+## Mecânica de Parry (Needle Guard)
+
+- **No código local (`gameplay/parry.js`, `gameplay/levelup.js`):** habilitada ao adquirir a carta **Needle Guard** (disponível para personagens com ataque básico radial, atualmente o [Cavaleiro](cavaleiro.md#combate-e-ataque-basico)).
+- **Janela defensiva:** ao iniciar o ataque básico, abre uma janela de `12` ticks (`0,2 s`) no raio corpo a corpo (limitado ao teto de `40` px) que intercepta projéteis hostis em trajetória — incluindo disparos de maldição rosa (`curse`) e tiros de torreta — preservando ossos rosa coletáveis (`pinkBone`).
+- **Recarga e feedback:** recarga base de `6 s` (`360` ticks), reduzível em `1 s` por nível da carta **Guard Rhythm** até o mínimo de `3 s`; emite VFX dourado e texto flutuante `PARRY` no ponto de interceptação.
+
+## Diretor de Combate
+
+- **No código local (`gameplay/combatDirector.js`):** controle determinístico de admissão que evita sobreposições impossíveis e preserva espaço de resposta sem alterar atributos do jogador nem remover perigos de terreno.
+- **Limites de densidade:** teto de inimigos vivos por onda de `min(72, 20 + 4 × onda)` (também limita eclosões de casulo) e limite local na região de `240` px ao redor do jogador de `24` projéteis hostis e `3` coletáveis (`pinkBone`).
+- **Slots e cadência de preparo:** limita ataques simultâneos em preparação por onda (`1` nas ondas `1–4`, `2` nas ondas `5–10` e `3` da onda `11` em diante) e impõe intervalo mínimo de `21` ticks (`0,35 s`) entre emissões.
+- **Corredor de fuga (`escapeRoute`) e compatibilidade:** antes de liberar ataques territoriais (*Costureiros*, *Carcereiro*, *Peregrino*), investidas (*Golem*) ou projéteis, valida se há uma rota de fuga livre em `60–180` ticks (com até uma mudança de direção). Evita empilhar territórios incompatíveis (a arena do *Tecelão do Cárcere* e a corrente ativa do *Carcereiro* bloqueiam outros ataques territoriais) e coordena combos pontuais a partir da onda `5` (`thread-charge`, `chain-shot`, `mark-shot`, `pursuit-shot`).
+
+## Ensino contextual em run
+
+- **No código local (`gameplay/guidance.js`):** exibe avisos únicos por run (com relógio pausado durante menus/pausa) na primeira aparição próxima (`< 180` px em estado de aviso) de ameaças especiais — `weaver`, `weaverDetonator`, `weaverCutter`, `weaverPendular`, `weaverCage`, `jailer` e `pilgrim` — além da primeira aquisição de *Lunar Thread* e da chegada do [mercador](mundo.md#mercador-em-partida-the-quiet-bargainer).
+
+## Efeitos de estado
+
+Consolidado das regras ativas em `gameplay/statusEffects.js`, `entities/enemy.js`, `gameplay/shots.js`, `entities/weaverFamily.js`, `entities/jailerChain.js`, `gameplay/playing.js` e `gameplay/weaponSpecializations.js`:
+
+### Nos inimigos
+
+- **Regra comum de dano contínuo (`applyDot`):** reaplicar `burn`, `poison` ou `bleed` nunca atrasa nem reinicia o próximo tick pendente e preserva a maior duração/dano e o menor intervalo.
+- **Queimadura (`burn`):** dano periódico padrão a cada `30` ticks (`0,5 s`), aplicado por *Fireball*, *Ember Blade* (`120 + nível × 36` ticks; `1 + floor(nível / 2)` de dano), *Echo Recall (ember)* e ramos *Inferno* / *Embers*. Com *Living Ash*, inimigos derrotados queimando deixam até `4` brasas aliadas (`2 s`, `1` de dano por nível a cada `0,5 s`).
+- **Veneno (`poison`):** dano periódico padrão a cada `30` ticks (`0,5 s`), aplicado por *Poison Orb*, nuvem de veneno (*Ember Mortar* + *Poison Orb*) e ramos *Toxin* / *Venom*.
+- **Sangramento (`bleed`):** dano periódico padrão de `1` a cada `30` ticks (`0,5 s`), aplicado pelos ramos físicos *Bleed*, *Wound*, *Rupture*, *Edge* N2 e *Razor* N2 (*Fan of Knives*).
+- **Lentidão (`slowTimer`):** reduz a velocidade de movimento do inimigo para `40%` (`-60%`). Aplicada por *Ice Lance* (`3,5 s`), *Teleport (arrival)*, *Echo Recall (frost)* e ramos *Winter*, *Frost*, *Shock* e *Silence*. Pode ser consumida por *Cold Stitch* (golpe corpo a corpo) ou *Void Rail* (estilhaço em raio de `24` px).
+- **Atordoamento / Congelamento (`freezeTimer`):** imobiliza inimigos comuns (não afeta `boss`/elites e interrompe canalizações como a corrente do *Carcereiro*). Aplicado por *Repulse (shockwave)* N2 (`24` ticks) e ramos N2 de *Winter*, *Shock* e *Silence* (`12` ticks).
+- **Repulsão (`knockback`):** empurra inimigos com decaimento de `×0,72` por tick e colisão com paredes (exceto inimigos `phasing`, como o *Morcego*). Fontes: *Shock Impact*, *Repulse*, *Dash (impact)* N2, onda defensiva ao sofrer dano (`58` px) e ramos N2 de *Blast*, *Judgment* e *Resonance*.
+
+### No jogador
+
+- **Água rasa (`terrainSlow`):** poças na arena reduzem a velocidade de movimento para `70%` (`-30%`).
+- **Molhado (`wetTimer`):** projétil de água do *Peixe* aplica `150` ticks (`2,5 s`), reduzindo a velocidade de movimento para `50%` e a velocidade de recuperação do ataque básico pela metade (`0,5×`).
+- **Fios e pêndulo (`threadSlowTimer`, `pendularSlowTimer`, `threadBoostTimer`):** fios do *Costureiro* e fase azul do *Costureiro Pendular* reduzem a velocidade para `65%` (`18` ticks); a fase amarela do *Pendular* concede `+25%` de velocidade por `90` ticks (`1,5 s`). *Speed Boost* e *Phase Walk (purification)* removem lentidões (N2 de *Purification* limpa também efeitos contínuos nocivos).
+- **Prisão por corrente (`chainBinding`):** o gancho do *Carcereiro* prende o jogador em raio de `72` px por `150` ticks (`2,5 s`, exibido como `BOUND` no HUD). Solta-se destruindo o cadeado (`3` HP), congelando/interrompendo o *Carcereiro*, usando *Phase Walk* ou aguardando o término (concede `240` ticks / `4 s` de imunidade).
+- **Armadura, Espinhos e Invulnerabilidade:** *Iron Skin* reduz o dano recebido (mínimo `1` por golpe, aplicado após multiplicadores de maldição e desafio); *Thorns* reflete `20%` por nível (até `80%`) do dano de contato sofrido; *Dash* e pós-dano concedem `invulnerability` breve (`GUARDED`).
+- **Buffs temporários de vasos (`worldBoosts`):** duram `10 s` (`600` ticks) — `+30%` de dano (`damage`), `+25%` de velocidade (`speed`) ou `+25%` de avanço na recarga das armas (`shots`). Veja [Itens](itens.md#recompensas-de-vasos).
 
 ## Fórmula dos inimigos
 
-**Papel → sinal → problema → resposta → consequência → abertura.** Use essa sequência para descrever cada inimigo, do mais simples ao mais elaborado.
+Use a sequência **`Papel → Sinal → Problema → Resposta → Consequência → Abertura`** para projetar ou revisar qualquer criatura:
 
-1. **Papel.** Defina que pressão ele exerce. Exemplos incluem ocupar espaço, perseguir, cortar rotas, exigir uma janela de timing ou colocar um objetivo no chão.
-2. **Sinal.** Mostre quando e onde a pressão vai acontecer. Pose, movimento, objeto, marca de chão e som podem dividir esse trabalho. O sinal precisa aparecer cedo o suficiente para a resposta ser possível.
-3. **Problema.** Descreva o que muda na luta. Um objeto cria um destino temporário. Um dash muda o ritmo. Um bando disputa espaço. Um raio altera o custo de uma rota.
-4. **Resposta.** Escreva uma ação em verbo e diga quando ela faz sentido. Por exemplo, recolher o osso antes do disparo forte ou acompanhar o deslocamento do golem no ritmo certo.
-5. **Consequência.** Deixe perceptível o que aconteceu porque o jogador respondeu ou deixou passar. Pode ser um ataque evitado, espaço perdido, um debuff ou mudança de posição.
-6. **Abertura.** Defina o que o jogador ganha ao lidar bem com a ameaça. A abertura pode ser tempo para atacar, distância segura, uma saída ou atenção livre para lidar com outro inimigo.
+1. **Papel:** que pressão exerce (ocupar espaço, perseguir, cortar rota, impor timing, criar objetivo no chão).
+2. **Sinal:** pose, movimento, objeto, marca de chão ou som que anuncia o perigo antes do impacto.
+3. **Problema:** o que muda na luta enquanto a pressão está ativa.
+4. **Resposta:** ação concreta do jogador (verbo + momento certo).
+5. **Consequência:** ganho claro ao responder ou penalidade visível ao ignorar.
+6. **Abertura:** espaço, tempo ou vantagem conquistada depois de lidar com a ameaça.
 
-**Frase para revisar o elenco.** Quando **[sinal]**, eu posso **[ação]** para **[ganho]**. Se eu deixar passar, **[consequência]**. Na onda, ele combina com **[outro papel]** porque **[decisão que surge]**.
+## Inimigos já descritos em design
 
-## Inimigos já descritos
-
-Os comportamentos desta seção vêm da descrição do jogo. Sinais de arte e regras adicionais aparecem como propostas ou decisões em aberto.
-
-### Esqueleto rosa · objetivo temporário
-
-Ele lança um osso rosa. O jogador precisa pegar o osso para evitar um tiro mais forte do esqueleto. Isso cria um motivo para sair da rota que já estava seguindo.
-
-**Proposta visual.** Usar a mesma linguagem rosa no lançamento, no osso disponível e no aviso do disparo forte. Dar ao osso contorno próprio e mostrar claramente quando ele foi recolhido ou quando a oportunidade acabou.
-
-**Decisão em aberto.** Definir a janela de coleta, onde o osso pode cair e como a coleta afeta o esqueleto. Se a onda bloquear o caminho mais curto, o jogador precisa conseguir pesar o desvio contra o custo de enfrentar o tiro mais forte.
-
-### Golem · ritmo e deslocamento
-
-O golem dá dash. O jogador precisa acompanhar o deslocamento e sincronizar sua ação com o dash dele. Sua função é fazer o jogador ler uma cadência e mudar de posição na hora certa.
-
-**Proposta visual.** Dar peso à preparação, deixar clara a direção do dash e marcar o fim do deslocamento com uma pose distinta. A animação ajuda a entender o instante da resposta.
-
-**Decisão em aberto.** Definir em que trecho do dash começa a resposta e o que a sincronia concede, como ganhar ângulo ou aproveitar uma janela de ataque. A regra deve caber em uma frase antes de multiplicar variações do golem.
-
-### Ratos e morcegos · pressão de bando
-
-Eles se movem em grupo, podem fechar um cerco e fazer o jogador recuar. A jogada aparece na posição do bando e no espaço que está sumindo. O papel funciona mesmo que cada criatura tenha um comportamento individual simples.
-
-**Proposta visual.** Dar leitura ao contorno e à direção do grupo, preservando os vãos entre massas. Poses, altura aparente e trajetória podem distinguir ratos de morcegos em movimento.
-
-**Decisão em aberto.** Manter os dois como variações da mesma pressão já é válido. Se um deles ganhar papel próprio, diferenciar a rota que fecha ou a ação que incentiva. Por exemplo, um bando comprime o chão e outro corta a saída lateral. É uma hipótese de design.
-
-### Tesoureiro · controle de rotas
-
-O nome é provisório. Ele coloca raios que podem fechar uma rota. Atravessar os raios aplica um debuff. A intenção é que ele consiga posicioná-los para encurralar o jogador ou facilitar a aproximação de outra criatura.
-
-**Proposta visual.** Separar o aviso da linha ativa e deixar visíveis a extensão do raio e o estado de quem cruzou. O jogador precisa perceber por onde ainda consegue sair e o custo de atravessar.
-
-**Decisão em aberto.** Definir o debuff, a duração dos raios e a regra de posicionamento. Uma primeira regra possível é tentar fechar a rota mais direta, preservando uma saída visível. O jogador pode escolher o desvio ou cruzar aceitando o debuff.
+| Inimigo | Papel | Mecânica e regra | Decisões em aberto |
+| :--- | :--- | :--- | :--- |
+| **Esqueleto rosa** (`boneSkeleton`) | Objetivo temporário | Lança um osso rosa no chão; coletar o osso evita um disparo de maldição mais forte, criando motivo para sair da rota segura. | Ajustar janela de coleta e risco quando o bando bloqueia o caminho. |
+| **Golem** (`golem`) | Ritmo e deslocamento | Dá dash telegrafado; o jogador lê a cadência e muda de posição na hora certa para ganhar ângulo. | Fechar a janela exata de resposta e a recompensa de contra-ataque. |
+| **Ratos e morcegos** (`rat`, `bat`) | Pressão de bando | Avançam em grupo para fechar rotas e comprimir espaço, elevando o custo de ficar parado. | Avaliar diferenciação de rota entre o bando terrestre (ratos) e o aéreo (morcegos). |
+| **Tesoureiro** *(provisório)* | Controle de rotas | Posiciona raios que fecham passagens; atravessar aplica debuff, forçando escolha entre desviar ou aceitar o custo. | Definir debuff, duração dos raios e regra de posicionamento. |
 
 ## Combinação de inimigos
 
-**Pressão principal + pressão complementar + saída legível.** Uma boa dupla muda a decisão de combate. A primeira pressão faz o jogador querer ir a algum lugar ou agir em certo momento. A segunda muda o custo dessa escolha. A saída pode ser uma rota, uma janela de tempo, um alvo prioritário ou uma concessão consciente.
+**Pressão principal + pressão complementar + saída legível.** Uma boa onda cruza papéis que disputam a mesma escolha do jogador sem remover toda saída:
 
-| Combinação proposta | Decisão que cria | Regra a preservar |
-| --- | --- | --- |
-| Esqueleto rosa + bando | Pegar o osso agora ou abrir espaço antes de desviar | O osso e o caminho até ele continuam legíveis no meio do grupo |
-| Golem + bando | Acompanhar o dash ou sair primeiro da formação que ameaça cercar | A cadência do golem continua clara durante a aproximação do grupo |
-| Tesoureiro + bando | Usar a rota livre, atravessar com debuff ou abrir espaço antes que o bando feche | O cerco tem uma saída perceptível e tempo para reagir |
-| Tesoureiro + esqueleto rosa | Dar a volta para pegar o osso ou aceitar o custo de cruzar o raio | A janela de coleta e a ativação do raio deixam a escolha executável |
-
-Apresente o papel de cada criatura em uma situação simples antes de empilhá-los. Para aumentar a dificuldade, mude a combinação, o ângulo de chegada ou a sobreposição dos sinais. Use quantidade e vida para regular pressão depois que a decisão da onda estiver definida.
+| Combinação | Decisão criada | Regra a preservar |
+| :--- | :--- | :--- |
+| **Esqueleto rosa + bando** | Arriscar pegar o osso agora ou abrir espaço antes | O osso e o caminho até ele seguem legíveis no meio do grupo |
+| **Golem + bando** | Acompanhar o dash ou sair antes que o bando feche | A preparação do golem continua visível durante a aproximação |
+| **Tesoureiro + bando** | Contornar pela rota livre, cruzar o raio com debuff ou limpar passagem | Sempre existe uma saída perceptível com tempo de reação |
+| **Tesoureiro + esqueleto rosa** | Dar a volta até o osso ou pagar o debuff para encurtar caminho | Janela de coleta e ativação do raio permitem executar a escolha |
 
 ## Fórmula das armas
 
-**Zona favorável → ação → compromisso → recompensa → reposicionamento.** Cada arma tem uma condição em que rende mais, uma ação pela qual o jogador busca essa condição e um custo que o faz escolher quando usá-la.
+Cada arma precisa responder a **`Zona favorável → Ação → Compromisso → Recompensa → Reposicionamento`**:
 
-| Campo | O que definir |
-| --- | --- |
-| Posição | Perto, longe, alinhado, no flanco ou junto a uma passagem |
-| Preparação | Abrir distância, conduzir inimigos para uma área, esperar uma janela ou criar espaço |
-| Compromisso | Tempo de preparo, alcance limitado, direção escolhida ou área fixa |
-| Recompensa | Acertar de um ângulo seguro, controlar uma rota, dispersar o bando ou aproveitar uma abertura |
-| Saída | Para onde o jogador quer ir depois do golpe e o que o obriga a se mover |
-
-### Arco · distância e linha de tiro
-
-O arco aparece na build documentada. A proposta é fazer o posicionamento importar pelo ângulo e pela distância. O jogador abre espaço, acha uma linha de tiro e decide se usa a janela para disparar ou continua se movendo. Um bando que vem de lado ou um raio que corta a passagem muda onde vale ficar.
-
-### Grimório · controle de uma área
-
-Proposta de arma. O jogador marca um ponto e conduz criaturas para lá. O compromisso é escolher onde gastar o efeito antes de todos os inimigos chegarem. O ganho vem de prever a rota e concentrar ameaças na área marcada.
-
-### Combinações de armas
-
-**Uma arma cria a situação e a outra aproveita.** Com arco e grimório, uma rota possível seria marcar uma passagem, atrair o bando e se deslocar para um ângulo de tiro. Outra seria usar a distância oferecida pelo arco para ganhar tempo de preparar a marca. A ordem pode mudar com a onda.
-
-Defina qual situação cada combinação resolve e qual problema continua exigindo movimento. Um par que cobre tudo com a mesma rota e o mesmo ritmo tende a apagar a identidade das duas armas. Os exemplos descrevem interações desejadas. A forma de equipar, alternar ou combinar efeitos ainda está em aberto.
+- **Arco (`bow`) — linha de tiro e distância:** rende quando o jogador abre espaço e alinha vários alvos na mesma reta; um bando lateral ou um raio muda onde vale parar.
+- **Grimório *(proposta)* — controle de área:** o jogador marca um ponto e atrai criaturas até lá; o compromisso é investir a marca prevendo a rota do grupo.
+- **Regra de sinergia:** duas armas só combinam bem quando *uma cria a situação e a outra aproveita* (ex.: marcar uma passagem com o grimório e punir o alinhamento com o arco). Pares que funcionam exatamente da mesma forma apagam sua identidade.
 
 ## Fórmula da arena
 
-**Marco → rotas diferentes → custo de cada rota → mudança durante a onda.** Um marco ajuda a localizar o jogador. As rotas dão escolhas se oferecem vantagens distintas. Os inimigos e as armas mudam o valor dessas rotas ao longo da luta.
+**Marco de orientação → Rotas diferentes → Custo variável durante a onda.**
 
-Exemplo de layout. Uma ruína baixa divide um trecho aberto e uma passagem curta. O espaço aberto dá margem para desviar do golem, mas alonga o caminho até o osso. A passagem aproxima o jogador do objetivo e também dá ao Tesoureiro um ponto para pressionar. Para o arco, interessa onde existe uma linha de tiro. Para o grimório, interessa onde a passagem concentra o bando.
-
-O upgrade completo do cenário pode ficar para o fim. Antes disso, basta decidir por onde dá para passar, desviar, atirar e escapar de um cerco. Quando o cenário ganhar arte, concentre detalhes nas bordas e nos marcos e mantenha as áreas de luta claras. [Diagnóstico da build local](diagnostico-build-local.md)
+- O cenário precisa oferecer pontos claros de referência para o jogador se localizar no movimento.
+- Espaços abertos favorecem desvio de investidas e linhas de tiro; passagens estreitas concentram bandos e valorizam controle de área, mas aumentam o risco de cerco.
+- O detalhamento visual de biomas deve concentrar contraste em bordas e marcos, mantendo o piso de luta calmo para não competir com inimigos e projéteis.
 
 ## Como a arte comunica as regras
 
-| O jogador precisa ler | O que a arte e o som podem mostrar |
-| --- | --- |
-| Quem é a ameaça | Silhueta, proporção, movimento e cor dominante |
-| O ataque vai acontecer | Pose de antecipação, direção, marca de chão ou som curto |
-| Onde o ataque vale | Tamanho e contorno do efeito em relação à área que ele ocupa |
-| O que aconteceu | Impacto distinto, mudança de estado, efeito de coleta ou feedback de debuff |
-| Quando é minha vez | Recuperação, fim do raio, osso recolhido ou pausa no avanço |
-
-Comece pelos sinais que mudam uma decisão. O rosa pode identificar a mecânica do osso, mas a forma e o movimento também precisam ajudar a reconhecê-lo. Separe brilho decorativo de aviso de ataque. A flecha com ponta clara, já observada na build, é uma referência interna de direção visível durante o combate. [Técnicas para estudo](tecnicas-para-estudo.md) · [Direção de arte](referencias-pinterest.md)
+| O jogador precisa ler | Sinal visual / sonoro |
+| :--- | :--- |
+| **Quem é a ameaça** | Silhueta, proporção, cor dominante e movimento próprio |
+| **O ataque vai acontecer** | Pose de antecipação, direção apontada, marca no chão ou som curto |
+| **Onde o ataque vale** | Contorno e tamanho do efeito fiéis à área real de colisão |
+| **O que aconteceu** | Impacto distinto, estado visual no alvo, efeito de coleta ou feedback de erro |
+| **Quando é minha vez** | Pose de recuperação do inimigo, fim do risco ou pausa no avanço |
 
 ## Ordem das próximas decisões
 
-1. **Mapear o elenco existente.** Escrever uma frase de papel e resposta por inimigo. Identificar quem já cria uma decisão, quem funciona como pressão de grupo e onde há papel repetido. Dar mecânica própria quando ela acrescentar uma decisão ao conjunto.
-2. **Fechar as regras dos casos mais claros.** Especificar a coleta do osso, a janela de sincronia do golem, como o bando cerca e como o Tesoureiro escolhe uma rota para fechar. Definir sinais e consequências junto das regras.
-3. **Desenhar as ondas por interação.** Começar com um problema claro e introduzir uma combinação em que a melhor resposta precise ser adaptada. Escrever a saída esperada ao lado de cada pressão.
-4. **Definir o espaço de cada arma.** Começar pelo arco e por uma arma que favoreça outra posição. Registrar como os dois estilos lidam com a mesma onda e onde podem se complementar.
-5. **Refinar o cenário depois.** Manter marcos e rotas em blocos simples enquanto as necessidades do combate se definem. Usar essas necessidades para orientar a repaginação visual, o relevo e os elementos de cada bioma.
-
-Uma proposta nova entra no guia quando dá para explicar **o que ela faz o jogador perceber, decidir ou executar**. Para cada entrada, registrar também quais detalhes já existem no jogo, quais foram propostos e quais ainda precisam de decisão.
-
-## Design e jogabilidade
-
-Esta seção registra a proposta inicial e a leitura da build `3e7081c`. A ordem de trabalho acima incorpora as decisões discutidas depois, incluindo os inimigos que já foram descritos.
-
-### Proposta e diferencial
-
-**Proposta de trabalho.** Entrar rápido numa arena colorida e sobreviver a ondas em que dá para ler a ameaça, decidir como reagir e sentir o impacto da própria resposta. O combate ganha identidade quando a silhueta, a cor e o movimento de cada inimigo anunciam uma decisão diferente. O primeiro público imaginado é quem joga ação 2D no PC.
-
-**Ciclo da primeira onda.** Mostrar uma ameaça com tempo suficiente para percebê-la. Dar ao jogador espaço para mudar de posição, contornar ou aproveitar a abertura para atacar. O acerto, o erro e a recuperação do inimigo devem ser distinguíveis mesmo com várias animações em tela.
-
-### Crítica da build e decisões de design
-
-Na build `3e7081c`, o chapéu azul ajudava a localizar o personagem, a flecha com ponta clara indicava direção, e o HUD escuro mantinha vida, experiência, onda e equipamento legíveis. O menu dava bastante espaço ao ranking offline vazio, enquanto os inimigos marrons se misturavam à grama. Estas são observações da versão registrada e pontos para conferir na build atual. [Diagnóstico da build local](diagnostico-build-local.md)
-
-| Área | Decisão proposta | O que conferir no jogo |
-| --- | --- | --- |
-| Entrada | Manter Nova partida como ação dominante e dar menos peso ao ranking quando estiver vazio ou indisponível. Levar a tipografia, a cor e as formas da arena para o menu. | A ação principal aparece de imediato e a primeira tela já dá uma noção do jogo. |
-| Inimigo | Começar com um inimigo original de aproximação curta. Definir uma silhueta reconhecível, uma pose de preparação e uma recuperação que abre espaço para responder. | Dá para reconhecer a criatura e interpretar o que ela fará mesmo em grupo. |
-| Arma e impacto | Usar a flecha da build como referência interna de direção. Distinguir disparo, voo e acerto por forma e duração. | O jogador entende para onde o golpe foi e se acertou, mesmo durante uma onda. |
-| Arena | Concentrar detalhe nas bordas e usar um marco de orientação. Usar piso mais calmo sob as criaturas e dar espaço para recuar e contornar. | O caminho permanece visível e o inimigo se separa do piso claro e escuro. |
-| Variedade | Dar ao segundo inimigo uma função que mude a resposta, como controlar espaço enquanto o primeiro pressiona de perto. Usar cor e silhueta para comunicar a função. | A nova criatura pede uma escolha de posição ou de tempo diferente. |
-| Polimento | Dar prioridade aos efeitos de preparação, voo e impacto. Reservar as cores e brilhos mais fortes para sinais que importam na luta. | Água, shaders e animações de cenário podem aparecer sem esconder ameaça, projétil ou pickup. |
-
-### Ordem de trabalho
-
-1. Escolher uma arena, uma arma e um inimigo. Usar a primeira onda para ajustar entrada, espaço de movimento e clareza do golpe.
-2. Definir as poses e o timing de `idle`, `walk` e `attack`, com atenção à antecipação, ao impacto e à recuperação. Integrar os arquivos com a [sequência de produção](tecnologias.md#piloto-no-dungeon-for-fun).
-3. Ajustar o piso e a interface com personagem, inimigo, projétil e efeitos juntos na câmera do jogo.
-4. Adicionar um segundo inimigo com uma função própria. A partir dessa combinação, decidir quais variantes de bioma, equipamento e efeitos valem o próximo lote de arte.
-
-[Direção de arte](referencias-pinterest.md) · [Guia de técnicas](tecnicas-para-estudo.md)
-
-## Perguntas para a próxima rodada
-
-Pode responder por assunto, em qualquer ordem, ou mandar tudo misturado. Ao registrar uma mudança, anote **o que existe hoje, o que você quer mudar e por quê**. Quando a ideia já virar regra, acrescente **o que o jogador vê, o que pode fazer e o que acontece depois**.
-
-| Área | Pergunta para abrir a conversa |
-| --- | --- |
-| Proposta e loop | Qual momento de uma partida você mostraria para explicar a graça do Dungeon for Fun? O que deve acontecer entre entrar na arena, sobreviver a uma onda e querer continuar? |
-| Jogador e movimento | O que você quer que seja gostoso de fazer mesmo sem inimigos na tela? Onde o controle atual parece pesado, escorregadio ou lento? |
-| Inimigos e IA | Quais inimigos atuais você manteria como estão? Para cada um que mudar, que reação você quer provocar no jogador? |
-| Ondas e dificuldade | Como a primeira onda deve ensinar a ler uma ameaça? Depois, a dificuldade deve crescer mais pelo ritmo, pelo cerco ou pelas combinações de inimigos? |
-| Armas e equipamentos | Quais armas deveriam jogar de jeitos claramente diferentes? Qual combinação você quer que abra uma estratégia que nenhuma das duas oferece sozinha? |
-| Progressão e recompensas | O que deve mudar dentro de uma partida e o que deve ficar para a próxima? Que recompensa faria você mudar de estratégia no meio da onda? |
-| Arenas, biomas e mundo | Que decisão de rota você quer que a arena provoque mesmo com arte provisória? Que lugar, clima ou criatura faria um bioma ser lembrado? |
-| Arte, animação e efeitos | O que deve marcar a cara do jogo à primeira vista? Entre as fichas 067, 080 e 132, que traço você puxaria de cada uma e em qual personagem, ataque ou cenário ele apareceria? |
-| Trilha e sons | Que clima a música deve criar entre ondas e durante o combate? Quais eventos, como o osso rosa disponível ou a preparação do dash, você quer que o jogador reconheça pelo som? |
-| HUD, menus e entrada | O que precisa estar sempre fácil de ler no meio da luta? Qual tela ou etapa entre abrir o jogo e começar a jogar mais te incomoda hoje? |
-| Plataforma, controles e escopo | O foco continua sendo PC? Quais controles precisam estar bons desde o começo? Que três mudanças você faria primeiro e quais deixaria para depois, incluindo o upgrade do cenário? |
-
-**Se quiser começar por uma só:** qual parte da partida atual você mais quer preservar e qual mudança deixaria essa parte ainda mais com a cara do Dungeon for Fun?
+1. **Consolidar personagens e combate básico:** fechar balanceamento e feel de [Mago](personagem.md) e [Cavaleiro](cavaleiro.md) no offline (e preparar futuros personagens).
+2. **Revisar elenco e armas:** escrever a regra de decisão para cada criatura e arma do [catálogo](armas.md) que permanecer no jogo.
+3. **Desenhar ondas por interação:** estruturar o ritmo das ondas em [Ondas](ondas.md) pela combinação de papéis, ajustando quantidade e vida só depois.
+4. **Definir biomas e arenas:** fechar necessidades espaciais de cada mapa em [Mundo](mundo.md) antes de produzir arte final de cenário.
+5. **Fechar áudio, desafios e online:** definir sinais sonoros prioritários ([Áudio](audio.md)), metas de desbloqueio ([Progressão](progressao.md)) e sincronização com o servidor (`db-d4f`).

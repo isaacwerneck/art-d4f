@@ -1,0 +1,15 @@
+{
+  "name": "art-d4f",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Documentação, direção de arte e catálogo visual do Dungeon for Fun",
+  "scripts": {
+    "start": "node servidor.cjs",
+    "open": "node servidor.cjs --abrir",
+    "build:offline": "node servidor.cjs --atualizar-copia",
+    "sync:mago": "node scripts/atualizar-mago.cjs",
+    "sync:animacoes": "node scripts/atualizar-animacoes.cjs",
+    "sync:catalogo": "node scripts/atualizar-catalogo.cjs",
+    "sync:docs": "node scripts/atualizar-catalogo.cjs --documentar"
+  }
+}
