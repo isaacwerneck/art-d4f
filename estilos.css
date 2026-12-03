@@ -137,7 +137,9 @@ blockquote p:last-child { margin-bottom:0; }
 .stylesheet-checklist { margin:0; padding-left:1.2em; color:var(--muted); font-size:.93rem; }
 .stylesheet-checklist li + li { margin-top:4px; }
 .stylesheet-pronto img { display:block; max-width:100%; border-radius:4px; margin-top:8px; }
-.stylesheet-pronto figcaption { margin-top:8px; color:var(--muted); font-size:.88rem; }
+.stylesheet-versoes { display:grid; gap:18px; }
+.stylesheet-versao + .stylesheet-versao { padding-top:16px; border-top:1px solid var(--line); }
+.stylesheet-pronto figcaption { margin-top:12px; color:var(--muted); font-size:.88rem; }
 
 .zoomavel { cursor:zoom-in; }
 .captura-conceito { max-width:340px; padding:10px; border:1px solid var(--line); border-radius:6px; background:var(--surface); }

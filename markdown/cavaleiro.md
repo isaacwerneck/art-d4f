@@ -18,7 +18,13 @@ Segundo protagonista jogável do Dungeon for Fun, parceiro de elenco do [Mago](p
 
 ## Stylesheet e paleta
 
-[[stylesheet cavaleiro Em preparação · Turnaround completo (frente, costas e perfis) detalhando elmo, ombreiras assimétricas, placas e greatsword]]
+[[stylesheet cavaleiro Em reconstrução (Versão A conceitual gerada com ajustes pendentes na lâmina/pernas; Versão B em pixel art 1× no Aseprite pendente) · Turnaround em 4 ângulos (frente, costas, perfil esquerdo e perfil direito), greatsword, elmo, ombreiras assimétricas e paleta oficial]]
+
+**Direção definida — Releitura crítica e travamento de assimetrias:**
+
+- **Preservar:** proporção esguia e vertical, elmo fechado facetado com visor em "T" estreito e crista curva para trás, peitoral em diamante, lenço vermelho-tijolo, guarda curva em latão envelhecido com ricasso alado e alinhamento de pés na mesma linha de chão do [Mago](personagem.md).
+- **Assimetrias travadas nos 4 ângulos:** **ombreira direita anatômica** com esporão vertical para cima; **ombreira esquerda anatômica** em placa horizontal para fora; **pano rasgado vermelho e fivela quadrada dourada** presos **exclusivamente no quadril direito anatômico** (visíveis na frente, costas e perfil direito; ausentes no perfil esquerdo).
+- **Volumetria, pernas no escuro e encaixe da *greatsword*:** corrigir no próximo passe de animação a perda de volume dorsal e o achatamento dos perfis presentes em `cavaleiro.aseprite`, preservando profundidade de peito/costas, plano de luz nas coxas e grevas contra pisos noturnos e empunhadura de duas mãos à frente do quadril sem atravessar as pernas.
 
 | Função no sprite | Paleta do conceito final |
 | :--- | :--- |
@@ -52,6 +58,6 @@ O visor ao lado reproduz o sprite completo nas quatro direções.
 
 ## Em aberto
 
-- Criar o **Stylesheet / Turnaround** definitivo do Cavaleiro (todas as vistas + peças da armadura e espada).
+- Reconstruir ou revisar as vistas de costas e perfis de `cavaleiro.aseprite` a partir do Stylesheet aprovado (volume dorsal, perfis consistentes e separação no escuro).
 - Refinar leitura do giro e do rastro de espada em ondas com muitos inimigos.
 - Definir regra definitiva de desbloqueio em **Conquistas** e integração no modo online.

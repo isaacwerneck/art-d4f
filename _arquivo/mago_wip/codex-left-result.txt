@@ -1,0 +1,3 @@
+[_arquivo/mago_wip/mago-left-concept.png](C:/Users/isazk/Documents/art-d4f/_arquivo/mago_wip/mago-left-concept.png)
+
+Limitações do gerador: o fundo tem leves variações em torno de `#7A7F8A`, e o enquadramento saiu em 991 × 1587 px, enquanto a referência RIGHT mede 960 × 1639 px.

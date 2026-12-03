@@ -1,0 +1,16 @@
+Leia apenas `markdown/personagem.md` (seção Stylesheet e Contrato Métrico/Lateralidade) e `markdown/tecnicas-para-estudo.md` (seção 6, Gates 0 e 1).
+Não altere nenhum arquivo `.md`, `.js` ou imagem já existente fora de `_arquivo/mago_wip/`.
+
+Usando as três imagens anexadas (`imagens/personagens/mago/conceito-final.png`, `_arquivo/mago_wip/mago-back-front-4x.png` e `_arquivo/mago_wip/mago-right-concept.png`) como âncora visual obrigatória do mesmo estilo de pixel-art limpa, proporções, alturas e paleta, gere com sua ferramenta de geração de imagem **UMA única vista isolada: `LEFT` (perfil esquerdo)** do Mago.
+
+Regras obrigatórias (Gate 1):
+1. Enquadramento e fundo: exatamente a mesma altura, proporções e estilo de pixel nítida de `_arquivo/mago_wip/mago-right-concept.png`, corpo inteiro da ponta do chapéu até a sola das botas centralizado em fundo **cinza médio sólido uniforme (#7A7F8A)**. SEM sombra projetada no chão, SEM linha de chão, SEM texto, SEM rótulos, SEM grade.
+2. Direção e rosto: perfil esquerdo (personagem olhando para a **ESQUERDA**). Rosto em sombra preta absoluta sob a aba com **1 olho amarelo-dourado** visível próximo à borda esquerda da sombra.
+3. Chapéu: chapéu pontudo ameixa com faixa ciano diagonal; a ponta longa do chapéu varre para trás (para a **DIREITA**).
+4. Assimetria travada para `LEFT` (lado próximo = direito anatômico — **NÃO espelhar o poncho do RIGHT**):
+   - **NÃO há poncho cobrindo o ombro próximo (direito)!** Apenas o cachecol/gola ameixa envolve o pescoço, com no máximo uma borda discreta do poncho distante aparecendo atrás da nuca/costas.
+   - O **braço direito (braço próximo)** com manga ameixa, punho azul-escuro e luva marrom avança para a **ESQUERDA** à frente do tronco segurando o **cajado curto em forquilha com cristal ciano** totalmente visível na frente do corpo (sem cortes e sem desaparecer).
+5. Cinto e túnica: túnica ameixa aberta com barra angulosa e cinto de corda ocre com nó pequeno + duas pontinhas na borda frontal (esquerda).
+6. **Duas pernas e duas botas completas separadas** na mesma linha horizontal do chão, apontando para a **ESQUERDA**: perna próxima em azul-marinho médio e perna distante em azul-marinho mais escuro sombreado (NUNCA preto sólido — calça, dobra do joelho, punho dobrado da bota e bota marrom precisam ficar visíveis nas duas pernas).
+
+Copie ou salve a imagem PNG gerada exatamente em `_arquivo/mago_wip/mago-left-concept.png` e responda apenas com o caminho salvo e se houve alguma limitação.

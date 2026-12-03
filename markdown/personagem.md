@@ -18,7 +18,24 @@ Primeiro protagonista jogável do Dungeon for Fun. **Mago** é o nome provisóri
 
 ## Stylesheet e paleta
 
-[[stylesheet mago Em preparação · Turnaround completo (frente, costas e perfis) com detalhamento de chapéu, poncho, robe e cajado]]
+[[stylesheet mago Em reconstrução (Versão A conceitual gerada; Versão B em pixel art 1× no Aseprite pendente) · Turnaround em 4 ângulos (frente, costas, perfil esquerdo e perfil direito), cajado curto, variante sem arma, peças isoladas e paleta oficial]]
+
+**Direção definida — Releitura crítica e travamento de assimetrias:**
+
+- **Preservar:** chapéu pontudo torto com faixa ciano diagonal, rosto em sombra absoluta com olhos amarelo-quente, túnica ameixa aberta em pontas, cinto de corda ocre com nó central e botas de couro marrons com punho dobrado.
+- **Assimetrias travadas nos 4 ângulos:** a aba do poncho com debrum ciano cai **exclusivamente sobre o ombro esquerdo anatômico** (liberando o braço direito para conjuração); a copa do chapéu dobra para o **lado esquerdo anatômico**; o **cajado curto em forquilha** com cristal ciano fica na **mão direita** (com encaixe de punho limpo para a variante sem arma).
+- **Leitura no escuro, costas e perfis:** manter contraste de valor entre a perna da frente (`#2F364A`/`#41485D`) e a de trás (`#181C29`) nos perfis, faixa ciano contínua atrás da copa e barra partida da túnica deixando ver as duas botas na vista de costas.
+
+**Contrato Métrico e Ficha de Lateralidade (Gate 0 — `100×172 px`):**
+
+| Vista | Direção do olhar / olho | Ponta do chapéu | Aba do poncho (debrum ciano) | Mão direita (cajado em forquilha) | Cinto e nó | Pernas e botas |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **`FRONT`** | 2 olhos amarelo-quente no centro da sombra | Dobra para a direita da tela (esq. anat.) | Cai só sobre o ombro direito da tela (esq. anat.) | Braço esquerdo da tela (dir. anat.) segura cajado vertical | Nó central + 2 pontas pendentes | 2 pernas afastadas, solas na linha `y=163` |
+| **`BACK`** | Sem olhos (nuca em sombra sob a aba) | Dobra para a esquerda da tela (esq. anat.) | Cai só sobre o ombro esquerdo da tela (esq. anat.) | Braço direito da tela (dir. anat.) segura cajado vertical | Faixa contínua sem fivela/nó atrás | Barra partida mostrando 2 pernas e 2 botas (`y=163`) |
+| **`RIGHT`** | Olha p/ direita; 1 olho visível sob a aba | Varre para trás (esquerda da tela) | **Lado próximo:** cobre o ombro esq. voltado p/ câmera; braço esq. pende ao lado | **Braço distante** avança à frente do tronco mantendo cajado e cristal inteiros visíveis | Faixa + nó pequeno na borda frontal (direita) | 2 pernas em passo leve: próxima (`#2F364A`/`#41485D`) e distante (`#181C29`/`#222837`), 2 botas apontando p/ direita (`y=163`) |
+| **`LEFT`** | Olha p/ esquerda; 1 olho visível sob a aba | Varre para trás (direita da tela) | **Lado distante:** só gola e borda ciano discreta atrás do ombro/nuca, **sem** poncho cobrindo o ombro direito próximo | **Braço próximo** avança à frente (esquerda) segurando cajado inteiro com cristal | Faixa + nó pequeno na borda frontal (esquerda) | 2 pernas em passo leve: próxima (`#2F364A`/`#41485D`) e distante (`#181C29`/`#222837`), 2 botas apontando p/ esquerda (`y=163`) |
+
+- **Linhas travadas (`guides`):** topo do chapéu `y=7`, olhos `y=48`, ombro/gola `y=54`, cinto `y=82`, barra da túnica `y=128`, sola das botas `y=163`.
 
 | Função no sprite | Paleta aprovada (sombra → luz) |
 | :--- | :--- |
@@ -51,6 +68,6 @@ Primeiro protagonista jogável do Dungeon for Fun. **Mago** é o nome provisóri
 
 ## Em aberto
 
-- Criar o **Stylesheet / Turnaround** definitivo do Mago (todas as vistas + separação de peças).
+- Revisar as vistas laterais e de costas de `mago-quatro-direcoes.aseprite` para manter o poncho assimétrico e o nó do cinto consistentes com o Stylesheet aprovado.
 - Avaliar em playtest a leitura das 4 direções e dos novos tempos de disparo no meio de ondas densas.
 - Definir feedback sonoro específico de conjuração e acerto. Veja [Áudio](audio.md).

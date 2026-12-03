@@ -12,7 +12,7 @@ Consulte também a [proposta de jogabilidade](jogabilidade.md) e o [registro de 
 
 ## Pontos em aberto para a repaginação v2
 
-- **Personagens e Stylesheets:** produzir os *Model Sheets* (turnarounds de todos os ângulos) da dupla aprovada e validar a leitura das 4 direções do Mago e do Cavaleiro em ondas avançadas.
+- **Personagens e Stylesheets:** concluir os *Model Sheets* definitivos em pixel art `1×` no Aseprite (**Versão B** de [Mago](personagem.md) e [Cavaleiro](cavaleiro.md) em `imagens/personagens/<id>/stylesheet.png`), reconstruindo cada vista isolada sobre guia de proporção da Versão A (`stylesheet-conceito.png`) e peças do `FRONT` aprovado, corrigindo lâmina/perna de fundo do Cavaleiro e validando as 4 direções do jogo em ondas avançadas.
 - **Inimigos em combate denso:** revisar a leitura noturna do *Wraith*, a clareza dos avisos dos *Costureiros* e a diferenciação visual/comportamental de ratos e morcegos.
 - **Cenário e efeitos:** conferir margens de líquidos, texturas sob iluminação noturna e excesso de ruído visual quando há muitos projéteis simultâneos.
 - **Fluxo online e playtest:** homologar migrações pendentes no servidor (`db-d4f`), revisar o destaque do ranking offline vazio no menu e rodar playtest de partida longa.

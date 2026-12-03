@@ -17,8 +17,8 @@ Ao iniciar uma nova conversa ou antes de propor arte, mecânica ou código novo,
 
 ## Foco atual do projeto (onde paramos)
 
-- **Protagonistas:** arte final da dupla **Mago e Cavaleiro** aprovada (`imagens/personagens/dupla/mago-e-cavaleiro-final.jpg` + retratos individuais `conceito-final.png`). Ambos já possuem seleção e ataque básico próprio no modo offline de `../dungeon4fun`.
-- **Próximos passos prioritários:** construir os **Stylesheets / Turnarounds** de Mago e Cavaleiro (`imagens/personagens/<id>/stylesheet.png`), revisar visualmente inimigos/biomas com o novo padrão oficial (4 direções para inimigos, animação elástica/cartunesca, pisos por bioma com contraste controlado) e fechar decisões em aberto de design antes de implementar em massa no jogo.
+- **Protagonistas:** arte final `1×` da dupla **Mago e Cavaleiro** aprovada (`imagens/personagens/dupla/mago-e-cavaleiro-final.jpg`, `mago/conceito-final.png` `100×170` e `cavaleiro/base-recortada.png` `113×175`). Ambos já possuem seleção e ataque básico próprio no modo offline de `../dungeon4fun`.
+- **Stylesheets (ponto exato):** Versões A conceituais (`stylesheet-conceito.png`) já existem para referência de proporção (com pequenos reparos pendentes na lâmina e perna de fundo do Cavaleiro). As versões B definitivas em **pixel art 100% genuíno no Aseprite (`stylesheet.png`) ainda estão pendentes**: os arquivos atuais em `imagens/personagens/*/stylesheet.png` são rascunhos antigos pré-Aseprite e devem ser reconstruídos **1 vista isolada por vez** no Aseprite usando guia de proporção da Versão A + peças do `FRONT` aprovado, antes de revisar inimigos/biomas.
 
 ## Divisão de responsabilidade entre os repositórios
 
@@ -68,6 +68,6 @@ Ao iniciar uma nova conversa ou antes de propor arte, mecânica ou código novo,
    - `imagens/personagens/<personagem>/` — `conceito-final.png`, `stylesheet.png` (turnaround), `.aseprite`, spritesheet `.png`/`.json` e `.gif`s aprovados.
    - `imagens/catalogo-runtime/` — gerado por `npm run sync:catalogo`.
    - `_arquivo/` — experimentos superados e lições de anti-padrões (nunca misturar lixo experimental nas pastas ativas).
-4. **Padrão de produção visual e animação:** nunca gere ou anime um asset sem aplicar os checklists de `tecnicas-para-estudo.md` e `animacao-vfx.md`. Para assets experimentais, sempre use destino novo antes de aprovar.
+4. **Padrão de produção visual e animação:** nunca gere ou anime um asset sem aplicar os checklists de [tecnicas-para-estudo.md](markdown/tecnicas-para-estudo.md#L104) e [animacao-vfx.md](markdown/animacao-vfx.md). Para pixel art no Aseprite, siga exatamente o fluxo modular em `tecnicas-para-estudo.md` (vista isolada `1×`, zero grids ASCII gigantes, reaproveitamento de peças via `blit`, revisor frio de PNG e 1 personagem por conversa). Sempre salve rascunhos em pasta experimental antes de aprovar.
 5. **Pós-edição obrigatório:** após alterar qualquer Markdown, CSS, JS do site ou sprite, rode `npm run build:offline` (`node servidor.cjs --atualizar-copia`) para atualizar `dados.js` e valide o site.
 6. **Skills por tarefa:** use `game-docs` para GDD e decisões; `directing-game-visuals`, `create-game-assets`, `pixel-art-sprites` e `aseprite-ai-artist` (MCP) para arte e spritesheets; `auditing-game-screen-readability` para leitura em tela; `game-ai`, `game-feel`, `level-design`, `game-ui-ux`, `input-systems` e `game-audio-director` conforme o sistema em foco.

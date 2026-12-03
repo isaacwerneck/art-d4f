@@ -72,7 +72,7 @@ Em qualquer cena de combate, o jogador precisa localizar em uma fração de segu
 - Padrão de referência: [Mago](personagem.md) e [Cavaleiro](cavaleiro.md).
 
 ### B. Inimigos e Famílias
-- **Padrão oficial de vistas (v2):** **4 direções completas** (`Frente, Costas, Esquerda, Direita`) para todos os inimigos da repaginação final, desenhadas quadro a quadro (sem apenas espelhar ou deformar vista única).
+- **Padrão oficial de vistas (v2):** **4 direções completas** (`Frente, Costas, Esquerda, Direita`) no runtime para todos os inimigos da repaginação final. Inimigos com silhueta lateralmente simétrica podem gerar 3 conceitos isolados (`FRONT`, `BACK`, `RIGHT`) e derivar/espelhar `LEFT` com revisão de iluminação; personagens e chefes assimétricos exigem geração individual das 4 vistas sem espelhamento cego.
 - **Famílias coerentes ([080](fichas.md#ficha-080)):** variantes da mesma família compartilham estrutura/material base, mas qualquer mudança que altere a decisão do jogador precisa mudar **silhueta ou postura** — nunca depender apenas de troca de cor.
 - **Leitura de ameaça:** a pose neutra já deve sugerir peso e papel (rápido e baixo, flutuante, tanque largo, conjurador de longo alcance).
 
@@ -101,6 +101,25 @@ Os experimentos arquivados em [_arquivo/README.md](../_arquivo/README.md) consol
 3. **Nunca fugir da perspectiva 3/4 padrão** (`estudo-mago-topdown-v4`).
 4. **Nunca misturar scripts, `.patch` ou `.zip` dentro de `imagens/`** — arte limpa fica em `imagens/`; código de geração fica em `scripts/`.
 5. **Nunca aprovar um asset sem olhar em 1× sobre o chão real e com ciclo dia/noite ativo.**
+6. **Pipeline Blindado Obrigatório de Personagens e Sprites (`regras anti-deformação`, anti-*context rot* e anti-viés):**
+   - **Proibido escrever grids ASCII grandes (`> ~20×20 px`) para inventar corpos, capas, braços ou botas de memória**, proibido chamar `look op="ascii"` em regiões grandes (só em caixas cirúrgicas `<= 16×16 px`), e proibido montar perfis `150+ px` costurando peças incompatíveis de `FRONT`/`BACK` (ex.: poncho largo traseiro em perfil ou botas clonadas).
+   - **Gate 0 — Ficha de Lateralidade e Contrato Métrico (antes de gerar qualquer imagem ou abrir o Aseprite):** preencher no `.md` do personagem a tabela travada por vista (`FRONT`, `BACK`, `LEFT`, `RIGHT`) definindo `Esquerda/Direita Anatômica`, onde aparece a peça assimétrica (poncho, ombreira, dobra do chapéu/elmo, fivela), onde fica a arma nos perfis para **nunca sumir**, canvas fixo (`100×172` Mago; `115×176` Cavaleiro), linhas `y` travadas da camada `guides` e paleta hex oficial fechada.
+   - **Gate 1 — Conceito por Vista Isolada (`image-generator`):**
+     - **Proibido** gerar prancha 4-em-1 como entrada direta de produção, usar fundo escuro/preto, usar chroma-key neon com halo ou incluir sombra projetada no chão.
+     - Sempre gerar e aprovar **`FRONT` âncora primeiro** em pose ortográfica neutra sobre **fundo cinza médio sólido (`#7A7F8A`)**, sem texto nem linhas no desenho; depois derivar **`BACK`, `RIGHT`, `LEFT` uma vista por chamada**, condicionada no `FRONT` aprovado.
+     - Nos perfis, exigir **2 pernas claramente separadas** com cor sombreada real na perna distante (nunca bloco `#000000` chapado) e **arma inteira visível** mesmo quando estiver no braço distante.
+     - `stylesheet-conceito.png` (Versão A antiga) tem defeitos conhecidos de assimetria/pernas e serve apenas como referência secundária com overrides explícitos do Gate 0.
+   - **Gate 2 — Conversão `1×` Travada e Polimento Modular no Aseprite:**
+     - **Proibido** rodar `cutout --trim` + `fit-canvas --contain` individual por vista (encolhe `FRONT` diferente dos perfis e desloca o chão). Converter todas as vistas aprovadas na **mesma escala global ancorada na sola (`gravity south`)** e na **paleta indexada fechada** (`paletteLock: true`, sem alfa parcial).
+     - Produzir **1 personagem por conversa limpa** e **1 vista por vez** (`FRONT` → `BACK` → `RIGHT` → `LEFT`), sempre no mesmo canvas e camada `guides` travada; usar `blit` apenas em peças realmente compatíveis (ex.: chapéu, cristal) e polimento cirúrgico em caixas `<= 16×16 px`.
+     - Preferir modo `live` se o usuário estiver com o Aseprite aberto; em `headless`, salvar `.aseprite` e `.png` em pasta experimental a cada vista aprovada.
+   - **Gate 3 — Protocolo de Revisão Fria Anti-Viés (antes de entregar ao usuário):**
+     - Nunca confiar só no `validate` (que não enxerga anatomia) nem aprovar olhando `1×` após editar.
+     - O subagente revisor `research` (contexto zerado, somente leitura, sem ler o repo) recebe **sempre um PNG composto `4×`** contendo lado a lado: `FRONT` âncora + vista em revisão em fundo claro + vista em fundo escuro + **silhueta 100% preta** + linhas horizontais das `guides`.
+     - **Prompt neutro/adversarial obrigatório** (proibido escrever *"corrigi X, confirme"*). Checklist binário `C1..C5`: altura/chão (`C1`), lateralidade sem duplicação (`C2`), arma íntegra (`C3`), 2 pernas separadas na silhueta (`C4`) e limpeza técnica sem mixels/órfãos (`C5`). **1 `FAIL` = reprovado**; após 2 falhas na mesma vista, parar e escalar ao usuário.
+   - **Gate 4 — Montagem da `stylesheet.png` e Rig Modular de Animação:**
+     - Só montar `imagens/personagens/<personagem>/stylesheet.png` + `.aseprite` após o usuário aprovar as 4 vistas em `4×`.
+     - Para animar (`idle`, `walk`, `cast`), **proibido** gerar quadros no `image-generator` (derrete e destrói o pivô) ou usar rotação não-ortogonal. Decompor a vista aprovada em camadas por parte (`head_eyes`, `hat_crown`, `hat_tip`, `torso_belt`, `poncho_flap`, `arm_back`, `arm_front`, `staff/weapon`, `leg_back`, `leg_front`) num canvas de runtime com folga de swing (ex.: `120×124`), animando keyframes reduzidos com `frameDurations`, `3` ângulos pré-desenhados da arma e validação por `look op="onion"`, `look op="filmstrip"` e `validate`.
 
 ---
 
@@ -111,5 +130,6 @@ Os experimentos arquivados em [_arquivo/README.md](../_arquivo/README.md) consol
 - [ ] O contorno destaca o ator/item do chão sem competir com os protagonistas?
 - [ ] O cenário/piso tem menos contraste que personagens, inimigos e projéteis?
 - [ ] A paleta usa massas limpas com *hue-shifting* e sem ruído de anime?
+- [ ] Em turnarounds (4 direções), mão da arma, assimetrias do traje, volume do tronco/pernas e detalhes de botas/luvas permanecem 100% coerentes ao girar o personagem?
 - [ ] Fundo transparente verificado (sem falso xadrez ou bordas sujas) e exportado em `1×`?
 - [ ] Para novos personagens, o `conceito-final.png`, paleta e espaço do `stylesheet.png` foram atualizados no site?

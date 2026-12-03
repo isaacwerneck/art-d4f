@@ -1,0 +1,8 @@
+Edite APENAS a imagem anexada `_arquivo/mago_wip/mago-left-concept.png` usando sua ferramenta de geração/edição de imagem.
+
+Problema anatômico único para corrigir nesta imagem:
+- O braço pendente com punho azul e luva marrom está desenhado **na frente** do cinto e da túnica do lado próximo (fazendo parecer dois braços do mesmo lado).
+- **Correção:** remova o braço/manga/punho/luva pendente da frente do cinto e da túnica! O ombro próximo (direito anatômico) pertence EXCLUSIVAMENTE ao braço que avança para a esquerda segurando o cajado. Deixe o cinto ocre e a túnica ameixa contínuos e limpos na lateral próxima do quadril (opcionalmente deixando apenas parte da luva/mão esquerda distante aparecer discretamente **por trás** da borda traseira/direita da túnica, ou oculta naturalmente atrás do corpo).
+
+Mantenha TODO o resto idêntico: exatamente a mesma pose, chapéu, olho, cajado, duas pernas, duas botas, proporções, estilo de pixel e fundo cinza médio uniforme (`#7A7F8A`).
+Salve o resultado sobrescrevendo `_arquivo/mago_wip/mago-left-concept.png` e responda apenas com o caminho salvo.

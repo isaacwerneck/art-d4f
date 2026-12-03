@@ -38,6 +38,7 @@ const status = document.querySelector('#save-status')
 const notification = document.querySelector('#notification')
 let documentos = { ...copia }
 let stylesheets = { ...(window.relatorioInicial.stylesheets ?? {}) }
+let stylesheetConceitos = { ...(window.relatorioInicial.stylesheetConceitos ?? {}) }
 let alteracao
 let pesquisa = ''
 let filtro = 'todos'
@@ -132,11 +133,18 @@ function inline(texto) {
 
 function renderStylesheetCard(id, nota) {
   const pronta = stylesheets[id]
-  if (pronta) {
+  const conceito = stylesheetConceitos[id]
+  if (pronta || conceito) {
+    const bloco = (src, badge, rotulo) => '<div class="stylesheet-versao">' +
+      '<div class="stylesheet-topo"><span class="badge badge-aprovado">' + escape(badge) + '</span>' +
+      '<a href="' + escape(src) + '" target="_blank" rel="noopener">Abrir imagem original ↗</a></div>' +
+      '<img class="zoomavel" src="' + escape(src) + '" alt="' + escape(rotulo + ' · ' + id) + '" loading="lazy">' +
+      '</div>'
     return '<figure class="stylesheet-card stylesheet-pronto">' +
-      '<div class="stylesheet-topo"><span class="badge badge-aprovado">Stylesheet publicado</span>' +
-      '<a href="' + escape(pronta) + '" target="_blank" rel="noopener">Abrir imagem original ↗</a></div>' +
-      '<img class="zoomavel" src="' + escape(pronta) + '" alt="Stylesheet / Turnaround · ' + escape(id) + '" loading="lazy">' +
+      '<div class="stylesheet-versoes">' +
+      (pronta ? bloco(pronta, 'Versão B · Pixel art oficial', 'Stylesheet pixel art') : '') +
+      (conceito ? bloco(conceito, 'Versão A · Conceito ilustrado', 'Stylesheet ilustrado') : '') +
+      '</div>' +
       '<figcaption>' + escape(nota) + '</figcaption></figure>'
   }
   return '<div class="stylesheet-card stylesheet-pendente">' +
@@ -1018,6 +1026,7 @@ async function iniciar() {
       if (Object.keys(copia).every(nome => typeof atualizados[nome] === 'string')) {
         documentos = atualizados
         if (payload.stylesheets) stylesheets = payload.stylesheets
+        if (payload.stylesheetConceitos) stylesheetConceitos = payload.stylesheetConceitos
         conectado = true
       } else {
         aviso('Reinicie o servidor local para editar o catálogo.')

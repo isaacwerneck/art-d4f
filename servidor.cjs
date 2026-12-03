@@ -41,7 +41,7 @@ async function lerDocumentos() {
   return Object.fromEntries(await Promise.all(docs.map(async name => [name, await fs.readFile(docPath(name), 'utf8')])))
 }
 
-async function detectarStylesheets() {
+async function detectarArquivosStylesheet(prefixo) {
   const dir = path.join(imagensRoot, 'personagens')
   const resultado = {}
   try {
@@ -49,10 +49,10 @@ async function detectarStylesheets() {
     for (const pasta of pastas) {
       if (!pasta.isDirectory() || pasta.name === 'dupla') continue
       for (const ext of ['.png', '.jpg', '.webp']) {
-        const arquivo = path.join(dir, pasta.name, 'stylesheet' + ext)
+        const arquivo = path.join(dir, pasta.name, prefixo + ext)
         try {
           await fs.access(arquivo)
-          resultado[pasta.name] = 'imagens/personagens/' + pasta.name + '/stylesheet' + ext
+          resultado[pasta.name] = 'imagens/personagens/' + pasta.name + '/' + prefixo + ext
           break
         } catch {}
       }
@@ -60,6 +60,9 @@ async function detectarStylesheets() {
   } catch {}
   return resultado
 }
+
+const detectarStylesheets = () => detectarArquivosStylesheet('stylesheet')
+const detectarStylesheetsConceito = () => detectarArquivosStylesheet('stylesheet-conceito')
 
 function resolverAssetSeguro(asset) {
   if (rootAssets.has(asset)) return path.join(__dirname, asset)
@@ -80,6 +83,7 @@ const server = http.createServer(async (req, res) => {
       return reply(res, 200, {
         documentos: await lerDocumentos(),
         stylesheets: await detectarStylesheets(),
+        stylesheetConceitos: await detectarStylesheetsConceito(),
       })
     }
     if (req.method === 'PUT' && url.pathname === '/api/documentos') {
@@ -147,7 +151,8 @@ async function atualizarCopia() {
   animacoes.imagens[folhaCavaleiro] = 'data:image/png;base64,' + atlasCavaleiro.toString('base64')
 
   const stylesheets = await detectarStylesheets()
-  const dados = JSON.stringify({ documentos: await lerDocumentos(), mago, animacoes, stylesheets })
+  const stylesheetConceitos = await detectarStylesheetsConceito()
+  const dados = JSON.stringify({ documentos: await lerDocumentos(), mago, animacoes, stylesheets, stylesheetConceitos })
   await fs.writeFile(path.join(__dirname, 'dados.js'), 'window.relatorioInicial = ' + dados + ';\n')
   console.log('Cópia de consulta atualizada em dados.js.')
 }
