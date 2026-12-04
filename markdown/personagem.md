@@ -18,7 +18,7 @@ Primeiro protagonista jogável do Dungeon for Fun. **Mago** é o nome provisóri
 
 ## Stylesheet e paleta
 
-[[stylesheet mago Em reconstrução (Versão A conceitual gerada; Versão B em pixel art 1× no Aseprite pendente) · Turnaround em 4 ângulos (frente, costas, perfil esquerdo e perfil direito), cajado curto, variante sem arma, peças isoladas e paleta oficial]]
+[[stylesheet mago Preparado para reconstrução completa via Molde 3D Ortográfico → Pixel Art (`d4f-3d-mold-to-pixel`) em novo chat · Turnaround em 4 ângulos, cajado com cristal ciano, poncho assimétrico, chapéu torto e paleta oficial de 24 cores]]
 
 **Direção definida — Releitura crítica e travamento de assimetrias:**
 
@@ -36,6 +36,11 @@ Primeiro protagonista jogável do Dungeon for Fun. **Mago** é o nome provisóri
 | **`LEFT`** | Olha p/ esquerda; 1 olho visível sob a aba | Varre para trás (direita da tela) | **Lado distante:** só gola e borda ciano discreta atrás do ombro/nuca, **sem** poncho cobrindo o ombro direito próximo | **Braço próximo** avança à frente (esquerda) segurando cajado inteiro com cristal | Faixa + nó pequeno na borda frontal (esquerda) | 2 pernas em passo leve: próxima (`#2F364A`/`#41485D`) e distante (`#181C29`/`#222837`), 2 botas apontando p/ esquerda (`y=163`) |
 
 - **Linhas travadas (`guides`):** topo do chapéu `y=7`, olhos `y=48`, ombro/gola `y=54`, cinto `y=82`, barra da túnica `y=128`, sola das botas `y=163`.
+- **Pré-contrato preparado para o pipeline 3D (`d4f-3d-mold-to-pixel`):**
+  - **Âncora `FRONT`:** [conceito-final.png](../imagens/personagens/mago/conceito-final.png) (`400 × 682 px`, escala `4×` equivalente a `100 × 170 px`; figura útil do topo `y=27` à sola `y=648..651` ≈ `156–157 px` em `1×`, com sombra projetada no chão em `y=652..656` a remover no *camera-match*). Referência `1×` complementar em `_arquivo/mago_wip/mago-front-1x.png`.
+  - **Pasta experimental isolada:** `_arquivo/mago_3d_piloto/` (`cavaleiro_3d_piloto` validado como modelo de referência).
+  - **Mapeamento 3D travado (`1.00 BU = 100 px`, sola `Z = 0.00`, frente `-Y`):** ponta dobrada do chapéu, aba do poncho com debrum ciano e contorno do rosto na direção **`+X`** (esquerdo anatômico); braço livre + cajado em forquilha com cristal ciano na direção **`-X`** (direito anatômico); túnica cônica aberta em pontas frontais/traseiras deixando as duas botas visíveis em `BACK` e separadas por valor (`#2F364A`/`#41485D` vs `#181C29`) nos perfis `90°` e `270°`.
+  - **Largura recomendada do canvas de turnaround:** considerar margem lateral (ex. `116 × 174` ou `120 × 174 px`) para que a copa dobrada do chapéu (`+X`) e o cajado (`-X`) nunca encostem na borda em nenhuma das 6 vistas (`0°`, `90°`, `180°`, `270°`, `+45°`, `-45°`).
 
 | Função no sprite | Paleta aprovada (sombra → luz) |
 | :--- | :--- |
@@ -68,6 +73,7 @@ Primeiro protagonista jogável do Dungeon for Fun. **Mago** é o nome provisóri
 
 ## Em aberto
 
-- Revisar as vistas laterais e de costas de `mago-quatro-direcoes.aseprite` para manter o poncho assimétrico e o nó do cinto consistentes com o Stylesheet aprovado.
+- **Executar pipeline completo de Molde 3D Ortográfico → Pixel Art (`d4f-3d-mold-to-pixel`) em `_arquivo/mago_3d_piloto/`:** validar `Gate 3D-0 → Gate 3D-1` (`IoU >= 0.78` contra `conceito-final.png` / `mago-front-1x.png`) → `Gate 3D-2` (6 vistas `mold_cel` + `mold_part_id`) → `Gate 3D-3` (`ref_3d_mold` no Aseprite MCP + `codex-bridge` na paleta oficial de 24 cores) → `Gate 3` (`4×`) → `Gate 4` (`imagens/personagens/mago/stylesheet.png` + `.aseprite`).
+- Revisar as vistas laterais e de costas de `mago-quatro-direcoes.aseprite` após fechar o Stylesheet aprovado, mantendo o poncho assimétrico e o nó do cinto consistentes.
 - Avaliar em playtest a leitura das 4 direções e dos novos tempos de disparo no meio de ondas densas.
 - Definir feedback sonoro específico de conjuração e acerto. Veja [Áudio](audio.md).

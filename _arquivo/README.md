@@ -24,3 +24,5 @@ Esta pasta preserva estudos, rascunhos e tentativas descartadas do projeto para 
 | `mago-pixel-quadro-a-quadro-extras/` | Gifs antigos de 1 direção, `.patch`, `.cmd` e `.zip` de integração | Integração já aplicada no código do jogo; mantido só para referência. |
 | `cavaleiro-quadro-a-quadro/` | Primeiro protótipo desenhado em Lua do Cavaleiro | Substituído pelo conjunto `cavaleiro-base-fiel` em `imagens/personagens/cavaleiro/`. |
 | `cavaleiro-base-fiel-extras/` | Scripts `.lua`/`.cjs`, `.patch`, `.zip` e imagem bruta de integração do Cavaleiro | Integração já aplicada no código do jogo; mantido só para referência. |
+| `cavaleiro_3d_piloto/` | Script `cavaleiro_mold.py`, `.blend`, renders 6 vistas, pranchas Gate 3 `4×`, arquivos `1×` por vista e `stylesheet-v0-descartado.png` | Piloto validado (`IoU = 0.7964` + Gate 3 `4×` aprovado); resultado final graduado para `imagens/personagens/cavaleiro/stylesheet.png` + `.aseprite`. |
+| `mago_wip/` | Estudos anteriores `1×` (`FRONT`/`BACK`/`RIGHT`) e conceito `LEFT` do Mago | Pausado para ser substituído pelo fluxo completo de Molde 3D Ortográfico → Pixel Art (`_arquivo/mago_3d_piloto/`). |

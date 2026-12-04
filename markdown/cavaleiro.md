@@ -18,20 +18,24 @@ Segundo protagonista jogável do Dungeon for Fun, parceiro de elenco do [Mago](p
 
 ## Stylesheet e paleta
 
-[[stylesheet cavaleiro Em reconstrução (Versão A conceitual gerada com ajustes pendentes na lâmina/pernas; Versão B em pixel art 1× no Aseprite pendente) · Turnaround em 4 ângulos (frente, costas, perfil esquerdo e perfil direito), greatsword, elmo, ombreiras assimétricas e paleta oficial]]
+[[stylesheet cavaleiro Versão B em pixel art 1× aprovada no Gate 3 (4×) e montada via Molde 3D Ortográfico + Aseprite MCP (150×178 por vista, paleta oficial de 16 cores) · Turnaround em 4 ângulos (frente, costas, perfil esquerdo e perfil direito), greatsword, elmo, ombreiras assimétricas e paleta oficial]]
 
 **Direção definida — Releitura crítica e travamento de assimetrias:**
 
-- **Preservar:** proporção esguia e vertical, elmo fechado facetado com visor em "T" estreito e crista curva para trás, peitoral em diamante, lenço vermelho-tijolo, guarda curva em latão envelhecido com ricasso alado e alinhamento de pés na mesma linha de chão do [Mago](personagem.md).
-- **Assimetrias travadas nos 4 ângulos:** **ombreira direita anatômica** com esporão vertical para cima; **ombreira esquerda anatômica** em placa horizontal para fora; **pano rasgado vermelho e fivela quadrada dourada** presos **exclusivamente no quadril direito anatômico** (visíveis na frente, costas e perfil direito; ausentes no perfil esquerdo).
-- **Volumetria, pernas no escuro e encaixe da *greatsword*:** corrigir no próximo passe de animação a perda de volume dorsal e o achatamento dos perfis presentes em `cavaleiro.aseprite`, preservando profundidade de peito/costas, plano de luz nas coxas e grevas contra pisos noturnos e empunhadura de duas mãos à frente do quadril sem atravessar as pernas.
+- **Preservar:** proporção esguia e vertical (`165 px` de altura útil), elmo fechado facetado com visor em "T" estreito e crista curva para trás, peitoral em diamante, lenço vermelho-tijolo, guarda curva em latão envelhecido com ricasso alado e alinhamento de pés na mesma linha de chão do [Mago](personagem.md).
+- **Assimetrias travadas nos 4 ângulos:** **ombreira direita anatômica** (`-X`) com esporão vertical para cima; **ombreira esquerda anatômica** (`+X`) em placa horizontal para fora; **pano rasgado vermelho e fivela quadrada dourada** presos **exclusivamente no quadril direito anatômico** (`-X`, visíveis na frente, costas e perfil direito; ausentes no perfil esquerdo).
+- **Contrato métrico e produção aprovada (Gate 3D-0 → Gate 4):**
+  - **Canvas por vista (`1×`):** `150 × 178 px` (eixo central do corpo `x=75`, sola `y=174`, topo da crista `y=10`, altura útil `165 px`; largura ampla acomoda a *greatsword* nos 4 ângulos sem corte).
+  - **Molde 3D + pixelização:** molde facetado em Blender 4.5.10 LTS (`IoU = 0.7964` no *camera-match* frontal contra `base-recortada.png`), guia bloqueada `ref_3d_mold` + polimento `1×` indexado no Aseprite MCP e aprovação `C1..C5 = PASS` no Gate 3 (`4×`).
+  - **Arquivos oficiais:** [Stylesheet editável (.aseprite)](../imagens/personagens/cavaleiro/stylesheet.aseprite) (`640 × 212 px` `1×`, indexado) e [Stylesheet PNG (`3×`)](../imagens/personagens/cavaleiro/stylesheet.png). Experimentos do piloto arquivados em `_arquivo/cavaleiro_3d_piloto/`.
 
-| Função no sprite | Paleta do conceito final |
+| Função no sprite | Paleta oficial travada (16 cores) |
 | :--- | :--- |
+| Contorno externo e fenda do visor | `#14161D` |
 | Aço escuro (sombra → base) | `#1B202C`, `#2B3444`, `#3E4B5E`, `#54647B` |
 | Reflexos frios do metal | `#73859E`, `#98AABF`, `#C3D1DF` |
-| Gola, faixa da cintura e empunhadura | `#661D1D`, `#912927`, `#B83833` |
-| Guarda da espada (latão envelhecido) | `#7A5621`, `#A87B32`, `#D2A34C` |
+| Gola, faixa da cintura, pano e empunhadura | `#471416`, `#661D1D`, `#912927`, `#B83833` |
+| Guarda da espada e fivela (latão envelhecido) | `#523815`, `#7A5621`, `#A87B32`, `#D2A34C` |
 
 ## Combate e ataque básico
 
@@ -58,6 +62,6 @@ O visor ao lado reproduz o sprite completo nas quatro direções.
 
 ## Em aberto
 
-- Reconstruir ou revisar as vistas de costas e perfis de `cavaleiro.aseprite` a partir do Stylesheet aprovado (volume dorsal, perfis consistentes e separação no escuro).
+- Reconstruir o rig e as animações nas 4 direções (`idle`, `walk`, `attack`, `hurt`) de `cavaleiro.aseprite` a partir da **Versão B** aprovada em [stylesheet.aseprite](../imagens/personagens/cavaleiro/stylesheet.aseprite) (corrigindo o achatamento dorsal/lateral da versão antiga).
 - Refinar leitura do giro e do rastro de espada em ondas com muitos inimigos.
 - Definir regra definitiva de desbloqueio em **Conquistas** e integração no modo online.

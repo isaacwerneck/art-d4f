@@ -12,7 +12,7 @@ Consulte também a [proposta de jogabilidade](jogabilidade.md) e o [registro de 
 
 ## Pontos em aberto para a repaginação v2
 
-- **Personagens e Stylesheets:** concluir os *Model Sheets* definitivos em pixel art `1×` no Aseprite (**Versão B** de [Mago](personagem.md) e [Cavaleiro](cavaleiro.md) em `imagens/personagens/<id>/stylesheet.png`), reconstruindo cada vista isolada sobre guia de proporção da Versão A (`stylesheet-conceito.png`) e peças do `FRONT` aprovado, corrigindo lâmina/perna de fundo do Cavaleiro e validando as 4 direções do jogo em ondas avançadas.
+- **Personagens e Stylesheets:** concluir os *Model Sheets* definitivos em pixel art `1×` no Aseprite (**Versão B**) e atualizar as animações em `../dungeon4fun`. No **Cavaleiro**, o piloto de **Molde 3D Ortográfico → Pixel Art** foi validado (`IoU = 0.7964`, Gate 3 `4×` aprovado) e a **Versão B** estática já está montada em `imagens/personagens/cavaleiro/stylesheet.png` + `stylesheet.aseprite` (restam apenas o rig/animação modular). No **Mago**, o próximo passo é executar todo o fluxo `d4f-3d-mold-to-pixel` em `_arquivo/mago_3d_piloto/` a partir de `mago/conceito-final.png` (pré-contrato pronto em [personagem.md](personagem.md)) antes de fechar `mago/stylesheet.png` e revisar inimigos/biomas.
 - **Inimigos em combate denso:** revisar a leitura noturna do *Wraith*, a clareza dos avisos dos *Costureiros* e a diferenciação visual/comportamental de ratos e morcegos.
 - **Cenário e efeitos:** conferir margens de líquidos, texturas sob iluminação noturna e excesso de ruído visual quando há muitos projéteis simultâneos.
 - **Fluxo online e playtest:** homologar migrações pendentes no servidor (`db-d4f`), revisar o destaque do ranking offline vazio no menu e rodar playtest de partida longa.
